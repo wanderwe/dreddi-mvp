@@ -143,7 +143,7 @@ export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
         {done ? (
           <p className="text-tone-400">{t("decide.allowance.requested")}</p>
         ) : (
-          <button type="button" className={secondaryButtonClass} disabled={sending} onClick={() => void request()}>
+          <button type="button" className={`${secondaryButtonClass} w-full sm:w-auto`} disabled={sending} onClick={() => void request()}>
             {t("decide.allowance.request")}
           </button>
         )}
