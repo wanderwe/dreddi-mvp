@@ -25,6 +25,9 @@ import {
   useSignedIn,
   CharCount,
   tooLong,
+  AllowanceNote,
+  limitReached,
+  useAllowance,
 } from "../shared";
 
 // «Хто правий?»: side A writes the question and their position as the first message of a chat, then
@@ -39,6 +42,10 @@ export default function NewQuickDisputePage() {
   const myName = useMyName(signedIn);
   const { draft, update, stash } = useDraft("new", { question: "", position: "", stake: "" });
   const [askIdentity, setAskIdentity] = useState(false);
+  const allowance = useAllowance(signedIn);
+  // A guest who already took part in a dispute signs in for the next one.
+  const [mustSignIn, setMustSignIn] = useState(false);
+  const signInOnly = !signedIn && (mustSignIn || Boolean(allowance?.limited && allowance.signInRequired));
   const [showStake, setShowStake] = useState(false);
   // Two people, or a whole chat; ?format=chat opens the second.
   const [format, setFormat] = useState<"duo" | "chat">("duo");
@@ -75,6 +82,12 @@ export default function NewQuickDisputePage() {
         }),
       });
       const body = await res.json().catch(() => ({}));
+      if (res.status === 403 && body.error === "sign_in_required") {
+        setMustSignIn(true);
+        setAskIdentity(true);
+        setBusy(false);
+        return;
+      }
       if (!res.ok) throw new Error(errorText(body.error));
       router.push(localizePath(`/decide/${body.id}`, locale));
     } catch (err) {
@@ -199,15 +212,22 @@ export default function NewQuickDisputePage() {
         </div>
 
         {askIdentity && !signedIn && nickname ? (
-          <IdentityChoice nickname={nickname} busy={busy} onAnonymous={() => void create(nickname)} onSignIn={stash} />
+          <IdentityChoice
+            nickname={nickname}
+            busy={busy}
+            onAnonymous={() => void create(nickname)}
+            onSignIn={stash}
+            signInOnly={signInOnly ? t("decide.signInRequired.create") : undefined}
+          />
         ) : (
           <div className="flex justify-end">
-            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
+            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit || limitReached(allowance)}>
               <Swords className="h-4 w-4" aria-hidden />
               {t("decide.create")}
             </button>
           </div>
         )}
+        {signedIn && <AllowanceNote allowance={allowance} />}
         {error && <p className="text-sm text-danger-300">{error}</p>}
       </form>
       )}

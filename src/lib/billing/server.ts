@@ -1,28 +1,63 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
-import { disputesLeft, monthStart, parsePlan, planLimitsEnabled, type Plan } from "./plans";
+import { disputesLeft, monthStart, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
-// Server only: a person's plan and their disputes this month, across both kinds of dispute.
-// creatorKey is the key the dispute tables already store for whoever created a dispute.
+// Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
+// after that they sign in. A signed-in person creates up to their plan's disputes a month; joining is free.
 
-export async function planOf(userId: string | null): Promise<Plan> {
-  if (!userId) return "free";
+type Who = { userId: string | null; secretHash: string };
+
+export async function planOf(userId: string): Promise<Plan> {
   const { data } = await getAdminClient().from("profiles").select("plan").eq("id", userId).maybeSingle();
   return parsePlan(data?.plan);
 }
 
-export async function disputesThisMonth(creatorKey: string, now = new Date()) {
+// Disputes this person created this month: as side A of a dispute for two, or as the creator of a chat
+// dispute. Counted by account, so disputes made as a guest and adopted on sign-in count too.
+export async function disputesThisMonth(userId: string, now = new Date()) {
   const admin = getAdminClient();
   const since = monthStart(now).toISOString();
-  const count = (table: "quick_disputes" | "quick_chat_disputes") =>
-    admin.from(table).select("id", { count: "exact", head: true }).eq("creator_key", creatorKey).gte("created_at", since);
-  const [{ count: quick }, { count: chat }] = await Promise.all([count("quick_disputes"), count("quick_chat_disputes")]);
+  const [{ count: quick }, { count: chat }] = await Promise.all([
+    admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("role", "A").eq("user_id", userId).gte("joined_at", since),
+    admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_user_id", userId).gte("created_at", since),
+  ]);
   return (quick ?? 0) + (chat ?? 0);
 }
 
-// Before a new dispute: past the plan's monthly disputes, it is refused. Does nothing while limits are off.
-export async function checkDisputeAllowance(userId: string | null, creatorKey: string) {
-  if (!planLimitsEnabled()) return;
-  const [plan, used] = await Promise.all([planOf(userId), disputesThisMonth(creatorKey)]);
-  if (disputesLeft(plan, used) === 0) throw new JudgeError("plan_limit", 429);
+// Whether this browser already took part in a dispute without an account.
+async function guestTookPart(secretHash: string) {
+  const admin = getAdminClient();
+  const [{ count: sides }, { count: chats }] = await Promise.all([
+    admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("secret_hash", secretHash).is("user_id", null),
+    admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_secret_hash", secretHash).is("creator_user_id", null),
+  ]);
+  return (sides ?? 0) + (chats ?? 0) > 0;
+}
+
+export async function getAllowance(who: Who): Promise<Allowance> {
+  if (!planLimitsEnabled()) return { limited: false };
+  if (!who.userId) return (await guestTookPart(who.secretHash)) ? { limited: true, signInRequired: true } : { limited: false };
+  const [plan, used, requested] = await Promise.all([planOf(who.userId), disputesThisMonth(who.userId), hasRequested(who.userId)]);
+  return { limited: true, signInRequired: false, left: disputesLeft(plan, used), limit: PLANS[plan].disputesPerMonth, requested };
+}
+
+async function hasRequested(userId: string) {
+  const { count } = await getAdminClient().from("plan_requests").select("user_id", { count: "exact", head: true }).eq("user_id", userId);
+  return (count ?? 0) > 0;
+}
+
+// «Хочу більше спорів»: there is no payment yet, so a bigger plan is asked for and set by hand.
+export async function requestBiggerPlan(userId: string | null) {
+  if (!userId) throw new JudgeError("sign_in_required", 403);
+  const { error } = await getAdminClient().from("plan_requests").upsert({ user_id: userId }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (error) throw new JudgeError(`Could not save the request: ${error.message}`, 500);
+  return { requested: true };
+}
+
+// Before a new dispute (create) or a second side (join). Does nothing while limits are off.
+export async function checkDisputeAllowance(who: Who, action: "create" | "join") {
+  const allowance = await getAllowance(who);
+  if (!allowance.limited) return;
+  if (allowance.signInRequired) throw new JudgeError("sign_in_required", 403);
+  if (action === "create" && allowance.left === 0) throw new JudgeError("plan_limit", 429);
 }

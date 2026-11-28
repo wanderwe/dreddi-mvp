@@ -1,5 +1,8 @@
 # Dreddi — Monetization Roadmap
 
+> Consumer plans and dispute limits (Free / Plus / Pro, decided 2026-11): see
+> [plans-and-limits.md](plans-and-limits.md). This roadmap is the older civic direction.
+
 ## Strategic Direction
 
 Civic accountability platform — public promises made visible and trackable.

@@ -1,19 +1,28 @@
-// Plans, phase 0: what each plan allows, and whether limits apply at all. No database access here.
+// Plans: what each plan allows, and whether limits apply at all. No database access here.
 // Promises are never limited: every promise brings a second person to Dreddi. Disputes are, because
-// each one costs a model verdict.
+// each one costs a model verdict. See docs/plans-and-limits.md.
 
-export type Plan = "free" | "pro";
+export type Plan = "free" | "plus" | "pro" | "admin";
 
-// null: no limit.
+// null: no monthly limit (admin only). The daily anti-abuse limits apply to every plan.
 export const PLANS: Record<Plan, { disputesPerMonth: number | null }> = {
   free: { disputesPerMonth: 5 },
-  pro: { disputesPerMonth: null },
+  plus: { disputesPerMonth: 30 },
+  pro: { disputesPerMonth: 150 },
+  admin: { disputesPerMonth: null },
 };
 
-export const parsePlan = (value: unknown): Plan => (value === "pro" ? "pro" : "free");
+// What a person may do next, as /api/decide/allowance returns it.
+export type Allowance =
+  | { limited: false }
+  | { limited: true; signInRequired: true }
+  | { limited: true; signInRequired: false; left: number | null; limit: number | null; requested: boolean };
 
-// Off until PLAN_LIMITS_ENABLED=true in Vercel: then limits apply without a new deploy.
-export const planLimitsEnabled = () => process.env.PLAN_LIMITS_ENABLED === "true";
+export const parsePlan = (value: unknown): Plan =>
+  typeof value === "string" && Object.hasOwn(PLANS, value) ? (value as Plan) : "free";
+
+// On unless PLAN_LIMITS_ENABLED=false in Vercel, which turns every limit off without a new deploy.
+export const planLimitsEnabled = () => process.env.PLAN_LIMITS_ENABLED !== "false";
 
 // Months are counted in UTC: a few hours off Kyiv time at the turn of a month does not matter for a limit.
 export const monthStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));

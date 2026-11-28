@@ -173,7 +173,7 @@ export async function createDispute(
   if ((mine ?? 0) >= LIMITS.perCreatorPerDay || (fromIp ?? 0) >= LIMITS.perIpPerDay) {
     throw new JudgeError("daily_limit", 429);
   }
-  await checkDisputeAllowance(identity.userId, creatorKey);
+  await checkDisputeAllowance(identity, "create");
 
   const { data: dispute, error } = await admin
     .from("quick_disputes")
@@ -256,6 +256,7 @@ export async function joinDispute(
   if (dispute.status !== "awaiting_b" || parties.some((party) => party.role === "B")) throw new JudgeError("taken", 409);
 
   const position = clean(body.position, LIMITS.position);
+  await checkDisputeAllowance(identity, "join");
   const proposed = typeof body.question === "string" && body.question.trim() ? clean(body.question, LIMITS.question) : null;
   const changed = proposed !== null && proposed !== dispute.question;
   const now = new Date().toISOString();

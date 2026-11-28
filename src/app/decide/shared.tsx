@@ -8,6 +8,7 @@ import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizeLoginPath } from "@/lib/i18n/routing";
 import { randomNickname } from "@/lib/quickDisputes/state";
+import { PLANS, type Allowance } from "@/lib/billing/plans";
 
 // Shared by the «Хто правий?» pages: calls with the session when there is one (the browser cookie
 // covers anonymous sides), whether someone is signed in, the chat bubbles, the steps and the choice
@@ -79,17 +80,79 @@ export function useMyName(signedIn: boolean | null) {
   return name;
 }
 
+// The 1st of next month, as «1 грудня» / "December 1": when a monthly limit starts again.
+export const nextMonthLabel = (locale: string, now = new Date()) =>
+  new Intl.DateTimeFormat(locale === "en" ? "en-US" : "uk-UA", { day: "numeric", month: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+  );
+
 export function useErrorText() {
   const t = useT();
+  const locale = useLocale();
   return useCallback(
     (code: unknown) => {
       const key = typeof code === "string" ? code : "";
+      if (key === "plan_limit") {
+        return t("decide.errors.plan_limit", { count: PLANS.free.disputesPerMonth ?? 0, date: nextMonthLabel(locale) });
+      }
+      if (key === "sign_in_required") return t("decide.signInRequired.create");
       return ["daily_limit", "service_limit", "not_a_side", "stale"].includes(key)
         ? t(`decide.errors.${key}`)
         : t("decide.errors.generic");
     },
-    [t]
+    [t, locale]
   );
+}
+
+// What this person may do next (see /api/decide/allowance); null until known. Asked once signed-in
+// state is known, so a guest and an account get their own answer.
+export function useAllowance(signedIn: boolean | null) {
+  const [allowance, setAllowance] = useState<Allowance | null>(null);
+  useEffect(() => {
+    if (signedIn === null) return;
+    void decideFetch("/api/decide/allowance")
+      .then((res) => (res.ok ? (res.json() as Promise<Allowance>) : null))
+      .then(setAllowance)
+      .catch(() => undefined);
+  }, [signedIn]);
+  return allowance;
+}
+
+// No disputes left this month for this account.
+export const limitReached = (allowance: Allowance | null) =>
+  Boolean(allowance?.limited && !allowance.signInRequired && allowance.left === 0);
+
+// Under the send button of a new dispute: the limit once it is used up, a quiet count when 2 or fewer remain.
+export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
+  const t = useT();
+  const locale = useLocale();
+  const [requested, setRequested] = useState(false);
+  const [sending, setSending] = useState(false);
+  if (!allowance?.limited || allowance.signInRequired || allowance.left === null || allowance.limit === null) return null;
+  if (allowance.left === 0) {
+    const done = requested || allowance.requested;
+    const request = async () => {
+      setSending(true);
+      const res = await decideFetch("/api/decide/plan-request", { method: "POST" }).catch(() => null);
+      setSending(false);
+      if (res?.ok) setRequested(true);
+    };
+    return (
+      <div className="space-y-2 text-sm text-tone-300">
+        <p>{t("decide.errors.plan_limit", { count: allowance.limit, date: nextMonthLabel(locale) })}</p>
+        {done ? (
+          <p className="text-tone-400">{t("decide.allowance.requested")}</p>
+        ) : (
+          <button type="button" className={secondaryButtonClass} disabled={sending} onClick={() => void request()}>
+            {t("decide.allowance.request")}
+          </button>
+        )}
+      </div>
+    );
+  }
+  if (allowance.left > 2) return null;
+  const form = new Intl.PluralRules(locale === "en" ? "en" : "uk").select(allowance.left);
+  return <p className="text-right text-xs text-tone-400">{t(`decide.allowance.left.${form}`, { count: allowance.left, limit: allowance.limit })}</p>;
 }
 
 export function useLoginHref(extraQuery = "") {
@@ -156,19 +219,23 @@ export function NicknameTag({ nickname, onReroll }: { nickname: string | null; o
 }
 
 // Asked when an anonymous visitor sends: go on under the nickname, or sign in (the draft is kept).
+// With signInOnly (a guest who already took part in a dispute), signing in is the only way on.
 export function IdentityChoice({
   nickname,
   busy,
   onAnonymous,
   onSignIn,
+  signInOnly,
 }: {
   nickname: string;
   busy: boolean;
   onAnonymous: () => void;
   onSignIn: () => void;
+  signInOnly?: string;
 }) {
   const t = useT();
   const loginHref = useLoginHref();
+  if (signInOnly) return <SignInPrompt text={signInOnly} onSignIn={onSignIn} />;
   return (
     <div className="decide-pop space-y-3 rounded-2xl border border-accent-400/30 bg-accent-400/[0.06] p-4">
       <p className="text-base font-semibold text-tone-white">{t("decide.identityAsk")}</p>
@@ -181,6 +248,21 @@ export function IdentityChoice({
         </button>
       </div>
       <p className="text-xs text-tone-400">{t("decide.anonHint", { nickname })}</p>
+    </div>
+  );
+}
+
+export function SignInPrompt({ text, onSignIn }: { text: string; onSignIn: () => void }) {
+  const t = useT();
+  const loginHref = useLoginHref();
+  return (
+    <div className="decide-pop space-y-3 rounded-2xl border border-accent-400/30 bg-accent-400/[0.06] p-4">
+      <p className="text-base font-semibold text-tone-white">{text}</p>
+      <div className={actionRowClass}>
+        <a href={loginHref} className={primaryButtonClass} onClick={onSignIn}>
+          {t("decide.signIn")}
+        </a>
+      </div>
     </div>
   );
 }

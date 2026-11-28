@@ -7,7 +7,20 @@ import { Link2 } from "lucide-react";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizePath } from "@/lib/i18n/routing";
 import { CHAT_LIMITS, CLOSE_OPTIONS, type CloseOption } from "@/lib/chatDisputes/state";
-import { CharCount, decideFetch, inputClass, primaryButtonClass, tooLong, useDraft, useErrorText } from "../shared";
+import {
+  AllowanceNote,
+  CharCount,
+  SignInPrompt,
+  decideFetch,
+  inputClass,
+  limitReached,
+  primaryButtonClass,
+  tooLong,
+  useAllowance,
+  useDraft,
+  useErrorText,
+  useSignedIn,
+} from "../shared";
 
 // «Хто правий?» for a chat: the creator states the situation and the two positions, picks when it closes,
 // and gets the link for the chat. Everyone, the creator too, then takes a side on that page.
@@ -16,7 +29,11 @@ export function ChatForm() {
   const locale = useLocale();
   const router = useRouter();
   const errorText = useErrorText();
-  const { draft, update } = useDraft("chat", { question: "", position1: "", position2: "", close: "hour" });
+  const { draft, update, stash } = useDraft("chat", { question: "", position1: "", position2: "", close: "hour" });
+  const signedIn = useSignedIn();
+  const allowance = useAllowance(signedIn);
+  // A guest who already took part in a dispute signs in for the next one.
+  const [askSignIn, setAskSignIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
@@ -33,6 +50,7 @@ export function ChatForm() {
     if (!draft.position1.trim()) return positionRefs[1].current?.focus();
     if (!draft.position2.trim()) return positionRefs[2].current?.focus();
     if (!ready) return;
+    if (!signedIn && allowance?.limited && allowance.signInRequired) return setAskSignIn(true);
     setBusy(true);
     setError(null);
     try {
@@ -47,6 +65,11 @@ export function ChatForm() {
         }),
       });
       const body = await res.json().catch(() => ({}));
+      if (res.status === 403 && body.error === "sign_in_required") {
+        setAskSignIn(true);
+        setBusy(false);
+        return;
+      }
       if (!res.ok) throw new Error(errorText(body.error));
       router.push(localizePath(`/decide/c/${body.token}`, locale));
     } catch (err) {
@@ -101,12 +124,21 @@ export function ChatForm() {
         onChange={(close) => update({ close })}
       />
 
-      <div className="flex justify-end">
-        <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
-          <Link2 className="h-4 w-4" aria-hidden />
-          {t("decide.group.create")}
-        </button>
-      </div>
+      {askSignIn && !signedIn ? (
+        <SignInPrompt text={t("decide.signInRequired.create")} onSignIn={stash} />
+      ) : (
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`}
+            disabled={busy || overLimit || limitReached(allowance)}
+          >
+            <Link2 className="h-4 w-4" aria-hidden />
+            {t("decide.group.create")}
+          </button>
+        </div>
+      )}
+      {signedIn && <AllowanceNote allowance={allowance} />}
       {error && <p className="text-sm text-danger-300">{error}</p>}
     </form>
   );

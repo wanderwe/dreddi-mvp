@@ -1537,7 +1537,8 @@
       "service_limit": "Dreddi has settled too many disputes today. Try again tomorrow.",
       "not_a_side": "Only the sides can see this dispute",
       "stale": "The dispute has changed. Refresh the page.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "plan_limit": "You've created {count} disputes this month. You can start new ones on {date}."
     },
     "arena": {
       "waiting": "Waiting for you: {count}"
@@ -1634,6 +1635,18 @@
         "one": "person",
         "other": "people"
       }
+    },
+    "signInRequired": {
+      "create": "Sign in to start another dispute",
+      "join": "Sign in to join this dispute"
+    },
+    "allowance": {
+      "left": {
+        "one": "{count} of {limit} disputes left this month",
+        "other": "{count} of {limit} disputes left this month"
+      },
+      "request": "I want more disputes",
+      "requested": "Request received. We'll write once more disputes are available."
     }
   },
   "install": {

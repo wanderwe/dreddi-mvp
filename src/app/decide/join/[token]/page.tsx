@@ -25,6 +25,7 @@ import {
   useSignedIn,
   CharCount,
   tooLong,
+  useAllowance,
 } from "../../shared";
 
 type Preview = {
@@ -84,6 +85,11 @@ export default function JoinQuickDisputePage() {
     !tooLong(draft.position, LIMITS.position) &&
     !(reword && tooLong(question, LIMITS.question));
 
+  const allowance = useAllowance(signedIn);
+  // A guest who already took part in a dispute signs in to join another.
+  const [mustSignIn, setMustSignIn] = useState(false);
+  const signInOnly = !signedIn && (mustSignIn || Boolean(allowance?.limited && allowance.signInRequired));
+
   const join = async (asNickname: string | null) => {
     setBusy(true);
     setError(null);
@@ -96,6 +102,12 @@ export default function JoinQuickDisputePage() {
       // Someone else answered first while this person was typing: show the closed state with the way out.
       if (res.status === 409 && body.error === "taken") {
         setPreview((current) => (current ? { ...current, open: false } : current));
+        setBusy(false);
+        return;
+      }
+      if (res.status === 403 && body.error === "sign_in_required") {
+        setMustSignIn(true);
+        setAskIdentity(true);
         setBusy(false);
         return;
       }
@@ -238,7 +250,13 @@ export default function JoinQuickDisputePage() {
             </div>
 
             {askIdentity && !signedIn && nickname ? (
-              <IdentityChoice nickname={nickname} busy={busy} onAnonymous={() => void join(nickname)} onSignIn={stash} />
+              <IdentityChoice
+                nickname={nickname}
+                busy={busy}
+                onAnonymous={() => void join(nickname)}
+                onSignIn={stash}
+                signInOnly={signInOnly ? t("decide.signInRequired.join") : undefined}
+              />
             ) : (
               <div className="flex justify-end">
                 <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || !ready}>

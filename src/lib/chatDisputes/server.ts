@@ -63,7 +63,7 @@ export async function createChatDispute(
   if ((mine ?? 0) >= CHAT_LIMITS.perCreatorPerDay || (fromIp ?? 0) >= CHAT_LIMITS.perIpPerDay) {
     throw new JudgeError("daily_limit", 429);
   }
-  await checkDisputeAllowance(identity.userId, creatorKey);
+  await checkDisputeAllowance(identity, "create");
 
   const { data, error } = await admin
     .from("quick_chat_disputes")
