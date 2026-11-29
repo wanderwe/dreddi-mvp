@@ -1457,7 +1457,7 @@
   },
   "decide": {
     "homeButton": "Settle a dispute",
-    "homeHint": "Disputes without agreements or sign-ups. Dreddi listens and decides.",
+    "homeHint": "Your first dispute needs no sign-up. Dreddi listens and decides.",
     "title": "Who's right?",
     "signIn": "Sign in",
     "continueAnon": "Continue anonymously",
