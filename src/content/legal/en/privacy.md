@@ -6,6 +6,8 @@ We respect your privacy. This page explains what data Dreddi collects, why, who 
 - **Promises:** text, deadlines, participants, statuses and confirmations
 - **Disputes:** description, the sides' positions, arguments and Dreddi's verdict
 - **Telegram:** when @dreddi_bot is called in a group, we process only the messages addressed to it: the call and replies to the bot. We store the Telegram name of those who picked a position. Telegram IDs are stored only as a hash.
+- **Plan:** your plan and payment history, without card details
+- **Where you came from:** for example, TikTok, if the link said so
 - **Technical data:** notification settings and usage data for stable operation
 
 ## How we use data
@@ -28,6 +30,7 @@ We don't sell data. We share it only with the services Dreddi can't run without:
 - Resend: email
 - Telegram: the bot
 - Google and Apple: sign-in
+- Paddle: payments. Paddle processes your card details; we never see or store them
 
 ## Retention and deletion
 - **Deleting your account:** you can delete it in settings. For 30 days you can restore it just by signing in again. After that the data is deleted for good.

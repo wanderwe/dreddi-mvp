@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { disputesLeft, monthStart, parsePlan, planLimitsEnabled } from "../src/lib/billing/plans";
 
-test("plans: free 5, plus 30, pro 150 disputes a month, admin no monthly limit", () => {
-  assert.equal(disputesLeft("free", 0), 5);
-  assert.equal(disputesLeft("free", 4), 1);
+test("plans: free 3, plus 10, pro 30 disputes a month, admin no monthly limit", () => {
+  assert.equal(disputesLeft("free", 0), 3);
+  assert.equal(disputesLeft("free", 2), 1);
   assert.equal(disputesLeft("free", 7), 0);
-  assert.equal(disputesLeft("plus", 29), 1);
-  assert.equal(disputesLeft("pro", 150), 0);
+  assert.equal(disputesLeft("plus", 9), 1);
+  assert.equal(disputesLeft("pro", 30), 0);
   assert.equal(disputesLeft("admin", 1000), null);
 });
 

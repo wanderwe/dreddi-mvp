@@ -9,6 +9,12 @@ import {
   extractLocaleFromPathname,
   localizePath,
 } from "@/lib/i18n/routing";
+import {
+  encodeSignupSource,
+  SIGNUP_SOURCE_COOKIE,
+  SIGNUP_SOURCE_MAX_AGE,
+  sourceFromParams,
+} from "@/lib/signupSource";
 
 function resolvePreferredLocale(request: NextRequest) {
   const cookieLocale = normalizeLocale(request.cookies.get(LOCALE_COOKIE_NAME)?.value);
@@ -48,6 +54,16 @@ export function proxy(request: NextRequest) {
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 365,
   });
+
+  // The first link a person came by (utm_source); a later one does not replace it.
+  const source = sourceFromParams(request.nextUrl.searchParams);
+  if (source && !request.cookies.has(SIGNUP_SOURCE_COOKIE)) {
+    response.cookies.set(SIGNUP_SOURCE_COOKIE, encodeSignupSource(source), {
+      path: "/",
+      sameSite: "lax",
+      maxAge: SIGNUP_SOURCE_MAX_AGE,
+    });
+  }
 
   return response;
 }

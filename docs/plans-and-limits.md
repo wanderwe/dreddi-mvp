@@ -1,7 +1,7 @@
 # Plans and limits
 
 What a person may do on Dreddi for free, what a bigger plan gives, and where it lives in the code.
-Decided 2026-11-27/28. There is no payment yet: bigger plans are asked for and set by hand.
+Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There is no payment yet: bigger plans are asked for and set by hand.
 
 ## Principles
 
@@ -13,11 +13,11 @@ Decided 2026-11-27/28. There is no payment yet: bigger plans are asked for and s
 
 ## Plans
 
-| Plan  | Disputes created a month | Worst-case model cost | Price (phase 2, guide) |
-|-------|--------------------------|-----------------------|------------------------|
-| Free  | 5                        | ~$0.25                | free                   |
-| Plus  | 30                       | ~$1.50                | ~99 UAH                |
-| Pro   | 150                      | ~$7.50                | ~299 UAH               |
+| Plan  | Disputes created a month | Worst-case model cost | Price a month |
+|-------|--------------------------|-----------------------|---------------|
+| Free  | 3                        | ~$0.15                | free          |
+| Plus  | 10                       | ~$0.50                | $4.99         |
+| Pro   | 30                       | ~$1.50                | $9.99         |
 | Admin | no monthly limit         | owner only            | not sold               |
 
 - A month starts on the 1st (UTC).
@@ -25,6 +25,9 @@ Decided 2026-11-27/28. There is no payment yet: bigger plans are asked for and s
   so disputes made as a guest and adopted on sign-in count too.
 - Not counted: joining as the opponent, taking a side or writing an argument in a chat dispute,
   disputes started from the Telegram bot.
+- Arbitration on a promise (Dreddi judging a promise) is not counted on any plan; only its beta
+  limits apply (30 messages a case, 100 a person a day). Decided 2026-11-30: it may become paid-only
+  later, once promises and disputes are one clear model.
 - The daily anti-abuse limits apply to every plan, Admin included: 10 disputes a day of each kind
   per person, 30 per IP, 300 verdicts a day for the whole service, and the daily AI budget
   (`AI_DAILY_BUDGET_USD`).
@@ -42,11 +45,14 @@ limit is soft, and the account is where the real limit lives.
 
 - Guest after their one dispute: «Щоб створити ще спір, увійдіть» / «Щоб приєднатися до спору,
   увійдіть», with a sign-in button instead of the anonymous option.
-- Account with 2 or fewer disputes left: «Цього місяця лишилось 2 спори з 5» under the send button.
-- Account with none left: the send button is disabled, and under it «Ви вже створили 5 спорів цього
-  місяця. Нові можна буде створити з 1 грудня.» with the button «Хочу більше спорів». A click saves
-  a request (`plan_requests`) and shows «Заявку прийнято. Напишемо, щойно можна буде отримати
-  більше спорів.» Plan names are not shown to people until plans are for sale.
+- Account with 2 or fewer disputes left: «Цього місяця лишилось 2 спори з 3» under the send button.
+- Account with none left: the send button is disabled, and under it «Ліміт цього місяця вичерпано (3 з 3).
+  Нові суперечки можна буде створити з 1 грудня.» with the button «Більше суперечок» to /pricing.
+  The count line (2 or fewer left) links there too.
+- `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute.
+  Until Paddle is live, Plus and Pro have «Повідомити мене», which saves a request (`plan_requests`).
+- Profile settings, at the top: «Тариф: Plus», used this month, when the count starts again, and a link
+  to /pricing (`PlanSummary.tsx`).
 
 Texts are the first version, to be adjusted after testing.
 
@@ -55,6 +61,8 @@ Texts are the first version, to be adjusted after testing.
 - Limits are on by default. `PLAN_LIMITS_ENABLED=false` in Vercel turns every plan limit off without
   a deploy (the daily anti-abuse limits stay).
 - Set a plan by hand: `update profiles set plan = 'plus' where id = '…';`
+  Only the server and the owner can change a plan: a trigger (`profiles_guard_server_fields`) keeps
+  browsers from setting it on their own profile.
 - Requests for more: `select r.created_at, p.handle, p.display_name from plan_requests r join profiles p on p.id = r.user_id order by r.created_at desc;`
   (the email is in `auth.users`).
 

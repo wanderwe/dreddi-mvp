@@ -1,3 +1,4 @@
+import { readSignupSourceCookie } from "@/lib/signupSource";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 
 type ProfileSource = {
@@ -74,12 +75,15 @@ export async function upsertProfile(user: ProfileSource) {
     return;
   }
 
+  // A new account: also where the person first came from, if a link told us (see signupSource.ts).
+  const source = readSignupSourceCookie();
   const { error } = await supabase.from("profiles").insert({
     id: user.id,
     email: user.email ?? null,
     display_name: name,
     handle,
     avatar_url: null,
+    ...(source && { signup_source: source.source, signup_campaign: source.campaign }),
   });
 
   if (error) throw error;

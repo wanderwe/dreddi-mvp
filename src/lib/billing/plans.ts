@@ -6,17 +6,20 @@ export type Plan = "free" | "plus" | "pro" | "admin";
 
 // null: no monthly limit (admin only). The daily anti-abuse limits apply to every plan.
 export const PLANS: Record<Plan, { disputesPerMonth: number | null }> = {
-  free: { disputesPerMonth: 5 },
-  plus: { disputesPerMonth: 30 },
-  pro: { disputesPerMonth: 150 },
+  free: { disputesPerMonth: 3 },
+  plus: { disputesPerMonth: 10 },
+  pro: { disputesPerMonth: 30 },
   admin: { disputesPerMonth: null },
 };
+
+// Monthly price in US dollars, shown on the pricing page; paid through Paddle once it is live.
+export const PLAN_PRICES_USD: Partial<Record<Plan, number>> = { plus: 4.99, pro: 9.99 };
 
 // What a person may do next, as /api/decide/allowance returns it.
 export type Allowance =
   | { limited: false }
   | { limited: true; signInRequired: true }
-  | { limited: true; signInRequired: false; left: number | null; limit: number | null; requested: boolean };
+  | { limited: true; signInRequired: false; plan: Plan; used: number; left: number | null; limit: number | null; requested: boolean };
 
 export const parsePlan = (value: unknown): Plan =>
   typeof value === "string" && Object.hasOwn(PLANS, value) ? (value as Plan) : "free";

@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reels: a separate Remotion project with its own dependencies.
+    "reels/**",
   ]),
   {
     rules: {

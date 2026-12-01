@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation";
 import { Check, Copy, Dices, Send } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
+import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizeLoginPath } from "@/lib/i18n/routing";
@@ -122,37 +123,34 @@ export function useAllowance(signedIn: boolean | null) {
 export const limitReached = (allowance: Allowance | null) =>
   Boolean(allowance?.limited && !allowance.signInRequired && allowance.left === 0);
 
-// Under the send button of a new dispute: the limit once it is used up, a quiet count when 2 or fewer remain.
+// Under the send button of a new dispute: the limit once it is used up, a quiet count when 2 or fewer
+// remain, each with a link to the plans.
 export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
   const t = useT();
   const locale = useLocale();
-  const [requested, setRequested] = useState(false);
-  const [sending, setSending] = useState(false);
   if (!allowance?.limited || allowance.signInRequired || allowance.left === null || allowance.limit === null) return null;
+  const more = (
+    <LocalizedLink href="/pricing" className="font-semibold text-accent-200 transition hover:text-accent-100">
+      {t("decide.allowance.more")}
+    </LocalizedLink>
+  );
   if (allowance.left === 0) {
-    const done = requested || allowance.requested;
-    const request = async () => {
-      setSending(true);
-      const res = await decideFetch("/api/decide/plan-request", { method: "POST" }).catch(() => null);
-      setSending(false);
-      if (res?.ok) setRequested(true);
-    };
     return (
       <div className="space-y-2 text-sm text-tone-300">
         <p>{t("decide.errors.plan_limit", { count: allowance.limit, date: nextMonthLabel(locale) })}</p>
-        {done ? (
-          <p className="text-tone-400">{t("decide.allowance.requested")}</p>
-        ) : (
-          <button type="button" className={`${secondaryButtonClass} w-full sm:w-auto`} disabled={sending} onClick={() => void request()}>
-            {t("decide.allowance.request")}
-          </button>
-        )}
+        <LocalizedLink href="/pricing" className={`${secondaryButtonClass} w-full sm:w-auto`}>
+          {t("decide.allowance.more")}
+        </LocalizedLink>
       </div>
     );
   }
   if (allowance.left > 2) return null;
   const form = new Intl.PluralRules(locale === "en" ? "en" : "uk").select(allowance.left);
-  return <p className="text-right text-xs text-tone-400">{t(`decide.allowance.left.${form}`, { count: allowance.left, limit: allowance.limit })}</p>;
+  return (
+    <p className="text-right text-xs text-tone-400">
+      {t(`decide.allowance.left.${form}`, { count: allowance.left, limit: allowance.limit })} · {more}
+    </p>
+  );
 }
 
 export function useLoginHref(extraQuery = "") {

@@ -1,0 +1,22 @@
+{
+  "name": "dreddi-reels",
+  "private": true,
+  "description": "Vertical videos of Dreddi verdicts for TikTok, Reels and Shorts. Not part of the site build.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs",
+    "verdicts": "env -u ANTHROPIC_API_KEY node --env-file=../.env.local ../node_modules/.bin/jiti verdicts.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@remotion/bundler": "4.0.547",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.547"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

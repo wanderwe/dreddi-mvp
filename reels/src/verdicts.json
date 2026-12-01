@@ -1,0 +1,92 @@
+{
+  "plane-seat": {
+    "id": "plane-seat",
+    "question": "Is it rude to recline your seat on a plane?",
+    "nicknameA": "Jake",
+    "nicknameB": "Mia",
+    "positionA": "I paid for the seat. The button is there for a reason, so I can use it.",
+    "positionB": "On a short flight, while I'm eating? At least ask the person behind you first.",
+    "verdict": {
+      "question_type": "convention",
+      "winner": "both",
+      "short_answer": "Reclining is allowed and not inherently rude, but doing it during a meal or without checking behind you is widely seen as inconsiderate, so both are partly right.",
+      "explanation": "This is a social convention, not a legal rule. Airlines generally permit reclining outside taxi, takeoff and landing, and the seat is built to recline, so Jake is right that he may use it. Travel etiquette guides consistently treat reclining during meal service as inconsiderate, because a reclined seat leaves little room for a tray table. Recommended practice is to look behind you, recline slowly, and wait until service is over. Mia's concern about eating on a short flight matches that norm. Asking first is a courtesy rather than a formal requirement.",
+      "nuance": "Jake is right that the seat is designed to recline and he paid for it. Mia is right that the meal service is the accepted moment to stay upright. Waiting until the tray is cleared and reclining slowly covers both points.",
+      "sources": [],
+      "share_text": "Reclining is allowed and not inherently rude, but not during meal service and not without checking behind you. Both were partly right.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "split-bill": {
+    "id": "split-bill",
+    "question": "Dinner with friends: split the bill evenly or pay for what you ordered?",
+    "nicknameA": "Chris",
+    "nicknameB": "Emma",
+    "positionA": "Splitting evenly is easier and friends don't count every dollar.",
+    "positionB": "I had a salad and water, they had steaks and wine. Why should I pay for that?",
+    "verdict": {
+      "question_type": "opinion",
+      "winner": "undecidable",
+      "short_answer": "Neither habit is objectively right; the fair choice depends on what the group agreed beforehand.",
+      "explanation": "No rule or standard settles this. Splitting evenly favours simplicity and group goodwill, and it suits groups with similar spending. Paying for what you order favours accuracy, and it suits groups where orders differ a lot in price. The question also turns on expectations. Chris values ease and Emma values fairness to what each person consumed. Both aims are legitimate, so the answer is a matter of taste and group agreement, not a fact to check.",
+      "nuance": "Emma's concern is reasonable: a shared even split can quietly make lighter eaters subsidise heavier orders. Chris's point is also reasonable: counting every item can make a friendly dinner feel like an audit. A simple fix is to agree on the method before ordering, or to split evenly except for clearly large differences.",
+      "sources": [],
+      "share_text": "Even split or pay for your own order? Neither is objectively right. Agree on the method before the bill arrives.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "great-wall": {
+    "id": "great-wall",
+    "question": "Can you see the Great Wall of China from space with the naked eye?",
+    "nicknameA": "Tom",
+    "nicknameB": "Sara",
+    "positionA": "Of course. It's the only man-made thing visible from space, everybody knows that.",
+    "positionB": "It's a myth. The wall is narrow and the same color as the ground around it.",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "B",
+      "short_answer": "No, the Great Wall cannot be seen from space with the naked eye, so Sara is right and Tom's claim is a myth.",
+      "explanation": "Astronauts from Apollo to the ISS, and China's first astronaut Yang Liwei in 2003, have reported they could not see the wall without optical aid. The wall is far narrower than the human eye can resolve from low Earth orbit, and it blends into the surrounding terrain. It is photographed from orbit only with telephoto lenses or radar, and it cannot be seen from the Moon. Tom's claim that it is the only man-made object visible from space is also false, since larger structures would be visible under the same conditions.",
+      "nuance": "Tom is partly right that the wall can be photographed from orbit and occasionally picked out under ideal conditions, such as low sun or fresh snow, when a viewer knows where to look. Sara's line that it is the same color as the ground is a simplification, since its contrast is low rather than zero.",
+      "sources": [
+        {
+          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye? (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
+        },
+        {
+          "title": "Can you see the Great Wall of China from space? (Sky at Night Magazine)",
+          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+        }
+      ],
+      "share_text": "The Great Wall is not visible to the naked eye from space. Astronauts have confirmed it. Sara wins this one.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "hot-dog": {
+    "id": "hot-dog",
+    "question": "Is a hot dog a sandwich?",
+    "nicknameA": "Mike",
+    "nicknameB": "Lily",
+    "positionA": "Meat inside bread. That's literally what a sandwich is.",
+    "positionB": "Nobody walks into a restaurant and orders a sandwich expecting a hot dog.",
+    "verdict": {
+      "question_type": "definition",
+      "winner": "A",
+      "short_answer": "Yes: under the Merriam-Webster definition, a hot dog served in a split roll is a sandwich.",
+      "explanation": "Merriam-Webster defines a sandwich as \"two or more slices of bread or a split roll having a filling in between.\" Its entry for hot dog includes a frankfurter \"served in a long split roll.\" A hot dog in a split roll therefore meets the dictionary definition. Mike's rule that meat goes inside bread is close to this definition, though the dictionary also counts a split roll as bread. Lily's point concerns what people expect when they order, which is a matter of usage rather than the accepted definition.",
+      "nuance": "Lily is right that everyday usage is mixed. Many people picture a sandwich as filling between two separate slices, and menus usually file hot dogs apart from sandwiches. That is a fair reason to say a hot dog is an unusual sandwich, but it does not remove it from the dictionary definition.",
+      "sources": [
+        {
+          "title": "Sandwich History: 10 Words You Can Chew On (Merriam-Webster)",
+          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ],
+      "share_text": "Dictionary check: Merriam-Webster defines a sandwich as filling between slices of bread or a split roll, so a hot dog in a split roll counts.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  }
+}

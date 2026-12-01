@@ -45,6 +45,9 @@ export function AppFooter() {
               triggerClassName="cursor-pointer text-tone-400 transition hover:text-accent-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-300/40 rounded-sm"
             />
           )}
+          <LocalizedLink href="/pricing" className="transition hover:text-accent-200">
+            {t("nav.pricing")}
+          </LocalizedLink>
           <LocalizedLink href="/privacy" className="transition hover:text-accent-200">
             {t("nav.privacy")}
           </LocalizedLink>

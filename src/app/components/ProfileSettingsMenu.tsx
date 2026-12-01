@@ -12,6 +12,7 @@ import { IconButton } from "@/app/components/ui/IconButton";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { FeedbackModalTrigger } from "@/app/components/FeedbackModal";
 import { DeleteAccountButton } from "@/app/components/DeleteAccountButton";
+import { PlanSummary } from "@/app/components/PlanSummary";
 import { SocialLinksSection } from "@/app/components/SocialLinksSection";
 import { ThemeSegment } from "@/app/components/ThemeSwitcher";
 import {
@@ -463,6 +464,7 @@ export function ProfileSettingsPanel({ showTitle = true, className = "" }: Profi
       )}
 
       <div className="mt-4 flex min-h-0 flex-col gap-4">
+        <PlanSummary />
         <div className="border-t border-tone-white/10 bg-transparent sm:rounded-2xl sm:border sm:bg-tone-white/5">
           <button
             type="button"

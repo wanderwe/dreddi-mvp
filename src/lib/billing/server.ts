@@ -38,7 +38,7 @@ export async function getAllowance(who: Who): Promise<Allowance> {
   if (!planLimitsEnabled()) return { limited: false };
   if (!who.userId) return (await guestTookPart(who.secretHash)) ? { limited: true, signInRequired: true } : { limited: false };
   const [plan, used, requested] = await Promise.all([planOf(who.userId), disputesThisMonth(who.userId), hasRequested(who.userId)]);
-  return { limited: true, signInRequired: false, left: disputesLeft(plan, used), limit: PLANS[plan].disputesPerMonth, requested };
+  return { limited: true, signInRequired: false, plan, used, left: disputesLeft(plan, used), limit: PLANS[plan].disputesPerMonth, requested };
 }
 
 async function hasRequested(userId: string) {

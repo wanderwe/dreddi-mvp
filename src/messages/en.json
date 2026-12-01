@@ -36,7 +36,8 @@
         "light": "Light",
         "dark": "Dark"
       }
-    }
+    },
+    "pricing": "Pricing"
   },
   "legal": {
     "sectionEyebrow": "LEGAL",
@@ -128,7 +129,15 @@
     "emailDescription": "Transactional emails for invites and deadline reminders",
     "deadlineLabel": "Deadline reminders",
     "deadlineDescription": "When enabled, you receive reminders before a promise with a deadline ends",
-    "save": "Save"
+    "save": "Save",
+    "plan": {
+      "title": "Plan",
+      "used": "Used this month: {used} of {limit}",
+      "unlimited": "No monthly limit",
+      "resets": "Resets on {date}",
+      "more": "Get more disputes",
+      "change": "Change plan"
+    }
   },
   "promises": {
     "entity": {
@@ -1538,7 +1547,7 @@
       "not_a_side": "Only the sides can see this dispute",
       "stale": "The dispute has changed. Refresh the page.",
       "generic": "Something went wrong. Please try again.",
-      "plan_limit": "You've created {count} disputes this month. You can start new ones on {date}."
+      "plan_limit": "You've used all {count} disputes this month. New ones open on {date}."
     },
     "arena": {
       "waiting": "Waiting for you: {count}"
@@ -1645,8 +1654,7 @@
         "one": "{count} of {limit} disputes left this month",
         "other": "{count} of {limit} disputes left this month"
       },
-      "request": "I want more disputes",
-      "requested": "Request received. We'll write once more disputes are available."
+      "more": "Get more disputes"
     }
   },
   "install": {
@@ -1654,5 +1662,32 @@
     "button": "Install",
     "iosHint": "Tap Share, then Add to Home Screen",
     "close": "Close"
+  },
+  "pricing": {
+    "seoTitle": "Pricing · Dreddi knows",
+    "seoDescription": "Promises are always free. Your plan sets how many disputes Dreddi decides each month.",
+    "title": "Pricing",
+    "subtitle": "Promises are always free. Your plan sets how many disputes Dreddi decides each month.",
+    "free": "$0",
+    "perMonth": "{price} a month",
+    "disputes": {
+      "one": "{count} dispute a month",
+      "other": "{count} disputes a month"
+    },
+    "perDispute": "{price} per dispute",
+    "bestValue": "Best value",
+    "start": "Start a dispute",
+    "notify": "Notify me",
+    "notified": "Done, we'll let you know",
+    "signIn": "Sign in to get notified",
+    "current": "Your plan",
+    "soon": "Payments are coming soon. Tap Notify me and we'll email you as soon as the plan is available",
+    "notes": {
+      "reset": "Limits reset on the 1st of each month",
+      "join": "Joining someone else's dispute is always free",
+      "cancel": "Cancel anytime",
+      "refund": "Full refund within 14 days of payment",
+      "paddle": "Payments are handled by Paddle.com, our Merchant of Record. Taxes may apply at checkout depending on your country."
+    }
   }
 }

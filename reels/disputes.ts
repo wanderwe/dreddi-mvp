@@ -1,0 +1,45 @@
+// Invented disputes for the reels, in the style of "who's right" stories. Never real users' disputes.
+
+export type ReelDispute = {
+  id: string;
+  question: string;
+  nicknameA: string;
+  nicknameB: string;
+  positionA: string;
+  positionB: string;
+};
+
+export const DISPUTES: ReelDispute[] = [
+  {
+    id: "plane-seat",
+    question: "Is it rude to recline your seat on a plane?",
+    nicknameA: "Jake",
+    nicknameB: "Mia",
+    positionA: "I paid for the seat. The button is there for a reason, so I can use it.",
+    positionB: "On a short flight, while I'm eating? At least ask the person behind you first.",
+  },
+  {
+    id: "split-bill",
+    question: "Dinner with friends: split the bill evenly or pay for what you ordered?",
+    nicknameA: "Chris",
+    nicknameB: "Emma",
+    positionA: "Splitting evenly is easier and friends don't count every dollar.",
+    positionB: "I had a salad and water, they had steaks and wine. Why should I pay for that?",
+  },
+  {
+    id: "great-wall",
+    question: "Can you see the Great Wall of China from space with the naked eye?",
+    nicknameA: "Tom",
+    nicknameB: "Sara",
+    positionA: "Of course. It's the only man-made thing visible from space, everybody knows that.",
+    positionB: "It's a myth. The wall is narrow and the same color as the ground around it.",
+  },
+  {
+    id: "hot-dog",
+    question: "Is a hot dog a sandwich?",
+    nicknameA: "Mike",
+    nicknameB: "Lily",
+    positionA: "Meat inside bread. That's literally what a sandwich is.",
+    positionB: "Nobody walks into a restaurant and orders a sandwich expecting a hot dog.",
+  },
+];
