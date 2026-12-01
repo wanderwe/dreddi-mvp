@@ -15,11 +15,14 @@ export const PLANS: Record<Plan, { disputesPerMonth: number | null }> = {
 // Monthly price in US dollars, shown on the pricing page; paid through Paddle once it is live.
 export const PLAN_PRICES_USD: Partial<Record<Plan, number>> = { plus: 4.99, pro: 9.99 };
 
+// A paid subscription as profile settings show it: the next payment, or the end of a cancelled one.
+export type Billing = { nextAt: string | null; endsAt: string | null; pastDue: boolean };
+
 // What a person may do next, as /api/decide/allowance returns it.
 export type Allowance =
   | { limited: false }
   | { limited: true; signInRequired: true }
-  | { limited: true; signInRequired: false; plan: Plan; used: number; left: number | null; limit: number | null; requested: Plan | null };
+  | { limited: true; signInRequired: false; plan: Plan; used: number; left: number | null; limit: number | null; requested: Plan | null; checkout: boolean; subscribed: boolean; billing: Billing | null };
 
 export const parsePlan = (value: unknown): Plan =>
   typeof value === "string" && Object.hasOwn(PLANS, value) ? (value as Plan) : "free";

@@ -30,7 +30,7 @@ We don't sell data. We share it only with the services Dreddi can't run without:
 - Resend: email
 - Telegram: the bot
 - Google and Apple: sign-in
-- Paddle: payments. Paddle processes your card details; we never see or store them
+- Paddle: payments. Paddle processes your card details; we never see or store them.
 
 ## Retention and deletion
 - **Deleting your account:** you can delete it in settings. For 30 days you can restore it just by signing in again. After that the data is deleted for good.

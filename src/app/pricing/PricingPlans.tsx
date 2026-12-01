@@ -10,14 +10,22 @@ import {
   useLoginHref,
   useSignedIn,
 } from "@/app/decide/shared";
+import { paddlePriceIds } from "@/lib/billing/paddle";
+import { openPaddleCheckout } from "@/lib/billing/paddleClient";
 import { PLAN_PRICES_USD, PLANS, type Plan } from "@/lib/billing/plans";
+import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 
-// The three plans as cards. Until Paddle is live, «Перейти на Plus / Pro» saves a request
-// (plan_requests, one per account, the latest plan wins) instead of taking a payment.
+// The three plans as cards. «Перейти на Plus / Pro» opens Paddle's checkout for those it is open to
+// (allowance.checkout: testers until the live account is approved, then everyone); someone already paying
+// switches price on the same subscription, after confirming what is charged now (or credited, moving down).
+// For everyone else it saves a request (plan_requests).
 
 const SHOWN: Plan[] = ["free", "plus", "pro"];
 const usd = (value: number) => `$${value.toFixed(2)}`;
+const money = (value: number, currency: string) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value);
+const RANK: Record<Plan, number> = { free: 0, plus: 1, pro: 2, admin: 3 };
 const planName = (plan: Plan) => plan.charAt(0).toUpperCase() + plan.slice(1);
 
 export function PricingPlans() {
@@ -28,6 +36,13 @@ export function PricingPlans() {
   const loginHref = useLoginHref();
   const [requested, setRequested] = useState<Plan | null>(null);
   const [sending, setSending] = useState<Plan | null>(null);
+  const [paid, setPaid] = useState<Plan | null>(null);
+  // A subscriber's switch waits here for «Підтвердити»: what Paddle would charge now.
+  const [pending, setPending] = useState<{
+    plan: Plan;
+    charge: number;
+    currency: string;
+  } | null>(null);
 
   const account =
     allowance?.limited && !allowance.signInRequired ? allowance : null;
@@ -37,14 +52,61 @@ export function PricingPlans() {
   const highlightedPlan: Plan =
     account && SHOWN.includes(account.plan) ? account.plan : "pro";
 
-  const upgrade = async (plan: Plan) => {
-    setSending(plan);
+  const request = async (plan: Plan) => {
     const res = await decideFetch("/api/decide/plan-request", {
       method: "POST",
       body: JSON.stringify({ plan }),
     }).catch(() => null);
-    setSending(null);
     if (res?.ok) setRequested(plan);
+  };
+
+  const pay = async (plan: Plan) => {
+    if (account?.subscribed) {
+      const res = await decideFetch("/api/paddle/change-plan", {
+        method: "POST",
+        body: JSON.stringify({ plan, preview: true }),
+      }).catch(() => null);
+      if (!res?.ok) return;
+      const { charge, currency } = (await res.json()) as {
+        charge: number;
+        currency: string;
+      };
+      setPending({ plan, charge, currency });
+      return;
+    }
+    const priceId = paddlePriceIds()[plan];
+    const { data } = (await supabaseOptional?.auth.getSession()) ?? {
+      data: { session: null },
+    };
+    const user = data.session?.user;
+    if (!priceId || !user) return;
+    await openPaddleCheckout({
+      priceId,
+      email: user.email ?? null,
+      userId: user.id,
+      completed: () => setPaid(plan),
+    });
+  };
+
+  const switchPlan = async (plan: Plan) => {
+    setSending(plan);
+    const res = await decideFetch("/api/paddle/change-plan", {
+      method: "POST",
+      body: JSON.stringify({ plan }),
+    }).catch(() => null);
+    if (res?.ok) {
+      setPaid(plan);
+      setPending(null);
+    }
+    setSending(null);
+  };
+
+  const upgrade = async (plan: Plan) => {
+    setSending(plan);
+    await (account?.checkout ? pay(plan) : request(plan)).catch(
+      () => undefined,
+    );
+    setSending(null);
   };
 
   return (
@@ -62,6 +124,11 @@ export function PricingPlans() {
               : null;
           const highlighted = plan === highlightedPlan;
           const buttonClass = `${best ? primaryButtonClass : secondaryButtonClass} w-full text-center`;
+          // Moving down from a paid plan: «Перейти на», never «Upgrade to».
+          const lower = account ? RANK[plan] < RANK[account.plan] : false;
+          const actionLabel = t(lower ? "pricing.switchTo" : "pricing.upgrade", {
+            plan: planName(plan),
+          });
           return (
             <section
               key={plan}
@@ -106,14 +173,49 @@ export function PricingPlans() {
               </ul>
               {price && !current && (
                 <div className="mt-6">
-                  {requestedPlan === plan ? (
+                  {paid === plan ? (
+                    <p className="text-sm text-tone-300">
+                      {t(lower ? "pricing.switched" : "pricing.paid")}
+                    </p>
+                  ) : pending?.plan === plan ? (
+                    <div className="space-y-3">
+                      <p className="text-sm text-tone-200">
+                        {pending.charge > 0
+                          ? t("pricing.confirmUp", {
+                              amount: money(pending.charge, pending.currency),
+                              price: usd(price),
+                            })
+                          : t("pricing.confirmDown", { price: usd(price) })}
+                      </p>
+                      <div className="flex gap-3">
+                        <button
+                          type="button"
+                          className={`${primaryButtonClass} flex-1 text-center`}
+                          disabled={sending !== null}
+                          onClick={() => void switchPlan(plan)}
+                        >
+                          {pending.charge > 0
+                            ? t("pricing.confirm")
+                            : t("pricing.switchTo", { plan: planName(plan) })}
+                        </button>
+                        <button
+                          type="button"
+                          className={`${secondaryButtonClass} flex-1 text-center`}
+                          disabled={sending !== null}
+                          onClick={() => setPending(null)}
+                        >
+                          {t("pricing.cancel")}
+                        </button>
+                      </div>
+                    </div>
+                  ) : requestedPlan === plan && !account?.checkout ? (
                     // Once asked for, the plan's button gives way to the note, so the card keeps its height.
                     <p className="text-sm text-tone-300">
                       {t("pricing.requested", { plan: planName(plan) })}
                     </p>
                   ) : signedIn === false ? (
                     <a href={loginHref} className={buttonClass}>
-                      {t("pricing.upgrade", { plan: planName(plan) })}
+                      {actionLabel}
                     </a>
                   ) : (
                     <button
@@ -122,7 +224,7 @@ export function PricingPlans() {
                       disabled={sending !== null || signedIn === null}
                       onClick={() => void upgrade(plan)}
                     >
-                      {t("pricing.upgrade", { plan: planName(plan) })}
+                      {actionLabel}
                     </button>
                   )}
                 </div>

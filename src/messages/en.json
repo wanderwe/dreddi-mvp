@@ -135,7 +135,12 @@
       "used": "Used this month: {used} of {limit}",
       "unlimited": "No monthly limit",
       "more": "Get more disputes",
-      "change": "Change plan"
+      "change": "Change plan",
+      "manage": "Manage subscription",
+      "next": "Next payment {price} on {date}",
+      "ends": "Subscription canceled, {plan} stays active until {date}",
+      "pastDue": "We couldn't charge your card. Update it in Manage subscription.",
+      "view": "View plans"
     }
   },
   "promises": {
@@ -1679,10 +1684,17 @@
     "current": "Your plan",
     "notes": {
       "cancel": "Cancel anytime",
-      "refund": "Full refund within 14 days",
+      "refund": "14-day money-back guarantee",
       "paddle": "Payments are handled by Paddle.com, the official reseller of Dreddi (Merchant of Record). Taxes may apply at checkout depending on your country."
     },
     "upgrade": "Upgrade to {plan}",
-    "requested": "We're still setting up payments. Your request for {plan} is saved, and we'll email you once you can pay."
+    "requested": "We're still setting up payments. Your request for {plan} is saved, and we'll email you once you can pay.",
+    "paid": "Payment received. Your plan will update in a minute.",
+    "confirmUp": "{amount} will be charged now for the rest of the month, then {price} a month",
+    "confirmDown": "We'll credit the difference to your next payment. Then {price} a month.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "switchTo": "Switch to {plan}",
+    "switched": "Your plan will update in a minute"
   }
 }

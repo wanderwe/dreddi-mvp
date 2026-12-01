@@ -1,5 +1,6 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
+import { checkoutEnabledFor, subscriptionBilling } from "./paddleServer";
 import { disputesLeft, monthStart, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
 // Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
@@ -37,8 +38,24 @@ async function guestTookPart(secretHash: string) {
 export async function getAllowance(who: Who): Promise<Allowance> {
   if (!planLimitsEnabled()) return { limited: false };
   if (!who.userId) return (await guestTookPart(who.secretHash)) ? { limited: true, signInRequired: true } : { limited: false };
-  const [plan, used, requested] = await Promise.all([planOf(who.userId), disputesThisMonth(who.userId), hasRequested(who.userId)]);
-  return { limited: true, signInRequired: false, plan, used, left: disputesLeft(plan, used), limit: PLANS[plan].disputesPerMonth, requested };
+  const [plan, used, requested, billing] = await Promise.all([
+    planOf(who.userId),
+    disputesThisMonth(who.userId),
+    hasRequested(who.userId),
+    subscriptionBilling(who.userId),
+  ]);
+  return {
+    limited: true,
+    signInRequired: false,
+    plan,
+    used,
+    left: disputesLeft(plan, used),
+    limit: PLANS[plan].disputesPerMonth,
+    requested,
+    checkout: checkoutEnabledFor(who.userId),
+    subscribed: billing !== null,
+    billing,
+  };
 }
 
 // The plan this person asked for on /pricing, if any (null for none or an older request without a plan).
