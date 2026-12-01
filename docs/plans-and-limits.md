@@ -49,10 +49,11 @@ limit is soft, and the account is where the real limit lives.
 - Account with none left: the send button is disabled, and under it «Ліміт цього місяця вичерпано (3 з 3).
   Нові суперечки можна буде створити з 1 грудня.» with the button «Більше суперечок» to /pricing.
   The count line (2 or fewer left) links there too.
-- `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute.
-  Until Paddle is live, Plus and Pro have «Повідомити мене», which saves a request (`plan_requests`).
-- Profile settings, at the top: «Тариф: Plus», used this month, when the count starts again, and a link
-  to /pricing (`PlanSummary.tsx`).
+- `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute;
+  the person's own plan is marked «Ваш тариф». Until Paddle is live, «Перейти на Plus / Pro» saves a
+  request with the plan (`plan_requests.plan`, the latest click wins) and says payments are being set up.
+- Profile settings, at the top: «Тариф: Plus», used this month and a button to /pricing that closes the
+  panel (`PlanSummary.tsx`).
 
 Texts are the first version, to be adjusted after testing.
 
@@ -63,7 +64,7 @@ Texts are the first version, to be adjusted after testing.
 - Set a plan by hand: `update profiles set plan = 'plus' where id = '…';`
   Only the server and the owner can change a plan: a trigger (`profiles_guard_server_fields`) keeps
   browsers from setting it on their own profile.
-- Requests for more: `select r.created_at, p.handle, p.display_name from plan_requests r join profiles p on p.id = r.user_id order by r.created_at desc;`
+- Requests for more: `select r.created_at, r.plan, p.handle, p.display_name from plan_requests r join profiles p on p.id = r.user_id order by r.created_at desc;`
   (the email is in `auth.users`).
 
 ## Code
@@ -73,7 +74,8 @@ Texts are the first version, to be adjusted after testing.
   `checkDisputeAllowance` (called when a dispute is created or joined), plan requests.
 - `src/app/api/decide/allowance` and `src/app/api/decide/plan-request` — what the pages ask.
 - `src/app/decide/shared.tsx` — `useAllowance`, `AllowanceNote`, `SignInPrompt`.
-- Migrations: `20261127090000_profiles_plan.sql`, `20261128090000_plan_tiers_and_requests.sql`.
+- Migrations: `20261127090000_profiles_plan.sql`, `20261128090000_plan_tiers_and_requests.sql`,
+  `20261201090000_plan_requests_plan.sql`.
 
 ## Next phases
 

@@ -19,7 +19,7 @@ export const PLAN_PRICES_USD: Partial<Record<Plan, number>> = { plus: 4.99, pro:
 export type Allowance =
   | { limited: false }
   | { limited: true; signInRequired: true }
-  | { limited: true; signInRequired: false; plan: Plan; used: number; left: number | null; limit: number | null; requested: boolean };
+  | { limited: true; signInRequired: false; plan: Plan; used: number; left: number | null; limit: number | null; requested: Plan | null };
 
 export const parsePlan = (value: unknown): Plan =>
   typeof value === "string" && Object.hasOwn(PLANS, value) ? (value as Plan) : "free";

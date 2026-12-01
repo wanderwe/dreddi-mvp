@@ -134,7 +134,6 @@
       "title": "Plan",
       "used": "Used this month: {used} of {limit}",
       "unlimited": "No monthly limit",
-      "resets": "Resets on {date}",
       "more": "Get more disputes",
       "change": "Change plan"
     }
@@ -1665,9 +1664,9 @@
   },
   "pricing": {
     "seoTitle": "Pricing · Dreddi knows",
-    "seoDescription": "Promises are always free. Your plan sets how many disputes Dreddi decides each month.",
+    "seoDescription": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month.",
     "title": "Pricing",
-    "subtitle": "Promises are always free. Your plan sets how many disputes Dreddi decides each month.",
+    "subtitle": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month.",
     "free": "$0",
     "perMonth": "{price} a month",
     "disputes": {
@@ -1677,17 +1676,13 @@
     "perDispute": "{price} per dispute",
     "bestValue": "Best value",
     "start": "Start a dispute",
-    "notify": "Notify me",
-    "notified": "Done, we'll let you know",
-    "signIn": "Sign in to get notified",
     "current": "Your plan",
-    "soon": "Payments are coming soon. Tap Notify me and we'll email you as soon as the plan is available",
     "notes": {
-      "reset": "Limits reset on the 1st of each month",
-      "join": "Joining someone else's dispute is always free",
       "cancel": "Cancel anytime",
-      "refund": "Full refund within 14 days of payment",
+      "refund": "Full refund within 14 days",
       "paddle": "Payments are handled by Paddle.com, our Merchant of Record. Taxes may apply at checkout depending on your country."
-    }
+    },
+    "upgrade": "Upgrade to {plan}",
+    "requested": "We're still setting up payments. Your request for {plan} is saved, and we'll email you once you can pay."
   }
 }

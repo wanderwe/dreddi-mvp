@@ -41,17 +41,22 @@ export async function getAllowance(who: Who): Promise<Allowance> {
   return { limited: true, signInRequired: false, plan, used, left: disputesLeft(plan, used), limit: PLANS[plan].disputesPerMonth, requested };
 }
 
-async function hasRequested(userId: string) {
-  const { count } = await getAdminClient().from("plan_requests").select("user_id", { count: "exact", head: true }).eq("user_id", userId);
-  return (count ?? 0) > 0;
+// The plan this person asked for on /pricing, if any (null for none or an older request without a plan).
+async function hasRequested(userId: string): Promise<Plan | null> {
+  const { data } = await getAdminClient().from("plan_requests").select("plan").eq("user_id", userId).maybeSingle();
+  return data?.plan === "plus" || data?.plan === "pro" ? data.plan : null;
 }
 
-// «Хочу більше спорів»: there is no payment yet, so a bigger plan is asked for and set by hand.
-export async function requestBiggerPlan(userId: string | null) {
+// «Перейти на Plus / Pro» on /pricing: there is no payment yet, so the plan is asked for and set by hand.
+// One request per account; a later click replaces the plan.
+export async function requestBiggerPlan(userId: string | null, plan: unknown) {
   if (!userId) throw new JudgeError("sign_in_required", 403);
-  const { error } = await getAdminClient().from("plan_requests").upsert({ user_id: userId }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (plan !== "plus" && plan !== "pro") throw new JudgeError("Unknown plan", 400);
+  const { error } = await getAdminClient()
+    .from("plan_requests")
+    .upsert({ user_id: userId, plan, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
   if (error) throw new JudgeError(`Could not save the request: ${error.message}`, 500);
-  return { requested: true };
+  return { requested: plan };
 }
 
 // Before a new dispute (create) or a second side (join). Does nothing while limits are off.

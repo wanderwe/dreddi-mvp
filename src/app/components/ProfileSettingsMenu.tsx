@@ -464,7 +464,6 @@ export function ProfileSettingsPanel({ showTitle = true, className = "" }: Profi
       )}
 
       <div className="mt-4 flex min-h-0 flex-col gap-4">
-        <PlanSummary />
         <div className="border-t border-tone-white/10 bg-transparent sm:rounded-2xl sm:border sm:bg-tone-white/5">
           <button
             type="button"
@@ -949,6 +948,9 @@ export function ProfileSettingsPanel({ showTitle = true, className = "" }: Profi
             {error}
           </div>
         )}
+
+        {/* Last before feedback and sign-out: it loads after the rest, out of the way. */}
+        <PlanSummary />
 
         <div className="mt-4 border-t border-tone-white/10 pt-4 pb-3">
           <FeedbackModalTrigger

@@ -1,14 +1,14 @@
 "use client";
 
 import { LocalizedLink } from "@/app/components/LocalizedLink";
-import { nextMonthLabel, useAllowance } from "@/app/decide/shared";
-import { useLocale, useT } from "@/lib/i18n/I18nProvider";
+import { SheetClose } from "@/app/components/ui/sheet";
+import { secondaryButtonClass, useAllowance } from "@/app/decide/shared";
+import { useT } from "@/lib/i18n/I18nProvider";
 
-// In profile settings: the person's plan, disputes used this month and when the count starts again,
+// In profile settings: the person's plan and disputes used this month,
 // with a link to the plans. Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
 export function PlanSummary() {
   const t = useT();
-  const locale = useLocale();
   const allowance = useAllowance(true);
   if (!allowance?.limited || allowance.signInRequired) return null;
   const { plan, used, limit } = allowance;
@@ -22,12 +22,14 @@ export function PlanSummary() {
         <p className="text-xs text-tone-300">
           {limit === null ? t("profileSettings.plan.unlimited") : t("profileSettings.plan.used", { used: Math.min(used, limit), limit })}
         </p>
-        {limit !== null && <p className="text-xs text-tone-400">{t("profileSettings.plan.resets", { date: nextMonthLabel(locale) })}</p>}
       </div>
       {plan !== "admin" && (
-        <LocalizedLink href="/pricing" className="text-sm font-semibold text-accent-200 transition hover:text-accent-100">
-          {t(plan === "free" ? "profileSettings.plan.more" : "profileSettings.plan.change")}
-        </LocalizedLink>
+        // The panel lives in a sheet: closing it on the click shows the pricing page instead of leaving it behind.
+        <SheetClose asChild>
+          <LocalizedLink href="/pricing" className={`${secondaryButtonClass} py-2`}>
+            {t(plan === "free" ? "profileSettings.plan.more" : "profileSettings.plan.change")}
+          </LocalizedLink>
+        </SheetClose>
       )}
     </div>
   );
