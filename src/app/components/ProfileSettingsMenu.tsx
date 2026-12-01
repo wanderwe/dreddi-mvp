@@ -68,7 +68,7 @@ export function ProfileSettingsPanel({ showTitle = true, className = "" }: Profi
   const pathname = usePathname();
   const locale = useLocale();
   const [tagsError, setTagsError] = useState<string | null>(null);
-  const [openSection, setOpenSection] = useState<"identity" | "domains" | "notifications" | "social">(
+  const [openSection, setOpenSection] = useState<"identity" | "domains" | "notifications" | "social" | "plan">(
     "identity"
   );
   const lastHandleRef = useRef<string | null>(null);
@@ -950,7 +950,7 @@ export function ProfileSettingsPanel({ showTitle = true, className = "" }: Profi
         )}
 
         {/* Last before feedback and sign-out: it loads after the rest, out of the way. */}
-        <PlanSummary />
+        <PlanSummary open={openSection === "plan"} onOpen={() => setOpenSection("plan")} />
 
         <div className="mt-4 border-t border-tone-white/10 pt-4 pb-3">
           <FeedbackModalTrigger

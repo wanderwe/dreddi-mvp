@@ -52,8 +52,8 @@ limit is soft, and the account is where the real limit lives.
 - `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute;
   the person's own plan is marked «Ваш тариф». Until Paddle is live, «Перейти на Plus / Pro» saves a
   request with the plan (`plan_requests.plan`, the latest click wins) and says payments are being set up.
-- Profile settings, last before feedback and sign-out: a row «Тариф … Plus · 4 з 10 ›» that opens
-  /pricing and closes the panel (`PlanSummary.tsx`).
+- Profile settings, last section before feedback and sign-out: «Тариф» opens to the plan, disputes
+  used this month and a button to /pricing that closes the panel (`PlanSummary.tsx`).
 
 Texts are the first version, to be adjusted after testing.
 
