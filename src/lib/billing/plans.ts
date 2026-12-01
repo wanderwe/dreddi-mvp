@@ -33,6 +33,14 @@ export const planLimitsEnabled = () => process.env.PLAN_LIMITS_ENABLED !== "fals
 // Months are counted in UTC: a few hours off Kyiv time at the turn of a month does not matter for a limit.
 export const monthStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 
+// From when this month's disputes count: the 1st of the month, or the moment a paid subscription began
+// if that was later, so buying Plus mid-month gives the full 10 and not 10 minus what Free used.
+export const countFrom = (now: Date, subscribedAt: string | null) => {
+  const start = monthStart(now);
+  const since = subscribedAt ? new Date(subscribedAt) : null;
+  return since && since > start && since <= now ? since : start;
+};
+
 export const disputesLeft = (plan: Plan, used: number) => {
   const limit = PLANS[plan].disputesPerMonth;
   return limit === null ? null : Math.max(0, limit - used);

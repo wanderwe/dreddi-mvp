@@ -187,10 +187,10 @@ export function PricingPlans() {
                             })
                           : t("pricing.confirmDown", { price: usd(price) })}
                       </p>
-                      <div className="flex gap-3">
+                      <div className="flex flex-col gap-3">
                         <button
                           type="button"
-                          className={`${primaryButtonClass} flex-1 text-center`}
+                          className={`${primaryButtonClass} w-full text-center`}
                           disabled={sending !== null}
                           onClick={() => void switchPlan(plan)}
                         >
@@ -200,7 +200,7 @@ export function PricingPlans() {
                         </button>
                         <button
                           type="button"
-                          className={`${secondaryButtonClass} flex-1 text-center`}
+                          className={`${secondaryButtonClass} w-full text-center`}
                           disabled={sending !== null}
                           onClick={() => setPending(null)}
                         >

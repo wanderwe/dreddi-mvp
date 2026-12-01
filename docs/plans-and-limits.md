@@ -21,6 +21,8 @@ Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There i
 | Admin | no monthly limit         | owner only            | not sold               |
 
 - A month starts on the 1st (UTC).
+- In the month someone starts paying, disputes count from the purchase (`paddle_subscriptions.started_at`),
+  so Plus bought mid-month gives the full 10 until the 1st; switching Plus ↔ Pro keeps that date.
 - Counted: disputes for two the person created (side A) and chat disputes they created, by account,
   so disputes made as a guest and adopted on sign-in count too.
 - Not counted: joining as the opponent, taking a side or writing an argument in a chat dispute,

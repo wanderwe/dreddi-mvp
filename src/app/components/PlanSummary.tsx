@@ -81,7 +81,7 @@ export function PlanSummary({
         <div
           className={`overflow-hidden pb-5 transition-opacity duration-300 sm:px-4 sm:pb-4 ${open ? "opacity-100" : "opacity-0"}`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
+          <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="space-y-0.5">
               <div className="text-sm font-medium text-tone-white">
                 {planName(plan)}
@@ -105,7 +105,7 @@ export function PlanSummary({
             {allowance.subscribed ? (
               <button
                 type="button"
-                className={`${secondaryButtonClass} py-2`}
+                className={`${secondaryButtonClass} w-full py-2 sm:w-auto`}
                 disabled={opening}
                 onClick={() => void manage()}
               >
@@ -115,7 +115,7 @@ export function PlanSummary({
               <SheetClose asChild>
                 <LocalizedLink
                   href="/pricing"
-                  className={`${secondaryButtonClass} py-2`}
+                  className={`${secondaryButtonClass} w-full py-2 sm:w-auto`}
                 >
                   {t(
                     plan === "free"

@@ -1,7 +1,7 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
-import { checkoutEnabledFor, subscriptionBilling } from "./paddleServer";
-import { disputesLeft, monthStart, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
+import { checkoutEnabledFor, paidSubscription } from "./paddleServer";
+import { countFrom, disputesLeft, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
 // Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
 // after that they sign in. A signed-in person creates up to their plan's disputes a month; joining is free.
@@ -13,11 +13,12 @@ export async function planOf(userId: string): Promise<Plan> {
   return parsePlan(data?.plan);
 }
 
-// Disputes this person created this month: as side A of a dispute for two, or as the creator of a chat
-// dispute. Counted by account, so disputes made as a guest and adopted on sign-in count too.
-export async function disputesThisMonth(userId: string, now = new Date()) {
+// Disputes this person created since a moment (the month's start, see countFrom): as side A of a dispute
+// for two, or as the creator of a chat dispute. Counted by account, so disputes made as a guest and
+// adopted on sign-in count too.
+export async function disputesSince(userId: string, from: Date) {
   const admin = getAdminClient();
-  const since = monthStart(now).toISOString();
+  const since = from.toISOString();
   const [{ count: quick }, { count: chat }] = await Promise.all([
     admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("role", "A").eq("user_id", userId).gte("joined_at", since),
     admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_user_id", userId).gte("created_at", since),
@@ -38,12 +39,13 @@ async function guestTookPart(secretHash: string) {
 export async function getAllowance(who: Who): Promise<Allowance> {
   if (!planLimitsEnabled()) return { limited: false };
   if (!who.userId) return (await guestTookPart(who.secretHash)) ? { limited: true, signInRequired: true } : { limited: false };
-  const [plan, used, requested, billing] = await Promise.all([
+  const [plan, requested, paid] = await Promise.all([
     planOf(who.userId),
-    disputesThisMonth(who.userId),
     hasRequested(who.userId),
-    subscriptionBilling(who.userId),
+    paidSubscription(who.userId),
   ]);
+  const used = await disputesSince(who.userId, countFrom(new Date(), paid?.startedAt ?? null));
+  const billing = paid?.billing ?? null;
   return {
     limited: true,
     signInRequired: false,
