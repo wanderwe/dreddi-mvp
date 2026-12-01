@@ -105,8 +105,13 @@ export function PricingPlans() {
                 )}
               </ul>
               {price && !current && (
-                <div className="mt-6 space-y-3">
-                  {signedIn === false ? (
+                <div className="mt-6">
+                  {requestedPlan === plan ? (
+                    // Once asked for, the plan's button gives way to the note, so the card keeps its height.
+                    <p className="text-sm text-tone-300">
+                      {t("pricing.requested", { plan: planName(plan) })}
+                    </p>
+                  ) : signedIn === false ? (
                     <a href={loginHref} className={buttonClass}>
                       {t("pricing.upgrade", { plan: planName(plan) })}
                     </a>
@@ -119,11 +124,6 @@ export function PricingPlans() {
                     >
                       {t("pricing.upgrade", { plan: planName(plan) })}
                     </button>
-                  )}
-                  {requestedPlan === plan && (
-                    <p className="text-sm text-tone-300">
-                      {t("pricing.requested", { plan: planName(plan) })}
-                    </p>
                   )}
                 </div>
               )}

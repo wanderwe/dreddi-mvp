@@ -40,9 +40,6 @@ export function AppFooter() {
       <div className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-3 px-6 py-6 text-xs sm:flex-row sm:gap-3">
         <span>© {year} Dreddi knows</span>
         <div className="flex w-full flex-col items-center gap-1 text-center sm:w-auto sm:flex-row sm:gap-4 sm:text-left">
-          <LocalizedLink href="/pricing" className="transition hover:text-accent-200">
-            {t("nav.pricing")}
-          </LocalizedLink>
           {canSendFeedback && (
             <FeedbackModalTrigger
               triggerClassName="cursor-pointer text-tone-400 transition hover:text-accent-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-300/40 rounded-sm"
@@ -53,6 +50,9 @@ export function AppFooter() {
           </LocalizedLink>
           <LocalizedLink href="/terms" className="transition hover:text-accent-200">
             {t("nav.terms")}
+          </LocalizedLink>
+          <LocalizedLink href="/pricing" className="transition hover:text-accent-200">
+            {t("nav.pricing")}
           </LocalizedLink>
           {shortSha && (
             <span className="text-[10px] uppercase tracking-[0.15em] text-tone-500">

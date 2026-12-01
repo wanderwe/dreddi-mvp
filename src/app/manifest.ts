@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { THEME_COLORS } from "@/lib/theme";
+import { DEFAULT_THEME, THEME_COLORS } from "@/lib/theme";
 
 // Lets a phone install the site as an app (home screen icon, opens without the browser bar).
 // One manifest for both languages: the start page sends each visitor to their own locale.
@@ -15,8 +15,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: THEME_COLORS.light,
-    theme_color: THEME_COLORS.light,
+    background_color: THEME_COLORS[DEFAULT_THEME],
+    theme_color: THEME_COLORS[DEFAULT_THEME],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
