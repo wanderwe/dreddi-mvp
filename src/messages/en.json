@@ -132,10 +132,8 @@
     "save": "Save",
     "plan": {
       "title": "Plan",
-      "used": "Used this month: {used} of {limit}",
-      "unlimited": "No monthly limit",
-      "more": "Get more disputes",
-      "change": "Change plan"
+      "used": "{used} of {limit}",
+      "unlimited": "no limit"
     }
   },
   "promises": {
