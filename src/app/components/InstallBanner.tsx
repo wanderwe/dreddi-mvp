@@ -62,11 +62,23 @@ export function InstallBanner() {
   return (
     <div
       role="dialog"
-      aria-label={t("install.text")}
+      aria-label={t(mode === "ios" ? "install.iosTitle" : "install.text")}
       className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-tone-white/10 bg-tone-950/95 p-4 text-sm text-tone-100 shadow-2xl shadow-tone-black/60 backdrop-blur md:hidden"
     >
       <div className="flex items-start gap-3">
-        <p className="flex-1 leading-snug">{t("install.text")}</p>
+        {mode === "ios" ? (
+          <>
+            {/* The app's own icon, so the banner reads as Dreddi and not as an ad. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon-192.png" alt="" className="h-11 w-11 shrink-0 rounded-xl" />
+            <div className="flex-1 space-y-1">
+              <p className="font-semibold leading-snug text-tone-white">{t("install.iosTitle")}</p>
+              <p className="leading-snug text-tone-200">{t("install.iosText")}</p>
+            </div>
+          </>
+        ) : (
+          <p className="flex-1 leading-snug">{t("install.text")}</p>
+        )}
         <button
           type="button"
           onClick={close}
@@ -85,7 +97,9 @@ export function InstallBanner() {
           {t("install.button")}
         </button>
       ) : (
-        <p className="mt-2 text-tone-300">{t("install.iosHint")}</p>
+        <p className="mt-3 rounded-xl bg-tone-white/5 px-3 py-2 leading-snug text-tone-300">
+          {t("install.iosHint")}
+        </p>
       )}
     </div>
   );

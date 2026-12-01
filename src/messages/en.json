@@ -1664,7 +1664,9 @@
   "install": {
     "text": "Install Dreddi on your phone to get promise and verdict alerts right away",
     "button": "Install",
-    "iosHint": "Tap Share, then Add to Home Screen",
+    "iosTitle": "Dreddi as an app on your iPhone",
+    "iosText": "Opens from your Home Screen in one tap, and promise and verdict alerts arrive right away",
+    "iosHint": "Find Share in Safari, then Add to Home Screen. If it's not there, tap View More.",
     "close": "Close"
   },
   "pricing": {
