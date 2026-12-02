@@ -1674,9 +1674,9 @@
   },
   "pricing": {
     "seoTitle": "Pricing · Dreddi knows",
-    "seoDescription": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month: in Who's right? or in arbitration on a promise.",
+    "seoDescription": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month.",
     "title": "Pricing",
-    "subtitle": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month: in Who's right? or in arbitration on a promise.",
+    "subtitle": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month.",
     "free": "$0",
     "perMonth": "{price} a month",
     "disputes": {
