@@ -24,7 +24,7 @@ export type Billing = { nextAt: string | null; endsAt: string | null; pastDue: b
 export type Allowance =
   | { limited: false }
   | { limited: true; signInRequired: true }
-  | { limited: true; signInRequired: false; plan: Plan; used: number; arbitration: number; left: number | null; limit: number | null; requested: Plan | null; checkout: boolean; subscribed: boolean; billing: Billing | null };
+  | { limited: true; signInRequired: false; plan: Plan; used: number; arbitration: number; left: number | null; limit: number | null; requested: Plan | null; checkout: boolean; subscribed: boolean; billing: Billing | null; resetsAt: string };
 
 export const parsePlan = (value: unknown): Plan =>
   typeof value === "string" && Object.hasOwn(PLANS, value) ? (value as Plan) : "free";
@@ -35,13 +35,23 @@ export const planLimitsEnabled = () => process.env.PLAN_LIMITS_ENABLED !== "fals
 // Months are counted in UTC: a few hours off Kyiv time at the turn of a month does not matter for a limit.
 export const monthStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 
-// From when this month's disputes count: the 1st of the month, or the moment the person first started
-// paying if that was later, so a first Plus bought mid-month gives the full 10 and not 10 minus what Free
-// used. Only the first purchase: a later subscription counts from the 1st (see firstPaidStart).
-export const countFrom = (now: Date, subscribedAt: string | null) => {
-  const start = monthStart(now);
-  const since = subscribedAt ? new Date(subscribedAt) : null;
-  return since && since > start && since <= now ? since : start;
+// From when disputes count. Free: from the 1st of the month. A paid subscription: from the start of the paid
+// period (the day of payment, monthly), so each payment gives exactly its plan's number (decided 2026-12-02).
+// If the period has ended and Paddle's news of the renewal is late, the new period starts where the old ended.
+export type PaidPeriod = { start: string | null; end: string | null };
+export const countFrom = (now: Date, period: PaidPeriod | null) => {
+  // No period, or one starting in the future (clock skew): the calendar month, never hiding disputes made.
+  if (!period?.start || new Date(period.start) > now) return monthStart(now);
+  if (period.end && new Date(period.end) <= now) return new Date(period.end);
+  return new Date(period.start);
+};
+
+// When the limit starts again, for «Він поновиться …»: the next payment while one is due; otherwise the 1st
+// of the next month, after a cancelled plan ends if it is cancelled (it then counts as Free from the 1st).
+export const limitResetsAt = (now: Date, billing: Billing | null) => {
+  if (billing?.nextAt && new Date(billing.nextAt) > now) return new Date(billing.nextAt);
+  const base = billing?.endsAt && new Date(billing.endsAt) > now ? new Date(billing.endsAt) : now;
+  return new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 1));
 };
 
 export const disputesLeft = (plan: Plan, used: number) => {

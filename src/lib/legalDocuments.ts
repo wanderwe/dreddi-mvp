@@ -23,11 +23,11 @@ const LEGAL_DOCUMENTS: Record<LegalDocumentType, Record<string, { title: string;
   terms: {
     en: {
       title: "Terms of Service",
-      updatedAt: "2026-11-30",
+      updatedAt: "2026-12-02",
     },
     uk: {
       title: "Умови користування",
-      updatedAt: "2026-11-30",
+      updatedAt: "2026-12-02",
     },
   },
 };

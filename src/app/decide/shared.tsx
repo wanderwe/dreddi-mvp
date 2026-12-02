@@ -83,8 +83,12 @@ export function useMyName(signedIn: boolean | null) {
 
 // The 1st of next month, as «1 грудня» / "December 1": when a monthly limit starts again.
 export const nextMonthLabel = (locale: string, now = new Date()) =>
+  dayLabel(locale, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)));
+
+// A day as «25 грудня» / "December 25", in UTC like the limits.
+export const dayLabel = (locale: string, date: Date | string) =>
   new Intl.DateTimeFormat(locale === "en" ? "en-US" : "uk-UA", { day: "numeric", month: "long", timeZone: "UTC" }).format(
-    new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+    new Date(date)
   );
 
 export function useErrorText() {
@@ -137,7 +141,7 @@ export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
   if (allowance.left === 0) {
     return (
       <div className="space-y-2 text-sm text-tone-300">
-        <p>{t("decide.errors.plan_limit", { count: allowance.limit, date: nextMonthLabel(locale) })}</p>
+        <p>{t("decide.errors.plan_limit", { count: allowance.limit, date: dayLabel(locale, allowance.resetsAt) })}</p>
         <LocalizedLink href="/pricing" className={`${secondaryButtonClass} w-full sm:w-auto`}>
           {t("decide.allowance.more")}
         </LocalizedLink>

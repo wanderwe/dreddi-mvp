@@ -1,7 +1,7 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
 import { checkoutEnabledFor, paidSubscription } from "./paddleServer";
-import { casesOpenedBy, countFrom, disputesLeft, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
+import { casesOpenedBy, countFrom, disputesLeft, limitResetsAt, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
 // Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
 // after that they sign in. A signed-in person creates up to their plan's disputes a month; joining is free.
@@ -13,7 +13,7 @@ export async function planOf(userId: string): Promise<Plan> {
   return parsePlan(data?.plan);
 }
 
-// Disputes this person created since a moment (the month's start, see countFrom): as side A of a dispute
+// Disputes this person created since a moment (the month's or paid period's start, see countFrom): as side A of a dispute
 // for two, as the creator of a chat dispute, or as the one who opened an arbitration case on a deal.
 // Counted by account, so disputes made as a guest and adopted on sign-in count too.
 export async function disputesSince(userId: string, from: Date): Promise<{ used: number; arbitration: number }> {
@@ -73,7 +73,8 @@ export async function getAllowance(who: Who): Promise<Allowance> {
     hasRequested(who.userId),
     paidSubscription(who.userId),
   ]);
-  const { used, arbitration } = await disputesSince(who.userId, countFrom(new Date(), paid?.startedAt ?? null));
+  const now = new Date();
+  const { used, arbitration } = await disputesSince(who.userId, countFrom(now, paid?.period ?? null));
   const billing = paid?.billing ?? null;
   return {
     limited: true,
@@ -87,6 +88,7 @@ export async function getAllowance(who: Who): Promise<Allowance> {
     checkout: checkoutEnabledFor(who.userId),
     subscribed: billing !== null,
     billing,
+    resetsAt: limitResetsAt(now, billing).toISOString(),
   };
 }
 

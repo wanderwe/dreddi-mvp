@@ -222,7 +222,8 @@ type LoadedCase = Awaited<ReturnType<typeof loadCase>>;
 // Only an open promise can still be decided; once confirmed or disputed the case is closed.
 const OPEN_STATUSES = ["active", "completed_by_promisor"];
 // The other side never took it on: the invite expired, was declined or withdrawn. Nothing to decide.
-const DEAD_INVITES: InviteStatus[] = ["expired", "declined", "cancelled_by_creator"];
+// A case is open only once the other side joined: before that nobody agreed to the promise (decided 2026-12-02).
+const DEAD_INVITES: InviteStatus[] = ["expired", "declined", "cancelled_by_creator", "awaiting_acceptance"];
 
 // The counter-obligation in words: who set it (its owner, whom it protects) and whether it was marked met.
 const describeCounterObligation = (promise: PromiseRow) => {

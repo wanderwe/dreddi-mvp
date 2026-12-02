@@ -3,7 +3,7 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
 import { firstPaidStart, PAID_STATUSES, paddleEnvironment, paddlePriceIds, planForSubscription } from "./paddle";
-import type { Billing, Plan } from "./plans";
+import type { Billing, PaidPeriod, Plan } from "./plans";
 
 export { verifyPaddleSignature } from "./paddleSignature";
 
@@ -26,7 +26,7 @@ type SubscriptionEvent = {
   started_at?: string | null;
   items?: { price?: { id?: string } }[];
   custom_data?: { user_id?: unknown } | null;
-  current_billing_period?: { ends_at?: string } | null;
+  current_billing_period?: { starts_at?: string; ends_at?: string } | null;
   scheduled_change?: { action?: string; effective_at?: string } | null;
 };
 
@@ -63,6 +63,7 @@ export async function applySubscriptionEvent(sub: SubscriptionEvent, occurredAt:
       price_id: priceId,
       status: sub.status,
       started_at: firstPaidStart(current?.started_at, sub.started_at),
+      current_period_start: sub.current_billing_period?.starts_at ?? null,
       current_period_end: sub.current_billing_period?.ends_at ?? null,
       scheduled_cancel_at: sub.scheduled_change?.action === "cancel" ? (sub.scheduled_change.effective_at ?? null) : null,
       event_occurred_at: occurredAt,
@@ -81,16 +82,16 @@ export async function applySubscriptionEvent(sub: SubscriptionEvent, occurredAt:
 async function subscriptionOf(userId: string) {
   const { data } = await getAdminClient()
     .from("paddle_subscriptions")
-    .select("subscription_id,customer_id,price_id,status,started_at,current_period_end,scheduled_cancel_at")
+    .select("subscription_id,customer_id,price_id,status,current_period_start,current_period_end,scheduled_cancel_at")
     .eq("user_id", userId)
     .maybeSingle();
   return data && PAID_STATUSES.includes(data.status) ? data : null;
 }
 
 // For «Тариф» in profile settings: when the next payment is due, or when a cancelled plan ends,
-// and whether Paddle could not charge the card; and when the person first started paying, for the limit.
+// and whether Paddle could not charge the card; and the paid period, which the limit is counted over.
 // null for someone without a paid subscription.
-export async function paidSubscription(userId: string): Promise<{ billing: Billing; startedAt: string | null } | null> {
+export async function paidSubscription(userId: string): Promise<{ billing: Billing; period: PaidPeriod } | null> {
   const sub = await subscriptionOf(userId);
   if (!sub) return null;
   return {
@@ -99,7 +100,7 @@ export async function paidSubscription(userId: string): Promise<{ billing: Billi
       endsAt: sub.scheduled_cancel_at,
       pastDue: sub.status === "past_due",
     },
-    startedAt: sub.started_at,
+    period: { start: sub.current_period_start, end: sub.current_period_end },
   };
 }
 

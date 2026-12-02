@@ -21,7 +21,20 @@ You are responsible for what you post. We may hide or remove content that breaks
 The bot is also subject to Telegram's rules. When you call Dreddi into a group, make sure the members don't mind.
 
 ## Plans and payment
-Promises are free. The number of disputes a month depends on your plan, with prices on the Pricing page. Subscriptions renew monthly until you cancel. You can cancel anytime, and your plan stays active until the end of the paid month. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+Promises are free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month, with prices on the Pricing page. Taxes may be added at checkout depending on your country. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+
+## What counts as a dispute
+- A dispute you create on the site: for two or for a chat.
+- Contacting Dreddi in Promise arbitration when there is another side. It counts once per promise, for whoever contacted Dreddi first.
+
+Not counted: joining someone else's dispute, a vote or argument in a chat dispute, the other side's replies in arbitration, approving a ruling, and the "Dreddi check" on a promise to yourself.
+
+## Limit and subscription
+- On Free, the dispute limit resets on the 1st of each month (UTC).
+- On a paid plan, the limit covers the paid month: from the day of payment to the next payment. The subscription renews monthly on that day until you cancel.
+- Unused disputes don't carry over.
+- Moving from Plus to Pro takes effect at once, and the difference for the rest of the paid month is charged. When moving from Pro to Plus, the difference is credited to your next payment. The paid month stays the same.
+- You can cancel anytime, and your plan stays active until the end of the paid month. Then your account moves to Free, and disputes already used this calendar month count toward its limit.
 
 ## Refunds
 If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com or contact us through paddle.net. After a refund, your account moves back to Free.

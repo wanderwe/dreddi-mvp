@@ -13,8 +13,8 @@ import { PLAN_PRICES_USD } from "@/lib/billing/plans";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 
 // In profile settings, a section like the ones above it: «Тариф» opens to the plan, disputes used this
-// month and a button to /pricing that closes the panel (it lives in a sheet), or, for a subscriber,
-// «Керувати підпискою» to Paddle's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
+// month and a button to /pricing that closes the panel (it lives in a sheet), and, for a subscriber,
+// also «Керувати підпискою» to Paddle's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
 
 const planName = (plan: string) => plan.charAt(0).toUpperCase() + plan.slice(1);
 
@@ -90,14 +90,15 @@ export function PlanSummary({
                 {limit === null
                   ? t("profileSettings.plan.unlimited")
                   : // What the count went on, once part of it was arbitration: so a case does not surprise.
+                    // While a payment is due, the limit is per paid period and starts again with it.
                     allowance.arbitration > 0 && used <= limit
-                    ? t("profileSettings.plan.usedSplit", {
+                    ? t(billing?.nextAt ? "profileSettings.plan.usedSplitPaid" : "profileSettings.plan.usedSplit", {
                         used,
                         limit,
                         disputes: used - allowance.arbitration,
                         cases: allowance.arbitration,
                       })
-                    : t("profileSettings.plan.used", {
+                    : t(billing?.nextAt ? "profileSettings.plan.usedPaid" : "profileSettings.plan.used", {
                         used: Math.min(used, limit),
                         limit,
                       })}
@@ -110,16 +111,9 @@ export function PlanSummary({
                 </p>
               )}
             </div>
-            {allowance.subscribed ? (
-              <button
-                type="button"
-                className={`${secondaryButtonClass} w-full py-2 sm:w-auto`}
-                disabled={opening}
-                onClick={() => void manage()}
-              >
-                {t("profileSettings.plan.manage")}
-              </button>
-            ) : (
+            {/* A subscriber changes the plan on /pricing (Plus ↔ Pro, with the charge shown first) and the
+                card, invoices or cancellation in Paddle's portal. */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <SheetClose asChild>
                 <LocalizedLink
                   href="/pricing"
@@ -134,7 +128,17 @@ export function PlanSummary({
                   )}
                 </LocalizedLink>
               </SheetClose>
-            )}
+              {allowance.subscribed && (
+                <button
+                  type="button"
+                  className={`${secondaryButtonClass} w-full py-2 sm:w-auto`}
+                  disabled={opening}
+                  onClick={() => void manage()}
+                >
+                  {t("profileSettings.plan.manage")}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

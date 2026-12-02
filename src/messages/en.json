@@ -133,7 +133,9 @@
     "plan": {
       "title": "Plan",
       "used": "Used this month: {used} of {limit}",
-      "usedSplit": "Used this month: {used} of {limit} ({disputes} in Who's right?, {cases} in arbitration)",
+      "usedSplit": "Used this month: {used} of {limit} ({disputes} in Who's right?, {cases} in Promise arbitration)",
+      "usedPaid": "Used {used} of {limit}, resets with your next payment",
+      "usedSplitPaid": "Used {used} of {limit} ({disputes} in Who's right?, {cases} in Promise arbitration). The limit resets with your next payment.",
       "unlimited": "No monthly limit",
       "more": "Get more disputes",
       "change": "Change plan",

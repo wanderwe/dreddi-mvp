@@ -413,13 +413,13 @@ export default function ConfirmPromisePage() {
               )}
 
               {canReview ? (
-                <div className="mt-6 flex flex-wrap gap-3 sm:justify-end">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
                   <button
                     ref={confirmButtonRef}
                     type="button"
                     onClick={onConfirm}
                     disabled={actionBusy !== null}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:shadow-none"
+                    className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 w-full px-4 py-3 sm:w-auto sm:py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:shadow-none"
                   >
                     {actionBusy === "confirm" ? t("promises.confirm.confirming") : t("promises.confirm.confirm")}
                   </button>
@@ -429,7 +429,7 @@ export default function ConfirmPromisePage() {
                     type="button"
                     onClick={() => setShowDispute(true)}
                     disabled={actionBusy !== null}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-danger-400/40 bg-red-500/10 px-4 py-2 text-sm font-semibold text-danger-100 shadow-lg shadow-danger-900/30 transition hover:bg-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:bg-red-500/10"
+                    className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-danger-400/40 bg-red-500/10 w-full px-4 py-3 sm:w-auto sm:py-2 text-sm font-semibold text-danger-100 shadow-lg shadow-danger-900/30 transition hover:bg-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:bg-red-500/10"
                   >
                     {actionBusy === "dispute" ? t("promises.confirm.sending") : t("promises.confirm.dispute")}
                   </button>

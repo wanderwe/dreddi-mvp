@@ -20,19 +20,23 @@ Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There i
 | Pro   | 30                       | ~$1.50                | $9.99         |
 | Admin | no monthly limit         | owner only            | not sold               |
 
-- A month starts on the 1st (UTC).
-- In the month someone first starts paying, disputes count from the purchase (`paddle_subscriptions.started_at`,
-  the first subscription's start, never overwritten), so a first Plus bought mid-month gives the full 10 until
-  the 1st. A later subscription (after cancelling) counts from the 1st like everyone; Plus ↔ Pro keeps the date.
+- Free: a month starts on the 1st (UTC).
+- Paid (decided 2026-12-02): disputes count per paid period, from the day of payment to the next one
+  (`paddle_subscriptions.current_period_start` / `current_period_end`), so each payment gives exactly its
+  plan's number. The first version counted from the purchase to the 1st and then from the 1st again, which
+  gave a mid-month buyer two limits for one payment. Plus ↔ Pro keeps the period. After a cancelled plan
+  ends the person is Free, counted from the 1st, disputes of the paid period in this month included.
+  The «resets on» date is the next payment, or the 1st after a cancelled plan ends (`limitResetsAt`).
 - Counted: disputes for two the person created (side A), chat disputes they created, and arbitration
-  cases they opened on a deal (the first message to Dreddi on a promise with another side, even one still
-  waiting for that side to accept), by account, so disputes made as a guest and adopted on sign-in count too.
+  cases they opened on a deal (the first message to Dreddi on a promise with another side), by account, so disputes made as a guest and adopted on sign-in count too.
 - Not counted: joining as the opponent, taking a side or writing an argument in a chat dispute,
   disputes started from the Telegram bot.
 - Arbitration (decided 2026-12-02): opening a case on a deal counts as 1 dispute for whoever writes first.
   The other side's replies, later messages and approvals are free; the beta limits stay (30 messages a case,
   100 a person a day). «Перевірка Дредді» on a promise to oneself (`isSelfPromise`) is free: without it such a
   promise cannot be closed. Cases opened before 2026-12-02 were in November, so the month count skips them.
+  Arbitration opens only once the other side accepted the invite (decided 2026-12-02): before that they have
+  not agreed to the promise, and an invite that expires would close the case with the dispute already spent.
 - The daily anti-abuse limits apply to every plan, Admin included: 10 disputes a day of each kind
   per person, 30 per IP, 300 verdicts a day for the whole service, and the daily AI budget
   (`AI_DAILY_BUDGET_USD`).

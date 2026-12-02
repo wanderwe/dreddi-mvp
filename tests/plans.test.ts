@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { casesOpenedBy, countFrom, disputesLeft, monthStart, parsePlan, planLimitsEnabled } from "../src/lib/billing/plans";
+import { casesOpenedBy, countFrom, disputesLeft, limitResetsAt, monthStart, parsePlan, planLimitsEnabled } from "../src/lib/billing/plans";
 
 test("plans: free 3, plus 10, pro 30 disputes a month, admin no monthly limit", () => {
   assert.equal(disputesLeft("free", 0), 3);
@@ -24,14 +24,29 @@ test("plans: the month starts on the 1st, UTC", () => {
   assert.equal(monthStart(new Date("2027-01-01T00:00:00Z")).toISOString(), "2027-01-01T00:00:00.000Z");
 });
 
-test("plans: in the month of purchase, disputes count from the purchase", () => {
+test("plans: free counts from the 1st, a subscription from the start of its paid period", () => {
   const now = new Date("2026-12-20T12:00:00Z");
   assert.equal(countFrom(now, null).toISOString(), "2026-12-01T00:00:00.000Z");
-  assert.equal(countFrom(now, "2026-12-15T09:00:00Z").toISOString(), "2026-12-15T09:00:00.000Z");
-  // Bought last month: from the 1st, like everyone.
-  assert.equal(countFrom(now, "2026-11-15T09:00:00Z").toISOString(), "2026-12-01T00:00:00.000Z");
-  // A date in the future (clock skew) never hides disputes already made.
-  assert.equal(countFrom(now, "2026-12-25T00:00:00Z").toISOString(), "2026-12-01T00:00:00.000Z");
+  // Paid on 25 Nov: the period runs to 25 Dec, across the 1st, and is counted as one.
+  const period = { start: "2026-11-25T09:00:00Z", end: "2026-12-25T09:00:00Z" };
+  assert.equal(countFrom(now, period).toISOString(), "2026-11-25T09:00:00.000Z");
+  // Renewal news late: the new period starts where the old one ended.
+  assert.equal(countFrom(new Date("2026-12-25T10:00:00Z"), period).toISOString(), "2026-12-25T09:00:00.000Z");
+  // A start in the future (clock skew) never hides disputes already made.
+  assert.equal(countFrom(now, { start: "2026-12-25T00:00:00Z", end: null }).toISOString(), "2026-12-01T00:00:00.000Z");
+  // Stored before the period start was kept: the calendar month.
+  assert.equal(countFrom(now, { start: null, end: "2026-12-25T09:00:00Z" }).toISOString(), "2026-12-01T00:00:00.000Z");
+});
+
+test("plans: the limit starts again on the next payment, or on the 1st after a cancelled plan ends", () => {
+  const now = new Date("2026-12-20T12:00:00Z");
+  assert.equal(limitResetsAt(now, null).toISOString(), "2027-01-01T00:00:00.000Z");
+  const paying = { nextAt: "2026-12-25T09:00:00Z", endsAt: null, pastDue: false };
+  assert.equal(limitResetsAt(now, paying).toISOString(), "2026-12-25T09:00:00.000Z");
+  const cancelled = { nextAt: null, endsAt: "2026-12-25T09:00:00Z", pastDue: false };
+  assert.equal(limitResetsAt(now, cancelled).toISOString(), "2027-01-01T00:00:00.000Z");
+  const cancelledNextMonth = { nextAt: null, endsAt: "2027-01-10T09:00:00Z", pastDue: false };
+  assert.equal(limitResetsAt(now, cancelledNextMonth).toISOString(), "2027-02-01T00:00:00.000Z");
 });
 
 test("plans: limits are on unless the flag says false", () => {
