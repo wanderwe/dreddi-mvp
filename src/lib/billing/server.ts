@@ -1,7 +1,7 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
 import { checkoutEnabledFor, paidSubscription } from "./paddleServer";
-import { countFrom, disputesLeft, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
+import { casesOpenedBy, countFrom, disputesLeft, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
 // Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
 // after that they sign in. A signed-in person creates up to their plan's disputes a month; joining is free.
@@ -14,16 +14,45 @@ export async function planOf(userId: string): Promise<Plan> {
 }
 
 // Disputes this person created since a moment (the month's start, see countFrom): as side A of a dispute
-// for two, or as the creator of a chat dispute. Counted by account, so disputes made as a guest and
-// adopted on sign-in count too.
-export async function disputesSince(userId: string, from: Date) {
+// for two, as the creator of a chat dispute, or as the one who opened an arbitration case on a deal.
+// Counted by account, so disputes made as a guest and adopted on sign-in count too.
+export async function disputesSince(userId: string, from: Date): Promise<{ used: number; arbitration: number }> {
   const admin = getAdminClient();
   const since = from.toISOString();
   const [{ count: quick }, { count: chat }] = await Promise.all([
     admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("role", "A").eq("user_id", userId).gte("joined_at", since),
     admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_user_id", userId).gte("created_at", since),
   ]);
-  return (quick ?? 0) + (chat ?? 0);
+  const arbitration = await casesOpenedSince(userId, from);
+  return { used: (quick ?? 0) + (chat ?? 0) + arbitration, arbitration };
+}
+
+// Arbitration cases this person opened since a moment: they wrote to Dreddi first on a deal. A promise
+// to oneself is Dreddi's check and stays free; replies and approvals in someone else's case are free.
+async function casesOpenedSince(userId: string, from: Date) {
+  const admin = getAdminClient();
+  const { data: mine } = await admin
+    .from("judge_messages")
+    .select("promise_id")
+    .eq("author_id", userId)
+    .is("approves_message_id", null)
+    .gte("created_at", from.toISOString());
+  const ids = [...new Set((mine ?? []).map((row) => row.promise_id as string))];
+  if (ids.length === 0) return 0;
+  const [{ data: rows }, { data: promises }] = await Promise.all([
+    admin
+      .from("judge_messages")
+      .select("promise_id,author_id,created_at")
+      .in("promise_id", ids)
+      .neq("author_role", "judge")
+      .is("approves_message_id", null)
+      .order("created_at", { ascending: true }),
+    admin
+      .from("promises")
+      .select("id,activated_without_counterparty,activated_without_counterparty_at,invited_at,counterparty_id")
+      .in("id", ids),
+  ]);
+  return casesOpenedBy(userId, from, rows ?? [], promises ?? []);
 }
 
 // Whether this browser already took part in a dispute without an account.
@@ -44,13 +73,14 @@ export async function getAllowance(who: Who): Promise<Allowance> {
     hasRequested(who.userId),
     paidSubscription(who.userId),
   ]);
-  const used = await disputesSince(who.userId, countFrom(new Date(), paid?.startedAt ?? null));
+  const { used, arbitration } = await disputesSince(who.userId, countFrom(new Date(), paid?.startedAt ?? null));
   const billing = paid?.billing ?? null;
   return {
     limited: true,
     signInRequired: false,
     plan,
     used,
+    arbitration,
     left: disputesLeft(plan, used),
     limit: PLANS[plan].disputesPerMonth,
     requested,

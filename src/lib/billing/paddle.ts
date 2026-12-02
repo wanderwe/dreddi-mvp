@@ -25,6 +25,11 @@ export const planForPrice = (priceId: string | null | undefined): Plan | null =>
 
 // A subscription gives its plan while it is paid for: active, or past_due while Paddle retries the card.
 // Canceled and paused give Free. A cancellation scheduled for the end of the month stays active until then.
+// When the person first started paying: kept from the first subscription, so a later one (cancel, use the
+// free 3, subscribe again) does not start the month's count anew. Only the first purchase gives 3 + 10.
+export const firstPaidStart = (stored: string | null | undefined, incoming: string | null | undefined) =>
+  stored ?? incoming ?? null;
+
 export const PAID_STATUSES = ["active", "trialing", "past_due"];
 
 export const planForSubscription = (status: string, priceId: string | null | undefined): Plan =>

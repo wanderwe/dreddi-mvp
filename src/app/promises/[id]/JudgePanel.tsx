@@ -7,8 +7,10 @@ import { formatKyivDate } from "@/lib/ai/kyivDate";
 import { toJudgeImage } from "@/lib/ai/judgeImage";
 import { requireSupabase } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
-import { Share2, Sparkles } from "lucide-react";
+import { Share2, Sparkles, X } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
+import { AllowanceNote, limitReached } from "@/app/decide/shared";
+import type { Allowance } from "@/lib/billing/plans";
 
 // Dreddi, the AI judge, on a real promise. Renders nothing for someone who is not a side of it.
 
@@ -32,6 +34,10 @@ type CaseMessage = {
 
 type CaseView = {
   role: Speaker;
+  // A promise to oneself: Dreddi checks it, free. Otherwise it is arbitration, even before the other side joins.
+  selfCheck: boolean;
+  // Before the first message on a deal, which opens the case and counts as 1 dispute; null otherwise.
+  allowance: Allowance | null;
   agreedCriteria: string[];
   criteria: string[];
   criteriaStatus: "none" | "draft" | "proposed" | "agreed";
@@ -229,6 +235,13 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
         await showClosed();
         return;
       }
+      // No disputes left this month: the refreshed view shows the limit and the way to the plans.
+      if (res.status === 429 && body.error === "plan_limit") {
+        setText(sentText);
+        setImages(sentImages);
+        await showClosed();
+        return;
+      }
       if (!res.ok) throw new Error(errorText(res.status, body.error));
       applyView(body as CaseView);
     } catch (err) {
@@ -259,7 +272,7 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-tone-white">
           {/* With no other side there is nothing to arbitrate: Dreddi is the one who checks it. */}
-          {t(view && !("counterparty" in view.approvals) ? "arbitration.titleSelf" : "arbitration.title")}
+          {t(view?.selfCheck ? "arbitration.titleSelf" : "arbitration.title")}
           {/* Violet, not the green of primary actions: the usual mark of an AI feature. */}
           {/* The beta limit lives in the badge's tooltip, so the composer is not cluttered while it is far off. */}
           <Tooltip
@@ -329,7 +342,7 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
       )}
 
       {view && view.messages.length === 0 && !pending && (
-        <p className="text-sm text-tone-300">{t("counterparty" in view.approvals ? "arbitration.empty" : "arbitration.emptySelf")}</p>
+        <p className="text-sm text-tone-300">{t(view.selfCheck ? "arbitration.emptySelf" : "arbitration.empty")}</p>
       )}
 
       <div className="space-y-3">
@@ -513,6 +526,29 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
               setText(e.target.value);
             }}
           />
+          {/* The photos as Dreddi will get them (already shrunk), each removable on its own. */}
+          {images.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {images.map((image, index) => (
+                <div key={`${index}-${image.data.slice(-16)}`} className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`data:${image.mediaType};base64,${image.data}`}
+                    alt=""
+                    className="h-16 w-16 rounded-lg border border-tone-white/10 object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setImages((prev) => prev.filter((_, i) => i !== index))}
+                    aria-label={t("arbitration.removePhoto")}
+                    className="absolute -right-2 -top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-tone-white/15 bg-tone-950 text-tone-200 transition hover:text-accent-100"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <label className="cursor-pointer text-xs font-semibold text-tone-300 hover:text-accent-100">
               {t("arbitration.attachPhoto")}
@@ -529,23 +565,25 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
                 }}
               />
             </label>
-            {images.length > 0 && (
-              <button type="button" onClick={() => setImages([])} className="cursor-pointer text-xs text-tone-400">
-                {t("arbitration.attached", { count: images.length })}
-              </button>
-            )}
             {view.messagesLeft <= FEW_MESSAGES_LEFT && (
               <span className="ml-auto text-[11px] text-tone-500">{t("arbitration.messagesLeft", { count: view.messagesLeft })}</span>
             )}
             <button
               type="button"
               onClick={() => void send()}
-              disabled={busy || (!text.trim() && images.length === 0)}
+              disabled={busy || (!text.trim() && images.length === 0) || limitReached(view.allowance)}
               className={`${view.messagesLeft <= FEW_MESSAGES_LEFT ? "" : "ml-auto "}cursor-pointer rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50`}
             >
               {view.messages.length === 0 && !pending ? t("arbitration.sendFirst") : t("arbitration.sendReply")}
             </button>
           </div>
+          {view.allowance?.limited && !view.allowance.signInRequired && !pending && (
+            // Left-aligned as one note under the button; the shared count is right-aligned on the dispute pages.
+            <div className="space-y-1 [&_p]:text-left">
+              {view.allowance.left !== 0 && <p className="text-xs text-tone-400">{t("arbitration.countsAsDispute")}</p>}
+              <AllowanceNote allowance={view.allowance} />
+            </div>
+          )}
         </div>
       )}
     </section>

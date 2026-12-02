@@ -2,7 +2,7 @@
 
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
-import { PAID_STATUSES, paddleEnvironment, paddlePriceIds, planForSubscription } from "./paddle";
+import { firstPaidStart, PAID_STATUSES, paddleEnvironment, paddlePriceIds, planForSubscription } from "./paddle";
 import type { Billing, Plan } from "./plans";
 
 export { verifyPaddleSignature } from "./paddleSignature";
@@ -48,7 +48,7 @@ export async function applySubscriptionEvent(sub: SubscriptionEvent, occurredAt:
   // One row per person: news of an old, ended subscription must not replace a newer paid one.
   const { data: current } = await admin
     .from("paddle_subscriptions")
-    .select("subscription_id,status")
+    .select("subscription_id,status,started_at")
     .eq("user_id", userId)
     .maybeSingle();
   if (current && current.subscription_id !== sub.id && PAID_STATUSES.includes(current.status) && !PAID_STATUSES.includes(sub.status)) {
@@ -62,7 +62,7 @@ export async function applySubscriptionEvent(sub: SubscriptionEvent, occurredAt:
       customer_id: sub.customer_id,
       price_id: priceId,
       status: sub.status,
-      started_at: sub.started_at ?? null,
+      started_at: firstPaidStart(current?.started_at, sub.started_at),
       current_period_end: sub.current_billing_period?.ends_at ?? null,
       scheduled_cancel_at: sub.scheduled_change?.action === "cancel" ? (sub.scheduled_change.effective_at ?? null) : null,
       event_occurred_at: occurredAt,
@@ -88,7 +88,7 @@ async function subscriptionOf(userId: string) {
 }
 
 // For «Тариф» in profile settings: when the next payment is due, or when a cancelled plan ends,
-// and whether Paddle could not charge the card; and when the subscription began, for counting the limit.
+// and whether Paddle could not charge the card; and when the person first started paying, for the limit.
 // null for someone without a paid subscription.
 export async function paidSubscription(userId: string): Promise<{ billing: Billing; startedAt: string | null } | null> {
   const sub = await subscriptionOf(userId);

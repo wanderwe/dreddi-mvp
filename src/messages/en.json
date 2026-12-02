@@ -133,6 +133,7 @@
     "plan": {
       "title": "Plan",
       "used": "Used this month: {used} of {limit}",
+      "usedSplit": "Used this month: {used} of {limit} ({disputes} in Who's right?, {cases} in arbitration)",
       "unlimited": "No monthly limit",
       "more": "Get more disputes",
       "change": "Change plan",
@@ -1466,7 +1467,9 @@
     "limitReached": "In the beta a case holds a limited number of messages, and they are used up. The «I approve the criteria» and «I accept the ruling» buttons still work.",
     "betaLimit": "Beta: up to {limit} messages per case, {count} left",
     "caseNumber": "Case No. {number}",
-    "emptySelf": "Dreddi will check that it's done. You can start with what counts as done."
+    "emptySelf": "Dreddi will check that it's done. You can start with what counts as done.",
+    "countsAsDispute": "Contacting Dreddi counts as 1 dispute. Replies in the case are free.",
+    "removePhoto": "Remove photo"
   },
   "decide": {
     "homeButton": "Settle a dispute",
@@ -1551,7 +1554,7 @@
       "not_a_side": "Only the sides can see this dispute",
       "stale": "The dispute has changed. Refresh the page.",
       "generic": "Something went wrong. Please try again.",
-      "plan_limit": "You've used all {count} disputes this month. New ones open on {date}."
+      "plan_limit": "You've used all {count} disputes this month. The limit resets on {date}."
     },
     "arena": {
       "waiting": "Waiting for you: {count}"
@@ -1671,9 +1674,9 @@
   },
   "pricing": {
     "seoTitle": "Pricing · Dreddi knows",
-    "seoDescription": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month.",
+    "seoDescription": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month: in Who's right? or in arbitration on a promise.",
     "title": "Pricing",
-    "subtitle": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month.",
+    "subtitle": "Promises are always free, and so is joining someone else's dispute. Your plan sets how many disputes you can start each month: in Who's right? or in arbitration on a promise.",
     "free": "$0",
     "perMonth": "{price} a month",
     "disputes": {

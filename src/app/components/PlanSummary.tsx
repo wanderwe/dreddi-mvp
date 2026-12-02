@@ -89,10 +89,18 @@ export function PlanSummary({
               <p className="text-xs text-tone-300">
                 {limit === null
                   ? t("profileSettings.plan.unlimited")
-                  : t("profileSettings.plan.used", {
-                      used: Math.min(used, limit),
-                      limit,
-                    })}
+                  : // What the count went on, once part of it was arbitration: so a case does not surprise.
+                    allowance.arbitration > 0 && used <= limit
+                    ? t("profileSettings.plan.usedSplit", {
+                        used,
+                        limit,
+                        disputes: used - allowance.arbitration,
+                        cases: allowance.arbitration,
+                      })
+                    : t("profileSettings.plan.used", {
+                        used: Math.min(used, limit),
+                        limit,
+                      })}
               </p>
               {billingLine && (
                 <p

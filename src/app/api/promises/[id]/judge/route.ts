@@ -16,6 +16,8 @@ import { getAgreedCriteria, getRulingState } from "@/lib/ai/judgeRuling";
 import { applyReputationForPromiseFinalization } from "@/lib/reputation/applyReputation";
 import type { PromiseRowMin } from "@/lib/promiseTypes";
 import { getPromiseInviteStatus, type InviteStatus } from "@/lib/promiseAcceptance";
+import { isSelfPromise } from "@/lib/selfPromise";
+import { checkDisputeAllowance, getAllowance } from "@/lib/billing/server";
 
 // Dreddi, the AI judge, on a real promise. The case lives in judge_messages, so
 // whoever comes back weeks later, the judge gets the whole case again: what was promised, by whom,
@@ -47,6 +49,8 @@ type PromiseRow = {
   expires_at: string | null;
   cancelled_at: string | null;
   counterparty_accepted_at: string | null;
+  activated_without_counterparty: boolean | null;
+  activated_without_counterparty_at: string | null;
 };
 
 type MessageRow = {
@@ -117,7 +121,7 @@ async function loadCase(promiseId: string, userId: string) {
   const { data: promise, error } = await admin
     .from("promises")
     .select(
-      "id,title,details,condition_text,condition_proposed_by,condition_met_at,status,visibility,due_at,created_at,completed_at,auto_confirm_at,creator_id,promisor_id,promisee_id,counterparty_id,invite_status,invited_at,accepted_at,declined_at,ignored_at,expires_at,cancelled_at,counterparty_accepted_at"
+      "id,title,details,condition_text,condition_proposed_by,condition_met_at,status,visibility,due_at,created_at,completed_at,auto_confirm_at,creator_id,promisor_id,promisee_id,counterparty_id,invite_status,invited_at,accepted_at,declined_at,ignored_at,expires_at,cancelled_at,counterparty_accepted_at,activated_without_counterparty,activated_without_counterparty_at"
     )
     .eq("id", promiseId)
     .maybeSingle<PromiseRow>();
@@ -189,6 +193,9 @@ async function loadCase(promiseId: string, userId: string) {
     admin,
     promise,
     role,
+    // A promise to oneself: Dreddi only checks it, free of the plan. A deal still waiting for the other
+    // side to accept is not one: it is arbitration, with one side for now.
+    selfPromise: isSelfPromise(promise),
     requiredRoles,
     ruling: getRulingState(rows, requiredRoles),
     promisorName: nameOf(executorId) ?? "Unknown",
@@ -319,8 +326,19 @@ const sameCriteria = (a: string[], b: string[]) =>
 const sideMessageCount = (rows: MessageRow[]) =>
   rows.filter((row) => row.author_role !== "judge" && !row.approves_message_id).length;
 
-const caseView = (loaded: LoadedCase) => ({
+// The first message on a deal opens its arbitration case and counts as 1 dispute of the writer's plan
+// (see disputesSince). Replies, approvals and everything after are free; so is a promise to oneself.
+const opensPaidCase = (loaded: LoadedCase) =>
+  !loaded.selfPromise && isCaseOpen(loaded.promise) && sideMessageCount(loaded.messages) === 0;
+
+// How many disputes the writer has left, shown before they open a case; null when it does not apply.
+const caseAllowance = async (loaded: LoadedCase, userId: string) =>
+  opensPaidCase(loaded) ? getAllowance({ userId, secretHash: "" }) : null;
+
+const caseView = async (loaded: LoadedCase, userId: string) => ({
   role: loaded.role,
+  selfCheck: loaded.selfPromise,
+  allowance: await caseAllowance(loaded, userId),
   agreedCriteria: loaded.agreedCriteria,
   criteria: loaded.criteria,
   criteriaStatus: loaded.criteriaStatus,
@@ -354,7 +372,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   if (user instanceof NextResponse) return user;
 
   try {
-    return NextResponse.json(caseView(await loadSettledCase((await ctx.params).id, user.id)));
+    return NextResponse.json(await caseView(await loadSettledCase((await ctx.params).id, user.id), user.id));
   } catch (error) {
     return errorResponse(error);
   }
@@ -374,7 +392,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   if (body?.action === "approve") {
     try {
       const loaded = await loadSettledCase((await ctx.params).id, user.id);
-      if (!isCaseOpen(loaded.promise)) return NextResponse.json(caseView(loaded));
+      if (!isCaseOpen(loaded.promise)) return NextResponse.json(await caseView(loaded, user.id));
       // The side approves either the current criteria proposal or the current, still pending ruling.
       const pendingRuling = loaded.ruling && !loaded.ruling.binding && !loaded.ruling.appealed ? loaded.ruling : null;
       const target =
@@ -384,7 +402,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
             ? { phase: "verdict" as const, content: "Приймаю рішення", done: pendingRuling.acceptedBy.includes(loaded.role) }
             : null;
       if (!target) throw new JudgeError("This is no longer the current proposal or ruling", 409);
-      if (target.done) return NextResponse.json(caseView(loaded));
+      if (target.done) return NextResponse.json(await caseView(loaded, user.id));
 
       const { error: approveError } = await loaded.admin.from("judge_messages").insert({
         promise_id: loaded.promise.id,
@@ -395,7 +413,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
         approves_message_id: body.proposalId,
       });
       if (approveError) throw new JudgeError(`Could not save the approval: ${approveError.message}`, 500);
-      return NextResponse.json(caseView(await loadSettledCase(loaded.promise.id, user.id)));
+      return NextResponse.json(await caseView(await loadSettledCase(loaded.promise.id, user.id), user.id));
     } catch (error) {
       return errorResponse(error);
     }
@@ -421,6 +439,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
       .is("approves_message_id", null)
       .gte("created_at", new Date(Date.now() - DAY_MS).toISOString());
     if ((todayCount ?? 0) >= DAILY_MESSAGE_LIMIT) throw new JudgeError("daily_limit", 429);
+    if (opensPaidCase(loaded)) await checkDisputeAllowance({ userId: user.id, secretHash: "" }, "create");
     // After a ruling every message is an appeal, so the criteria can no longer change: checking only.
     // With no other side nobody else guards the bar: past the deadline the criteria, agreed or not, can no longer change.
     // Otherwise Dreddi tells from the message whether it is about the criteria or about the result.
@@ -559,7 +578,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     ]);
     if (insertError) throw new JudgeError(`Could not save the case: ${insertError.message}`, 500);
 
-    return NextResponse.json({ ...caseView(await loadSettledCase(promise.id, user.id)), usage: answer.usage });
+    return NextResponse.json({ ...(await caseView(await loadSettledCase(promise.id, user.id), user.id)), usage: answer.usage });
   } catch (error) {
     return errorResponse(error);
   }
