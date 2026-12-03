@@ -525,16 +525,6 @@ export default function QuickDisputePage() {
             )}
           </div>
           {!view.saved && !signedIn && <p className="text-xs text-tone-400 sm:text-right">{t("decide.verdict.saveHint")}</p>}
-          {verdict.suggest_mediation && (
-            <div className="space-y-2 rounded-2xl border border-tone-white/10 bg-tone-white/[0.03] p-4">
-              <p className="text-sm text-tone-200">{t("decide.verdict.mediation")}</p>
-              <div className={actionRowClass}>
-                <a href={localizePath("/promises/new", locale)} className={secondaryButtonClass}>
-                  {t("decide.verdict.mediationButton")}
-                </a>
-              </div>
-            </div>
-          )}
         </div>
       )}
 
