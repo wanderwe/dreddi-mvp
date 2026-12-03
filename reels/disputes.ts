@@ -2,6 +2,7 @@
 
 export type ReelDispute = {
   id: string;
+  lang?: "uk" | "en"; // default en
   question: string;
   nicknameA: string;
   nicknameB: string;
@@ -41,5 +42,14 @@ export const DISPUTES: ReelDispute[] = [
     nicknameB: "Lily",
     positionA: "Meat inside bread. That's literally what a sandwich is.",
     positionB: "Nobody walks into a restaurant and orders a sandwich expecting a hot dog.",
+  },
+  {
+    id: "hot-dog-uk",
+    lang: "uk",
+    question: "Хот-дог це сендвіч?",
+    nicknameA: "Максим",
+    nicknameB: "Оля",
+    positionA: "М'ясо всередині хліба. Це буквально і є сендвіч.",
+    positionB: "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
   },
 ];

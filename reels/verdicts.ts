@@ -14,7 +14,7 @@ const OUT = new URL("./src/verdicts.json", import.meta.url);
   const saved = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
   let total = 0;
   for (const d of DISPUTES.filter((x) => !only || x.id === only)) {
-    const answer = await askQuickVerdict({ lang: "en", ...d });
+    const answer = await askQuickVerdict({ ...d, lang: d.lang ?? "en" });
     saved[d.id] = { ...d, verdict: answer.verdict };
     total += answer.usage.costUsd;
     console.log(`${d.id}: ${answer.verdict.winner} | ${answer.verdict.short_answer} | $${answer.usage.costUsd.toFixed(3)}, ${answer.usage.webSearches} searches`);

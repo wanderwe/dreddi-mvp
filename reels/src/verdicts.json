@@ -88,5 +88,34 @@
       "suggest_mediation": false,
       "injection_attempt": false
     }
+  },
+  "hot-dog-uk": {
+    "id": "hot-dog-uk",
+    "lang": "uk",
+    "question": "Хот-дог це сендвіч?",
+    "nicknameA": "Максим",
+    "nicknameB": "Оля",
+    "positionA": "М'ясо всередині хліба. Це буквально і є сендвіч.",
+    "positionB": "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
+    "verdict": {
+      "question_type": "definition",
+      "winner": "A",
+      "short_answer": "За словником Merriam-Webster хот-дог у розрізаній булочці є сендвічем, тож Максим правий за визначенням.",
+      "explanation": "Merriam-Webster визначає сендвіч як «два або більше скибочок хліба або розрізану булочку з начинкою всередині». Хот-дог, подані в розрізаній булочці, під це визначення підпадають, і сам словник наводить цей приклад. Аргумент Олі про те, як люди замовляють їжу, не є критерієм для визначення слова. Водночас визначення не універсальне: Cambridge описує сендвіч як такий, що завжди складається з двох скибочок хліба, і тоді булочка не підходить. Тому спір стосується умовного визначення, а не фактичного питання.",
+      "nuance": "Оля має рацію в тому, що в побуті хот-дог зазвичай замовляють як окрему страву, а не як сендвіч. Перемога Максима стосується саме словникового визначення, яке не всі вживають однаково.",
+      "sources": [
+        {
+          "title": "Sandwich - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/dictionary/sandwich"
+        },
+        {
+          "title": "Sandwich History: 10 Words You Can Chew On - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ],
+      "share_text": "За Merriam-Webster хот-дог у розрізаній булочці є сендвічем. Перемога Максима за визначенням словника.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
   }
 }

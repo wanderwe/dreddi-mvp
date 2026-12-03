@@ -5,7 +5,7 @@ import type { ReelDispute } from "../disputes";
 // A 27-second vertical video: question, both sides, Dreddi checking, the verdict, then dreddi.com.
 // Content stays clear of the bottom 300px and right 140px, where TikTok and Reels draw their buttons.
 
-const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin"] });
+const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin", "cyrillic"] });
 
 type Winner = "A" | "B" | "both" | "neither" | "undecidable";
 export type ReelProps = ReelDispute & {
@@ -33,19 +33,55 @@ const fade = (frame: number, from: number, to: number) => interpolate(frame, [fr
 const typed = (text: string, frame: number, start: number, cps = 32) =>
   text.slice(0, Math.max(0, Math.floor(((frame - start) / 30) * cps)));
 
+// Keeps hyphenated words such as «хот-дог» on one line (a word joiner after the hyphen).
+const keepHyphens = (text: string) => text.replace(/(\p{L})-(\p{L})/gu, "$1-\u2060$2");
+
 const firstSentence = (text: string) => text.split(/(?<=[.!?]["”]?)\s+/)[0];
 
-const verdictLabel = (p: ReelProps) =>
-  ({
-    A: `${p.nicknameA} is right`,
-    B: `${p.nicknameB} is right`,
+const TEXT = {
+  en: {
+    whosRight: "Who's right?",
+    checking: "Dreddi is reaching a verdict",
+    right: (name: string) => `${name} is right`,
     both: "Both have a point",
     neither: "Neither is right",
     undecidable: "No single right answer",
-  })[p.verdict.winner];
+    cta: "Got a dispute?",
+    ctaText: "Let Dreddi hear both sides and decide",
+  },
+  uk: {
+    whosRight: "Хто правий?",
+    checking: "Дредді виносить вердикт",
+    right: (name: string) => `${name} правий`,
+    both: "Обидва мають рацію",
+    neither: "Ніхто не правий",
+    undecidable: "Однозначної відповіді немає",
+    cta: "Є суперечка?",
+    ctaText: "Нехай Дредді вислухає обидві сторони і вирішить",
+  },
+};
 
-export const Reel = (p: ReelProps) => {
+const verdictLabel = (p: ReelProps) => {
+  const t = TEXT[p.lang ?? "en"];
+  return {
+    A: t.right(p.nicknameA),
+    B: t.right(p.nicknameB),
+    both: t.both,
+    neither: t.neither,
+    undecidable: t.undecidable,
+  }[p.verdict.winner];
+};
+
+export const Reel = (raw: ReelProps) => {
+  const p: ReelProps = {
+    ...raw,
+    question: keepHyphens(raw.question),
+    positionA: keepHyphens(raw.positionA),
+    positionB: keepHyphens(raw.positionB),
+    verdict: { ...raw.verdict, short_answer: keepHyphens(raw.verdict.short_answer), explanation: keepHyphens(raw.verdict.explanation) },
+  };
   const frame = useCurrentFrame();
+  const t = TEXT[p.lang ?? "en"];
   const { fps } = useVideoConfig();
   const pop = (at: number) => spring({ frame: frame - at, fps, config: { damping: 14, mass: 0.6 } });
 
@@ -70,7 +106,7 @@ export const Reel = (p: ReelProps) => {
 
       {/* The question and both sides */}
       <AbsoluteFill style={{ opacity: debate, padding: "220px 140px 320px 80px", gap: 44, justifyContent: "center" }}>
-        <Label color={C.accent}>Who's right?</Label>
+        <Label color={C.accent}>{t.whosRight}</Label>
         <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.12, transform: `scale(${0.9 + 0.1 * pop(0)})` }}>
           {p.question}
         </div>
@@ -96,7 +132,7 @@ export const Reel = (p: ReelProps) => {
       <AbsoluteFill style={{ opacity: checking, alignItems: "center", justifyContent: "center", gap: 60, padding: "0 140px 200px 80px", textAlign: "center" }}>
         <Scales tilt={scaleTilt} size={420} />
         <div style={{ fontSize: 56, fontWeight: 600, color: C.muted }}>
-          Dreddi is reaching a verdict{".".repeat(1 + (Math.floor(frame / 8) % 3))}
+          {t.checking}{".".repeat(1 + (Math.floor(frame / 8) % 3))}
         </div>
       </AbsoluteFill>
 
@@ -129,8 +165,8 @@ export const Reel = (p: ReelProps) => {
       {/* The call to action */}
       <AbsoluteFill style={{ opacity: cta, alignItems: "center", justifyContent: "center", gap: 56, padding: "0 140px 300px 80px", textAlign: "center" }}>
         <Scales tilt={0} size={260} />
-        <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.1 }}>Got a dispute?</div>
-        <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>Let Dreddi hear both sides and decide</div>
+        <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.1 }}>{t.cta}</div>
+        <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>{t.ctaText}</div>
         <div
           style={{
             fontSize: 64,
