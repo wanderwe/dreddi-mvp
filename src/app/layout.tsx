@@ -11,6 +11,7 @@ import {
 } from "@/lib/theme";
 import "./globals.css";
 import { installPromptScript } from "@/lib/install";
+import { SiteAnalytics } from "@/app/components/SiteAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -90,7 +91,10 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: installPromptScript }} />
       </head>
-      {body}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        {children}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }

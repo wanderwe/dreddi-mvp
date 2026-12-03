@@ -7,6 +7,7 @@ We respect your privacy. This page explains what data Dreddi collects, why, who 
 - **Disputes:** description, the sides' positions, arguments and Dreddi's verdict
 - **Telegram:** when @dreddi_bot is called in a group, we process only the messages addressed to it: the call and replies to the bot. We store the Telegram name of those who picked a position. Telegram IDs are stored only as a hash.
 - **Plan:** your plan and payment history, without card details
+- **Visits:** which pages were opened, where you came from, country and device type. No cookies and not linked to your account.
 - **Where you came from:** for example, TikTok, if the link said so
 - **Technical data:** notification settings and usage data for stable operation
 
@@ -25,7 +26,7 @@ We respect your privacy. This page explains what data Dreddi collects, why, who 
 We don't sell data. We share it only with the services Dreddi can't run without:
 
 - Supabase: database and sign-in
-- Vercel: hosting
+- Vercel: hosting and visit statistics
 - Anthropic: AI
 - Resend: email
 - Telegram: the bot
