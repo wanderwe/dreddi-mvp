@@ -83,3 +83,25 @@ on prod in incognito: homepage → «Зафіксувати обіцянку» �
 - Profile links in YouTube and Instagram include «Make a promise» →
   `https://dreddi.com/promises/new?utm_source=youtube|instagram`; they only make sense with this flow.
 - Pre-existing, not from this change: a hydration warning in the header (`AppHeader`, guest vs signed in).
+
+## Sign-in by code (since 2026-12-05)
+
+Social apps (Threads, Instagram, TikTok) open links in their own built-in browser. There Google sign-in
+asks for the email and password from scratch (and some apps block it outright), and the email's magic
+link opens another browser, away from the draft. So the email also carries a 6-digit code, and the
+login page has a box per digit under «Лист надіслано»: the person signs in on the same page, in the same
+browser, and lands back on `next` with the draft in place.
+
+- `src/app/login/page.tsx`: `verifyOtp({ email, token, type: "email" })`, then `upsertProfile` and
+  `next`, the same as `/auth/callback` after a link. One real input (`autoComplete="one-time-code"`, so
+  paste and the iPhone keyboard's code suggestion work) over `CODE_LENGTH` boxes.
+- Supabase settings this depends on (set by hand in the dashboard 2026-12-05):
+  - Authentication → Sign In / Providers → Email → Email OTP Length = **6** (was 8; must equal `CODE_LENGTH`).
+  - Authentication → Emails → «Magic link or OTP» and «Confirm sign up»: English templates with
+    `{{ .Token }}` large at the top and in the subject, the link under it.
+- Known limit: the built-in Supabase email service sends only a few emails an hour for the whole
+  project. A custom SMTP (e.g. Resend) is needed before any real traffic.
+
+Considered and dropped 2026-12-05: switching a draft's «public» off when the signed-in profile turns out
+hidden. It swaps one unnoticed change for another (the promise silently becomes private), for a case that
+needs a guest with a hidden profile. The switch stays as the person left it, with the warning under it.

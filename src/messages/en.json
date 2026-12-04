@@ -796,10 +796,14 @@
       "or": "Or",
       "sendLink": "Send magic link",
       "sending": "Sending...",
-      "sentTitle": "Magic link sent",
-      "sentBody": "Check your email (and spam)",
+      "sentTitle": "Email sent",
+      "sentBody": "Enter the code from the email or open its link",
       "back": "Back to landing",
-      "secure": "Secure, zero-password access"
+      "secure": "Secure, zero-password access",
+      "codeLabel": "Code from the email",
+      "verify": "Sign in",
+      "verifying": "Checking...",
+      "codeError": "The code is wrong or has expired"
     },
     "callback": {
       "signingIn": "Signing you in…",

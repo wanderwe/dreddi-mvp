@@ -9,6 +9,9 @@ import { stripTrailingPeriod } from "@/lib/text";
 
 type OAuthProvider = "google" | "apple";
 
+// Supabase → Authentication → Providers → Email → «Email OTP Length» must match.
+const CODE_LENGTH = 6;
+
 export default function LoginPage() {
   const t = useT();
   const searchParams = useSearchParams();
@@ -17,6 +20,12 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [oauthBusy, setOauthBusy] = useState<OAuthProvider | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The 6-digit code from the same email: signs in on this page, so it works in an app's built-in
+  // browser (Threads, Instagram, TikTok), where the email's link would open another browser.
+  const [code, setCode] = useState("");
+  const [verifying, setVerifying] = useState(false);
+  const [codeError, setCodeError] = useState(false);
+  const [codeFocused, setCodeFocused] = useState(false);
 
   async function signInWithProvider(provider: OAuthProvider) {
     setOauthBusy(provider);
@@ -87,6 +96,23 @@ export default function LoginPage() {
     }
   }
 
+  async function verifyCode() {
+    if (!supabase) return;
+    setVerifying(true);
+    setCodeError(false);
+    const { data, error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
+    if (error || !data.session) {
+      setVerifying(false);
+      setCodeError(true);
+      return;
+    }
+    // The same steps as /auth/callback after a link: the profile, then back where they came from.
+    const { upsertProfile } = await import("@/lib/ensureProfile");
+    await upsertProfile(data.session.user);
+    const next = searchParams.get("next");
+    window.location.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
+  }
+
   return (
     <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
       <div className="absolute inset-0 hero-grid" aria-hidden />
@@ -119,6 +145,7 @@ export default function LoginPage() {
                 onChange={(e) => {
                   setEmail(e.target.value);
                   setSent(false);
+                  setCode("");
                 }}
               />
             </label>
@@ -138,7 +165,7 @@ export default function LoginPage() {
                 className="rounded-xl border border-accent-400/50 bg-emerald-500/15 p-4 text-sm text-accent-100 shadow-lg shadow-accent-500/10"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/80 text-xs font-semibold text-slate-950">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/80 text-xs font-semibold text-slate-950">
                     ✓
                   </span>
                   <div className="space-y-1">
@@ -150,6 +177,58 @@ export default function LoginPage() {
                     </p>
                   </div>
                 </div>
+                <form
+                  className="mt-4 space-y-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void verifyCode();
+                  }}
+                >
+                  <label className="block space-y-2">
+                    <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+                      {t("auth.login.codeLabel")}
+                    </span>
+                    {/* One real input (so paste and the keyboard's code suggestion work) over a box per digit. */}
+                    <span className="relative block">
+                      <span className="grid gap-2" style={{ gridTemplateColumns: `repeat(${CODE_LENGTH}, minmax(0, 1fr))` }} aria-hidden>
+                        {Array.from({ length: CODE_LENGTH }, (_, i) => (
+                          <span
+                            key={i}
+                            className={`flex h-12 items-center justify-center rounded-xl border bg-tone-white/5 text-xl font-semibold text-tone-white transition ${
+                              codeFocused && i === Math.min(code.length, CODE_LENGTH - 1)
+                                ? "border-accent-300/70 ring-2 ring-accent-400/40"
+                                : "border-tone-white/15"
+                            }`}
+                          >
+                            {code[i] ?? ""}
+                          </span>
+                        ))}
+                      </span>
+                      <input
+                        className="absolute inset-0 h-full w-full cursor-text opacity-0"
+                        aria-label={t("auth.login.codeLabel")}
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={CODE_LENGTH}
+                        value={code}
+                        onFocus={() => setCodeFocused(true)}
+                        onBlur={() => setCodeFocused(false)}
+                        onChange={(e) => {
+                          setCode(e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH));
+                          setCodeError(false);
+                        }}
+                      />
+                    </span>
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={verifying || code.length < CODE_LENGTH}
+                    className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {verifying ? t("auth.login.verifying") : t("auth.login.verify")}
+                  </button>
+                  {codeError && <p className="text-sm text-danger-400">{t("auth.login.codeError")}</p>}
+                </form>
               </div>
             )}
 
