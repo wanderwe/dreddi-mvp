@@ -1,21 +1,19 @@
 import { Composition } from "remotion";
 import { Reel, REEL_FRAMES, type ReelProps } from "./Reel";
+import { SelfPromise, SELF_PROMISE_FRAMES } from "./SelfPromise";
+import { SELF_PROMISES } from "./promises";
 import verdicts from "./verdicts.json";
 
-// One composition per dispute in verdicts.json (made by `npm run verdicts`).
+// One composition per dispute in verdicts.json (made by `npm run verdicts`) and per promise in promises.ts.
+const size = { fps: 30, width: 1080, height: 1920 };
+
 export const Root = () => (
   <>
     {Object.values(verdicts as Record<string, ReelProps>).map((d) => (
-      <Composition
-        key={d.id}
-        id={d.id}
-        component={Reel}
-        durationInFrames={REEL_FRAMES}
-        fps={30}
-        width={1080}
-        height={1920}
-        defaultProps={d}
-      />
+      <Composition key={d.id} id={d.id} component={Reel} durationInFrames={REEL_FRAMES} {...size} defaultProps={d} />
+    ))}
+    {SELF_PROMISES.map((d) => (
+      <Composition key={d.id} id={d.id} component={SelfPromise} durationInFrames={SELF_PROMISE_FRAMES} {...size} defaultProps={d} />
     ))}
   </>
 );

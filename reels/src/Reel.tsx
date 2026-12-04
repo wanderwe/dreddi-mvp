@@ -6,14 +6,14 @@ import type { ReelDispute } from "../disputes";
 // Content stays clear of the top 220px (profile name and music), the bottom 300px and the right 140px,
 // where TikTok, Reels and Shorts draw their own interface. No logo header: the profile name is already there.
 
-const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin", "cyrillic"] });
+export const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin", "cyrillic"] });
 
 type Winner = "A" | "B" | "both" | "neither" | "undecidable";
 export type ReelProps = ReelDispute & {
   verdict: { winner: Winner; short_answer: string; explanation: string };
 };
 
-const C = {
+export const C = {
   bg: "#070a10",
   card: "#0f1623",
   line: "#1e293b",
@@ -28,10 +28,10 @@ const C = {
 const T = { cardA: 45, cardB: 195, check: 345, verdict: 425, cta: 720 };
 export const REEL_FRAMES = 810;
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const fade = (frame: number, from: number, to: number) => interpolate(frame, [from, from + 12, to - 10, to], [0, 1, 1, 0], clamp);
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const fade = (frame: number, from: number, to: number) => interpolate(frame, [from, from + 12, to - 10, to], [0, 1, 1, 0], clamp);
 
-const typed = (text: string, frame: number, start: number, cps = 32) =>
+export const typed = (text: string, frame: number, start: number, cps = 32) =>
   text.slice(0, Math.max(0, Math.floor(((frame - start) / 30) * cps)));
 
 // Keeps hyphenated words such as «хот-дог» on one line (a word joiner after the hyphen).
@@ -203,7 +203,7 @@ const Sounds = () => {
   );
 };
 
-const Label = ({ color, children }: { color: string; children: string }) => (
+export const Label = ({ color, children }: { color: string; children: string }) => (
   <div style={{ fontSize: 40, fontWeight: 800, color, textTransform: "uppercase", letterSpacing: 4 }}>{children}</div>
 );
 
