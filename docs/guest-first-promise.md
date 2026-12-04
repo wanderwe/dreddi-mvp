@@ -94,13 +94,17 @@ browser, and lands back on `next` with the draft in place.
 
 - `src/app/login/page.tsx`: `verifyOtp({ email, token, type: "email" })`, then `upsertProfile` and
   `next`, the same as `/auth/callback` after a link. One real input (`autoComplete="one-time-code"`, so
-  paste and the iPhone keyboard's code suggestion work) over `CODE_LENGTH` boxes.
+  paste and the iPhone keyboard's code suggestion work) over `CODE_LENGTH` boxes. Once all digits are in, it signs
+  in by itself (one tap on the keyboard's «From Mail» suggestion is the whole sign-in); the button stays
+  for a retry.
 - Supabase settings this depends on (set by hand in the dashboard 2026-12-05):
   - Authentication → Sign In / Providers → Email → Email OTP Length = **6** (was 8; must equal `CODE_LENGTH`).
   - Authentication → Emails → «Magic link or OTP» and «Confirm sign up»: English templates with
     `{{ .Token }}` large at the top and in the subject, the link under it.
-- Known limit: the built-in Supabase email service sends only a few emails an hour for the whole
-  project. A custom SMTP (e.g. Resend) is needed before any real traffic.
+- Sign-in emails go through Resend since 2026-12-05 (Supabase → Authentication → Emails → SMTP Settings,
+  host `smtp.resend.com`, port 465, user `resend`). Before that the built-in Supabase service sent
+  2 emails an hour for the whole project. The Resend free plan (100 a day, 3000 a month) is shared with
+  the site's notification emails; past that, the paid plan or a separate provider for sign-in.
 
 Considered and dropped 2026-12-05: switching a draft's «public» off when the signed-in profile turns out
 hidden. It swaps one unnoticed change for another (the promise silently becomes private), for a case that

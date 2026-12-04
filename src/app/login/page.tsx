@@ -96,11 +96,11 @@ export default function LoginPage() {
     }
   }
 
-  async function verifyCode() {
-    if (!supabase) return;
+  async function verifyCode(token: string = code) {
+    if (!supabase || verifying) return;
     setVerifying(true);
     setCodeError(false);
-    const { data, error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
+    const { data, error } = await supabase.auth.verifyOtp({ email: email.trim(), token: token.trim(), type: "email" });
     if (error || !data.session) {
       setVerifying(false);
       setCodeError(true);
@@ -214,8 +214,11 @@ export default function LoginPage() {
                         onFocus={() => setCodeFocused(true)}
                         onBlur={() => setCodeFocused(false)}
                         onChange={(e) => {
-                          setCode(e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH));
+                          const next = e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH);
+                          setCode(next);
                           setCodeError(false);
+                          // The whole code typed or picked from the keyboard's suggestion: sign in at once.
+                          if (next.length === CODE_LENGTH && next !== code) void verifyCode(next);
                         }}
                       />
                     </span>
