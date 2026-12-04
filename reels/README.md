@@ -8,5 +8,5 @@ A separate Remotion project: not part of the site build, excluded in the root `t
    `npm run verdicts -- hot-dog` redoes one.
 3. `npm run studio` to preview, `npm run render` to make `out/<id>.mp4` (or `npm run render -- hot-dog`).
 
-Sound effects (whoosh, clock ticks, gavel, chime) are made from scratch by `node sfx.mjs` into `public/sfx/`. Add music in the app when posting. Keep text clear of the bottom 300px and right 140px, where the apps draw their buttons.
+Sound effects (whoosh, clock ticks, gavel, chime) are made from scratch by `node sfx.mjs` into `public/sfx/`. Add music in the app when posting. Keep text clear of the top 220px, the bottom 300px and the right 140px, where the apps draw the profile name, music and buttons. No logo in the corner: it sat under the profile name.
 Remotion is free for individuals and companies of up to 3 people.

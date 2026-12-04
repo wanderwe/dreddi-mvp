@@ -3,7 +3,8 @@ import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurr
 import type { ReelDispute } from "../disputes";
 
 // A 27-second vertical video: question, both sides, Dreddi checking, the verdict, then dreddi.com.
-// Content stays clear of the bottom 300px and right 140px, where TikTok and Reels draw their buttons.
+// Content stays clear of the top 220px (profile name and music), the bottom 300px and the right 140px,
+// where TikTok, Reels and Shorts draw their own interface. No logo header: the profile name is already there.
 
 const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin", "cyrillic"] });
 
@@ -101,7 +102,6 @@ export const Reel = (raw: ReelProps) => {
       <AbsoluteFill
         style={{ background: `radial-gradient(900px 700px at 50% 30%, ${C.accent}22, transparent 70%)` }}
       />
-      <Brand />
       <Sounds />
 
       {/* The question and both sides */}
@@ -202,38 +202,6 @@ const Sounds = () => {
     </>
   );
 };
-
-// The site's logo (src/app/components/DreddiLogo.tsx) in its dark theme colors: the mark, then «DREDDI» over «knows».
-const Brand = () => (
-  <div style={{ position: "absolute", top: 100, left: 80, display: "flex", alignItems: "center", gap: 22 }}>
-    <LogoMark size={88} />
-    <div style={{ lineHeight: 1.15, fontWeight: 600 }}>
-      <div style={{ fontSize: 28, color: "#a7f3d0", textTransform: "uppercase", letterSpacing: "0.12em" }}>Dreddi</div>
-      <div style={{ fontSize: 44, color: "#ffffff" }}>knows</div>
-    </div>
-  </div>
-);
-
-const LogoMark = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64">
-    <defs>
-      <linearGradient id="reel-glow" x1="8" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#5df0b5" stopOpacity={0.9} />
-        <stop offset="0.55" stopColor="#4b93ff" stopOpacity={0.8} />
-        <stop offset="1" stopColor="#0b1526" stopOpacity={0.95} />
-      </linearGradient>
-      <linearGradient id="reel-core" x1="20" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#e7fff4" />
-        <stop offset="1" stopColor="#b6ead8" />
-      </linearGradient>
-    </defs>
-    <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="#0b1220" />
-    <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="url(#reel-glow)" opacity={0.9} />
-    <rect x="6.5" y="6.5" width="51" height="51" rx="13" fill="#000000" stroke="#9de8c9" strokeOpacity={0.15} />
-    <path d="M20 18H33.5C43 18 50 25 50 32C50 39 43 46 33.5 46H20" fill="none" stroke="url(#reel-core)" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M20 24 28 32 20 40" fill="none" stroke="#36d399" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 const Label = ({ color, children }: { color: string; children: string }) => (
   <div style={{ fontSize: 40, fontWeight: 800, color, textTransform: "uppercase", letterSpacing: 4 }}>{children}</div>
