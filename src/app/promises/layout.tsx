@@ -12,6 +12,8 @@ export default function PromisesLayout({ children }: { children: React.ReactNode
   const pathname = usePathname();
   const locale = useLocale();
   const mockMode = isMockAuthEnabled();
+  // A guest may fill a new promise; it asks to sign in when they create it.
+  const guestAllowed = /\/promises\/new\/?$/.test(pathname ?? "");
   useEffect(() => {
     let active = true;
 
@@ -35,7 +37,7 @@ export default function PromisesLayout({ children }: { children: React.ReactNode
       }
       const { data } = await supabase.auth.getSession();
       if (!active) return;
-      if (!data.session) {
+      if (!data.session && !guestAllowed) {
         window.location.href = localizeLoginPath(pathname, locale);
       }
     };
@@ -51,7 +53,7 @@ export default function PromisesLayout({ children }: { children: React.ReactNode
       const supabase = requireSupabase();
       subscription = supabase.auth.onAuthStateChange((_e, session) => {
         if (!active) return;
-        if (!session) {
+        if (!session && !guestAllowed) {
           window.location.href = localizeLoginPath(pathname, locale);
         }
       });
@@ -69,7 +71,7 @@ export default function PromisesLayout({ children }: { children: React.ReactNode
       active = false;
       subscription?.data.subscription.unsubscribe();
     };
-  }, [locale, pathname, mockMode]);
+  }, [locale, pathname, mockMode, guestAllowed]);
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">

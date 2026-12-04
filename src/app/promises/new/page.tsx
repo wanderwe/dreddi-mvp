@@ -23,6 +23,7 @@ import {
 } from "date-fns";
 import { CalendarIcon, ChevronDown, ChevronLeft, ChevronRight, Info, X } from "lucide-react";
 import { requireSupabase } from "@/lib/supabaseClient";
+import { stashForSignIn, takeSignInStash } from "@/lib/signInStash";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { getPromiseLabels } from "@/lib/promiseLabels";
 import { Tooltip } from "@/app/components/ui/Tooltip";
@@ -519,10 +520,8 @@ export default function NewPromisePage() {
       }
       const { data: sessionData } = await supabase.auth.getSession();
       if (!active) return;
-      if (!sessionData.session) {
-        router.replace(localizeLoginPath(localizePath("/promises/new", locale), locale));
-        return;
-      }
+      // A guest fills the form first and signs in on «Create» (see createPromise).
+      if (!sessionData.session) return;
       setAuthToken(sessionData.session.access_token);
 
       const { data: profileData } = await supabase
@@ -713,7 +712,10 @@ export default function NewPromisePage() {
     if (typeof window === "undefined" || draftHydrated.current) return;
 
     try {
-      const rawDraft = window.sessionStorage.getItem(DEAL_DRAFT_STORAGE_KEY);
+      // The stash is always taken, so a copy left by signing in in this same tab does not bring the
+      // promise back in another tab after it was created.
+      const stashed = takeSignInStash("new-promise");
+      const rawDraft = window.sessionStorage.getItem(DEAL_DRAFT_STORAGE_KEY) ?? stashed;
       if (!rawDraft) return;
       const parsedDraft = JSON.parse(rawDraft) as {
         title?: string;
@@ -722,6 +724,7 @@ export default function NewPromisePage() {
         selectedGroupId?: string;
         dueAt?: string | null;
         executor?: "me" | "other";
+        noCounterparty?: boolean;
         visibility?: "private" | "public";
         isImportant?: boolean;
         selectedCounterparty?: {
@@ -739,6 +742,7 @@ export default function NewPromisePage() {
       setSelectedGroupId(parsedDraft.selectedGroupId ?? "");
       const restoredExecutor = parsedDraft.executor === "other" ? "other" : "me";
       setExecutor(restoredExecutor);
+      setNoCounterparty(parsedDraft.noCounterparty === true);
       setVisibility(parsedDraft.visibility === "public" ? "public" : "private");
       setIsImportant(parsedDraft.isImportant ?? false);
       setSelectedCounterparty(parsedDraft.selectedCounterparty ?? null);
@@ -766,6 +770,7 @@ export default function NewPromisePage() {
       selectedGroupId,
       dueAt: dueAt ? dueAt.toISOString() : null,
       executor,
+      noCounterparty,
       visibility,
       isImportant,
       selectedCounterparty,
@@ -777,6 +782,7 @@ export default function NewPromisePage() {
     details,
     dueAt,
     executor,
+    noCounterparty,
     visibility,
     isImportant,
     selectedCounterparty,
@@ -958,10 +964,11 @@ export default function NewPromisePage() {
     const { data: sessionData } = await supabase.auth.getSession();
     const session = sessionData.session;
 
+    // Not signed in (a guest, or the session ended): keep what they wrote and come back to it after
+    // signing in, where they press «Create» once more.
     if (!session) {
-      setBusy(false);
-      setSessionExpired(true);
-      setError("Session expired. Please sign in again to create this deal.");
+      stashForSignIn("new-promise", window.sessionStorage.getItem(DEAL_DRAFT_STORAGE_KEY));
+      router.push(localizeLoginPath(`${localizePath("/promises/new", locale)}${window.location.search}`, locale));
       return;
     }
 

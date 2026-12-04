@@ -45,7 +45,7 @@ Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There i
 
 A guest (no account) takes part in **one** dispute without signing in: creates a dispute for two,
 joins one as the opponent, or creates a chat dispute. For the next one they must sign in; what they
-typed is kept through sign-in. Voting in a chat dispute is never limited.
+typed is kept through sign-in, also by a magic link in a new tab (see `docs/guest-first-promise.md`). Voting in a chat dispute is never limited.
 
 The guest is recognised by the browser token cookie, so another browser starts over. Accepted: the
 limit is soft, and the account is where the real limit lives.
@@ -55,9 +55,16 @@ limit is soft, and the account is where the real limit lives.
 - Guest after their one dispute: «Щоб створити ще спір, увійдіть» / «Щоб приєднатися до спору,
   увійдіть», with a sign-in button instead of the anonymous option.
 - Account with 2 or fewer disputes left: «Цього місяця лишилось 2 спори з 3» under the send button.
-- Account with none left: the send button is disabled, and under it «Ліміт цього місяця вичерпано (3 з 3).
-  Нові суперечки можна буде створити з 1 грудня.» with the button «Більше суперечок» to /pricing.
-  The count line (2 or fewer left) links there too.
+- Account with none left (since 2026-12-04): the send button itself is replaced by a green
+  «Більше суперечок» button to /pricing, in its place and style (`MoreDisputesLink`), and under it,
+  right-aligned at 12px, «Ліміт цього місяця вичерпано (3 з 3). Нові суперечки можна буде створити
+  з 1 грудня.». The same in all three places: a dispute for two (`decide/new/page.tsx`), a chat
+  dispute (`decide/new/ChatForm.tsx`) and arbitration on a promise (`promises/[id]/JudgePanel.tsx`).
+  Green was chosen over a secondary button on purpose: once the limit is used up it is the only way on.
+  Before: the send button was disabled and a secondary «Більше суперечок» sat under the text.
+  The count line (2 or fewer left) links to /pricing too.
+- Known cosmetic quirk, left as is: on arbitration an Admin (unlimited, `left: null`) still sees
+  «рахується як 1 суперечка», because the check is `left !== 0`.
 - `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute;
   the person's own plan is marked «Ваш тариф». Until Paddle is live, «Перейти на Plus / Pro» saves a
   request with the plan (`plan_requests.plan`, the latest click wins) and says payments are being set up.
@@ -82,7 +89,8 @@ Texts are the first version, to be adjusted after testing.
 - `src/lib/billing/server.ts` — plan of a person, disputes this month, guest check,
   `checkDisputeAllowance` (called when a dispute is created or joined), plan requests.
 - `src/app/api/decide/allowance` and `src/app/api/decide/plan-request` — what the pages ask.
-- `src/app/decide/shared.tsx` — `useAllowance`, `AllowanceNote`, `SignInPrompt`.
+- `src/app/decide/shared.tsx` — `useAllowance`, `AllowanceNote`, `SignInPrompt`, `limitReached`,
+  `MoreDisputesLink`.
 - Migrations: `20261127090000_profiles_plan.sql`, `20261128090000_plan_tiers_and_requests.sql`,
   `20261201090000_plan_requests_plan.sql`.
 

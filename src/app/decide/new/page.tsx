@@ -27,6 +27,7 @@ import {
   tooLong,
   AllowanceNote,
   limitReached,
+  MoreDisputesLink,
   useAllowance,
 } from "../shared";
 
@@ -221,10 +222,14 @@ export default function NewQuickDisputePage() {
           />
         ) : (
           <div className="flex justify-end">
-            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit || limitReached(allowance)}>
-              <Swords className="h-4 w-4" aria-hidden />
-              {t("decide.create")}
-            </button>
+            {limitReached(allowance) ? (
+              <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
+            ) : (
+              <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
+                <Swords className="h-4 w-4" aria-hidden />
+                {t("decide.create")}
+              </button>
+            )}
           </div>
         )}
         {signedIn && <AllowanceNote allowance={allowance} />}

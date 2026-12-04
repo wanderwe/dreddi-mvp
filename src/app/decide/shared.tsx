@@ -9,6 +9,7 @@ import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizeLoginPath } from "@/lib/i18n/routing";
 import { randomNickname } from "@/lib/quickDisputes/state";
+import { stashForSignIn, takeSignInStash } from "@/lib/signInStash";
 import { PLANS, type Allowance } from "@/lib/billing/plans";
 
 // Shared by the «Хто правий?» pages: calls with the session when there is one (the browser cookie
@@ -127,8 +128,19 @@ export function useAllowance(signedIn: boolean | null) {
 export const limitReached = (allowance: Allowance | null) =>
   Boolean(allowance?.limited && !allowance.signInRequired && allowance.left === 0);
 
-// Under the send button of a new dispute: the limit once it is used up, a quiet count when 2 or fewer
-// remain, each with a link to the plans.
+// In place of the send button once the limit is used up, so the one button there leads to the plans.
+// Styled as the page's main button: once the limit is used up, it is the only way on.
+export function MoreDisputesLink({ className }: { className: string }) {
+  const t = useT();
+  return (
+    <LocalizedLink href="/pricing" className={className}>
+      {t("decide.allowance.more")}
+    </LocalizedLink>
+  );
+}
+
+// Under the send button of a new dispute: the limit once it is used up (the button itself is then
+// MoreDisputesLink), a quiet count with a link to the plans when 2 or fewer remain.
 export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
   const t = useT();
   const locale = useLocale();
@@ -140,12 +152,9 @@ export function AllowanceNote({ allowance }: { allowance: Allowance | null }) {
   );
   if (allowance.left === 0) {
     return (
-      <div className="space-y-2 text-sm text-tone-300">
-        <p>{t("decide.errors.plan_limit", { count: allowance.limit, date: dayLabel(locale, allowance.resetsAt) })}</p>
-        <LocalizedLink href="/pricing" className={`${secondaryButtonClass} w-full sm:w-auto`}>
-          {t("decide.allowance.more")}
-        </LocalizedLink>
-      </div>
+      <p className="text-xs text-tone-300 sm:text-right">
+        {t("decide.errors.plan_limit", { count: allowance.limit, date: dayLabel(locale, allowance.resetsAt) })}
+      </p>
     );
   }
   if (allowance.left > 2) return null;
@@ -176,13 +185,15 @@ export function useDraftNickname() {
 
 // What a side typed survives a trip to the sign-in page and back, and only that: it is stashed when
 // they go to sign in and taken back once on return, so a new dispute never opens with an old question.
+// A copy goes to signInStash too, for a magic link that opens in a new tab.
 export function useDraft<T extends Record<string, string>>(key: string, initial: T) {
   const storageKey = `dreddi-decide-draft:${key}`;
   const [draft, setDraft] = useState<T>(initial);
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem(storageKey);
+      const saved = sessionStorage.getItem(storageKey) ?? takeSignInStash(storageKey);
       sessionStorage.removeItem(storageKey);
+      takeSignInStash(storageKey);
       if (saved) setDraft((current) => ({ ...current, ...(JSON.parse(saved) as Partial<T>) }));
     } catch {
       // No storage: the draft just starts empty.
@@ -192,6 +203,7 @@ export function useDraft<T extends Record<string, string>>(key: string, initial:
   const stash = useCallback(() => {
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(draft));
+      stashForSignIn(storageKey, JSON.stringify(draft));
     } catch {
       // Ignore: the draft is just lost.
     }

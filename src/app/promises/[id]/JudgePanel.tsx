@@ -9,7 +9,7 @@ import { requireSupabase } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { Share2, Sparkles, X } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
-import { AllowanceNote, limitReached } from "@/app/decide/shared";
+import { AllowanceNote, limitReached, MoreDisputesLink } from "@/app/decide/shared";
 import type { Allowance } from "@/lib/billing/plans";
 
 // Dreddi, the AI judge, on a real promise. Renders nothing for someone who is not a side of it.
@@ -568,18 +568,25 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
             {view.messagesLeft <= FEW_MESSAGES_LEFT && (
               <span className="ml-auto text-[11px] text-tone-500">{t("arbitration.messagesLeft", { count: view.messagesLeft })}</span>
             )}
-            <button
-              type="button"
-              onClick={() => void send()}
-              disabled={busy || (!text.trim() && images.length === 0) || limitReached(view.allowance)}
-              className={`${view.messagesLeft <= FEW_MESSAGES_LEFT ? "" : "ml-auto "}cursor-pointer rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50`}
-            >
-              {view.messages.length === 0 && !pending ? t("arbitration.sendFirst") : t("arbitration.sendReply")}
-            </button>
+            {limitReached(view.allowance) ? (
+              <MoreDisputesLink
+                className={`${view.messagesLeft <= FEW_MESSAGES_LEFT ? "" : "ml-auto "}cursor-pointer rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950`}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => void send()}
+                disabled={busy || (!text.trim() && images.length === 0)}
+                className={`${view.messagesLeft <= FEW_MESSAGES_LEFT ? "" : "ml-auto "}cursor-pointer rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50`}
+              >
+                {view.messages.length === 0 && !pending ? t("arbitration.sendFirst") : t("arbitration.sendReply")}
+              </button>
+            )}
           </div>
           {view.allowance?.limited && !view.allowance.signInRequired && !pending && (
             // Left-aligned as one note under the button; the shared count is right-aligned on the dispute pages.
-            <div className="space-y-1 [&_p]:text-left">
+            // A used-up limit sits under «Більше суперечок» on the right, as on the dispute pages.
+            <div className={limitReached(view.allowance) ? "space-y-1" : "space-y-1 [&_p]:text-left"}>
               {view.allowance.left !== 0 && <p className="text-xs text-tone-400">{t("arbitration.countsAsDispute")}</p>}
               <AllowanceNote allowance={view.allowance} />
             </div>

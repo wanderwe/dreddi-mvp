@@ -665,8 +665,9 @@ export default function Home() {
 
           {!showAuthenticatedCta ? (
             <div className="order-3 flex w-full flex-col gap-3 md:order-4 md:w-auto md:flex-row md:items-center">
+              {/* A guest fills the promise first and signs in when creating it. */}
               <LocalizedLink
-                href="/login"
+                href="/promises/new"
                 className="h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-2px] hover:shadow-accent-400/50 md:h-auto md:w-auto"
               >
                 {copy.cta.getStarted}

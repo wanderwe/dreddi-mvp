@@ -14,6 +14,7 @@ import {
   decideFetch,
   inputClass,
   limitReached,
+  MoreDisputesLink,
   primaryButtonClass,
   tooLong,
   useAllowance,
@@ -128,14 +129,14 @@ export function ChatForm() {
         <SignInPrompt text={t("decide.signInRequired.create")} onSignIn={stash} />
       ) : (
         <div className="flex justify-end">
-          <button
-            type="submit"
-            className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`}
-            disabled={busy || overLimit || limitReached(allowance)}
-          >
-            <Link2 className="h-4 w-4" aria-hidden />
-            {t("decide.group.create")}
-          </button>
+          {limitReached(allowance) ? (
+            <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
+          ) : (
+            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
+              <Link2 className="h-4 w-4" aria-hidden />
+              {t("decide.group.create")}
+            </button>
+          )}
         </div>
       )}
       {signedIn && <AllowanceNote allowance={allowance} />}
