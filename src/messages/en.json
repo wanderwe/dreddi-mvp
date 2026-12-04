@@ -589,7 +589,8 @@
         },
         "visibility": {
           "title": "Visibility",
-          "helper": "Shown on your public profile"
+          "helper": "Shown on your public profile",
+          "makesProfilePublic": "Your profile is hidden now. It will become public along with the promise."
         }
       },
       "search": {

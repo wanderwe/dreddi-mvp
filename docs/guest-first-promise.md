@@ -29,7 +29,14 @@ Not kept: a name typed in «Хто обіцяє / Кому» without picking a p
 Decided 2026-12-04 to leave this as is: a first-time visitor does not expect the other side to be on
 Dreddi, and the info icon explains the invite link.
 
-«Публічна обіцянка» only applies if the person's own profile is public (`isPublicProfile`), same as before.
+A public promise always means a public profile (since 2026-12-04). If the person who signs in has a
+hidden profile and the draft says public, the switch stays on and its helper reads «Профіль зараз
+прихований. Він стане публічним разом з обіцянкою.»; «Створити» opens the profile first
+(`profiles.is_public_profile = true`), then creates the public promise. Before, such a promise was
+silently saved as private.
+
+For «Собі» the reputation stake switch is hidden and the promise is saved with `is_important = false`:
+a promise to oneself earns no reputation (decided 2026-11-15).
 
 ## How the draft survives
 

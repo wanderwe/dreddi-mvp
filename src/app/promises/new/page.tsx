@@ -972,7 +972,21 @@ export default function NewPromisePage() {
       return;
     }
 
-    const shouldMakePublic = visibility === "public" && isPublicProfile;
+    // A public promise needs a public profile. Someone with a hidden profile who chose a public
+    // promise was told under the switch that the profile opens with it, so it is opened here first.
+    if (visibility === "public" && isPublicProfile === false) {
+      const { error: profileError } = await supabase
+        .from("profiles")
+        .update({ is_public_profile: true })
+        .eq("id", session.user.id);
+      if (profileError) {
+        setBusy(false);
+        setError(profileError.message);
+        return;
+      }
+      setIsPublicProfile(true);
+    }
+    const shouldMakePublic = visibility === "public";
 
     const endpoint = "/api/promises/create";
     const payload = {
@@ -984,7 +998,7 @@ export default function NewPromisePage() {
       executor,
       visibility: shouldMakePublic ? "public" : "private",
       groupId: selectedGroupId || null,
-      isImportant,
+      isImportant: selfPromise ? false : isImportant,
       ...(selfPromise ? { selfPromise: true } : {}),
       ...(sourceDisputeId ? { sourceDisputeId } : {}),
     };
@@ -1432,6 +1446,8 @@ export default function NewPromisePage() {
 
               <div className="rounded-2xl border border-tone-white/10 bg-tone-white/5 p-4 text-sm text-tone-200">
                 <div className="space-y-4">
+                {/* A promise to oneself earns no reputation (decided 2026-11-15), so there is nothing to stake. */}
+                {!selfPromise && (
                 <div>
                   <div className="flex w-full items-center justify-between gap-3 rounded-xl border border-tone-white/10 bg-tone-white/5 px-3 py-2.5">
                     <span className="min-w-0 flex-1">
@@ -1462,6 +1478,7 @@ export default function NewPromisePage() {
                     </button>
                   </div>
                 </div>
+                )}
 
                 <div className="pt-1">
                   <div className="flex items-center gap-3 rounded-xl border border-tone-white/10 bg-tone-white/5 px-3 py-2.5">
@@ -1470,7 +1487,9 @@ export default function NewPromisePage() {
                       {t("promises.new.visibility.public.label")}
                       </span>
                       <span className="mt-0.5 block text-xs text-tone-400">
-                        {t("promises.new.settings.visibility.helper")}
+                        {visibility === "public" && isPublicProfile === false
+                          ? t("promises.new.settings.visibility.makesProfilePublic")
+                          : t("promises.new.settings.visibility.helper")}
                       </span>
                     </span>
                     <button
