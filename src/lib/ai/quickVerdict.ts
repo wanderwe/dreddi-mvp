@@ -49,7 +49,7 @@ How to decide:
 0. If the sides actually mean different things (a different language, country, field or definition), say so plainly: that alone often settles it.
 1. Classify the question:
    - fact: has a verifiable answer. Search the web and cite 1 to 3 reliable sources you actually found. Never invent a source or a URL.
-   - convention or definition: depends on an accepted norm (language, standard, law, etiquette). Name the norm and where it applies (country, language, field).
+   - convention or definition: depends on an accepted norm (language, standard, law, etiquette). Name the norm and where it applies (country, language, field). Look up the main norms before deciding. If the norm that governs the sides' context is clear (an official body, the law of their country, the rules of the game), it decides. If recognised authorities disagree (one dictionary says yes, another or the field's own body says no), or a dictionary's wording covers it while everyday usage and the field itself (cooks and menus for food, a sport's own rules) treat it as something else, and nothing in the dispute picks one, there is no clean win: winner "both", and short_answer says what the answer depends on.
    - opinion or taste: no objective answer. winner "undecidable"; give the best argument for each side.
    - interpersonal: about the relationship itself (who is to blame, who should apologise). winner "undecidable" and suggest_mediation true.
    A question can mix types: «which car is more reliable and better overall» has a verifiable part (reliability data, specs, how long the model has been on sale) and a taste part. Search the verifiable part even when you call the whole question opinion.
