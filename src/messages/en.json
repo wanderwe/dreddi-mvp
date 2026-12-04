@@ -1453,7 +1453,7 @@
     "placeholder": {
       "ruling": "Disagree with the ruling? Write why and add evidence",
       "criteria": "Disagree with the criteria? Write what to change",
-      "start": "For example: what counts as done?",
+      "start": "Write what was done or what went wrong",
       "check": "Tell what was done or what went wrong, and add evidence"
     },
     "attachPhoto": "+ Photo or screenshot",
@@ -1470,7 +1470,7 @@
     "limitReached": "In the beta a case holds a limited number of messages, and they are used up. The «I approve the criteria» and «I accept the ruling» buttons still work.",
     "betaLimit": "Beta: up to {limit} messages per case, {count} left",
     "caseNumber": "Case No. {number}",
-    "emptySelf": "Dreddi will check that it's done. You can start with what counts as done.",
+    "emptySelf": "Dreddi checks it's done and closes the promise",
     "countsAsDispute": "Contacting Dreddi counts as 1 dispute. Replies in the case are free.",
     "removePhoto": "Remove photo"
   },

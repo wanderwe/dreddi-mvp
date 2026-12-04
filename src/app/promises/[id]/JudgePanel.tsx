@@ -275,7 +275,9 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
           {t(view?.selfCheck ? "arbitration.titleSelf" : "arbitration.title")}
           {/* Violet, not the green of primary actions: the usual mark of an AI feature. */}
           {/* The beta limit lives in the badge's tooltip, so the composer is not cluttered while it is far off. */}
+          {/* tapToOpen: the badge does nothing else, and without it a tap on a phone opened and shut it at once. */}
           <Tooltip
+            tapToOpen
             label={
               view
                 ? t("arbitration.betaLimit", { limit: view.messageLimit, count: view.messagesLeft })
