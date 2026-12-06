@@ -26,12 +26,8 @@ function ThreadsIcon({ className }: { className?: string }) {
   );
 }
 
+// English accounts first; TikTok, which is in Ukrainian, last.
 const SOCIAL_LINKS: { name: string; href: string; icon: ReactNode }[] = [
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@dreddi.com",
-    icon: <TikTokIcon className="h-[18px] w-[18px]" />,
-  },
   {
     name: "Instagram",
     href: "https://www.instagram.com/dreddi.knows",
@@ -46,6 +42,11 @@ const SOCIAL_LINKS: { name: string; href: string; icon: ReactNode }[] = [
     name: "Threads",
     href: "https://www.threads.com/@dreddi.knows",
     icon: <ThreadsIcon className="h-[18px] w-[18px]" />,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@dreddi.com",
+    icon: <TikTokIcon className="h-[18px] w-[18px]" />,
   },
 ];
 

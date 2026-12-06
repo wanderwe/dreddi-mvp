@@ -56,14 +56,17 @@
     "demoDeals": {
       "deal1": {
         "title": "Pick up from the airport",
+        "wideTitle": "Pick up from the airport after a late flight",
         "parties": "You → Emma"
       },
       "deal2": {
         "title": "Lose 20 lbs",
+        "wideTitle": "Lose 20 lbs before summer",
         "parties": "To yourself"
       },
       "deal3": {
         "title": "Pay back $500",
+        "wideTitle": "Pay back $500 by the end of the month",
         "parties": "Alex → you"
       }
     }

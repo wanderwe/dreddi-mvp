@@ -21,6 +21,8 @@ import { SocialLinks } from "@/app/components/SocialLinks";
 type DealRow = {
   id: string;
   title: string;
+  // A longer title for where the card is wide (the demo only): the short one fits a phone.
+  wideTitle?: string;
   status: PromiseStatus;
   uiStatus: PromiseUiStatus;
   meta?: string;
@@ -53,27 +55,29 @@ type DemoDealSource = {
   declined_at?: string | null;
 };
 
+// Static dates that fit the titles: a late flight, the 10 kg lost by the end of May («до літа»), the
+// money «до кінця місяця» disputed on its last day. The card shows no year, so they never look stale.
 const DEMO_DEALS: DemoDealSource[] = [
   {
     id: "demo-1",
     titleKey: "landing.demoDeals.deal1.title",
     partiesKey: "landing.demoDeals.deal1.parties",
     status: "active",
-    due_at: "2026-12-31T18:00:00",
+    due_at: "2026-12-14T23:40:00",
   },
   {
     id: "demo-2",
     titleKey: "landing.demoDeals.deal2.title",
     partiesKey: "landing.demoDeals.deal2.parties",
     status: "confirmed",
-    confirmed_at: "2026-03-29T10:15:00",
+    confirmed_at: "2026-05-28T10:15:00",
   },
   {
     id: "demo-3",
     titleKey: "landing.demoDeals.deal3.title",
     partiesKey: "landing.demoDeals.deal3.parties",
     status: "disputed",
-    disputed_at: "2026-09-03T12:00:00",
+    disputed_at: "2026-11-30T21:00:00",
   },
 ];
 
@@ -111,9 +115,12 @@ const BETA_BANNER_DISMISSED_KEY = "dreddi_banner_beta_v1_dismissed";
 function TruncatedDealTitle({
   title,
   className,
+  wrapperClassName = "",
 }: {
   title: string;
   className: string;
+  // Shows or hides the whole row title (with its tooltip) by screen width.
+  wrapperClassName?: string;
 }) {
   const titleRef = useRef<HTMLSpanElement | null>(null);
 
@@ -127,7 +134,7 @@ function TruncatedDealTitle({
   return (
     <Tooltip
       label={title}
-      className="w-full min-w-0"
+      className={`w-full min-w-0 ${wrapperClassName}`}
       placement="top"
       shouldOpen={isTitleTruncated}
     >
@@ -167,7 +174,15 @@ function DealRow({
   const content = (
     <>
       <div className="min-w-0 flex-1">
-        <TruncatedDealTitle title={item.title} className={titleClass} />
+        {item.wideTitle ? (
+          <>
+            {/* Wide: a phone in landscape and up (sm), and from lg on; the card is narrow beside the text at md. */}
+            <TruncatedDealTitle title={item.title} className={titleClass} wrapperClassName="sm:hidden! md:inline-flex! lg:hidden!" />
+            <TruncatedDealTitle title={item.wideTitle} className={titleClass} wrapperClassName="hidden! sm:inline-flex! md:hidden! lg:inline-flex!" />
+          </>
+        ) : (
+          <TruncatedDealTitle title={item.title} className={titleClass} />
+        )}
         {metaText ? <div className={metaClass}>{metaText}</div> : null}
       </div>
       <StatusPill
@@ -257,6 +272,7 @@ export default function Home() {
         return {
           id: deal.id,
           title: t(deal.titleKey),
+          wideTitle: t(deal.titleKey.replace(/\.title$/, ".wideTitle")),
           status: deal.status,
           uiStatus: deal.status,
           due_at: deal.due_at ?? null,

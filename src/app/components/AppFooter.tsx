@@ -41,7 +41,8 @@ export function AppFooter() {
       <div className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-3 px-6 py-6 text-xs sm:flex-row sm:gap-3">
         <div className="flex flex-col-reverse items-center gap-3 sm:flex-row sm:gap-4">
           <span>© {year} Dreddi knows</span>
-          <SocialIcons small />
+          {/* The homepage already has them under its buttons. */}
+          {pathWithoutLocale !== "/" && <SocialIcons small />}
         </div>
         <div className="flex w-full flex-col items-center gap-1 text-center sm:w-auto sm:flex-row sm:gap-4 sm:text-left">
           {canSendFeedback && (
