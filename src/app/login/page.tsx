@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { stripTrailingPeriod } from "@/lib/text";
 import { funnelRef, track } from "@/lib/events/client";
 
 type OAuthProvider = "google" | "apple";
@@ -27,6 +26,17 @@ export default function LoginPage() {
   const [verifying, setVerifying] = useState(false);
   const [codeError, setCodeError] = useState(false);
   const [codeFocused, setCodeFocused] = useState(false);
+  // Supabase sends one email a minute per address. After a send the code form stays, and «send again»
+  // waits out the minute instead of failing with Supabase's English error.
+  const RESEND_SECONDS = 60;
+  const [resendIn, setResendIn] = useState(0);
+  // Supabase refused a send because of the minute: the error then counts down with resendIn.
+  const [rateLimited, setRateLimited] = useState(false);
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const id = window.setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [resendIn]);
 
   // Funnel events. The ref says what brought the person here (the promise form, a dispute, or the
   // «Увійти» button) and the network they first came from, e.g. «promise-instagram».
@@ -84,7 +94,7 @@ export default function LoginPage() {
   async function sendMagicLink() {
     setBusy(true);
     setError(null);
-    setSent(false);
+    setRateLimited(false);
 
     if (!supabase) {
       setBusy(false);
@@ -108,10 +118,18 @@ export default function LoginPage() {
 
     if (error) {
       track("login_email_error", loginRef());
-      setError(error.message);
+      // «For security purposes, you can only request this after 44 seconds.»
+      const wait = Number(error.message.match(/after (\d+) seconds?/)?.[1] ?? 0);
+      if (wait > 0) {
+        setResendIn(wait);
+        setRateLimited(true);
+      } else {
+        setError(t("auth.login.sendError"));
+      }
     } else {
       track("login_email_sent", loginRef());
       setSent(true);
+      setResendIn(RESEND_SECONDS);
     }
   }
 
@@ -146,9 +164,6 @@ export default function LoginPage() {
                 {t("auth.login.eyebrow")}
               </p>
               <h1 className="text-4xl font-semibold text-tone-white">Dreddi knows</h1>
-              <p className="text-tone-300">
-                {stripTrailingPeriod(t("auth.login.subtitle"))}
-              </p>
             </div>
             <DreddiLogoMark className="h-12 w-12 drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
           </div>
@@ -166,17 +181,22 @@ export default function LoginPage() {
                   setEmail(e.target.value);
                   setSent(false);
                   setCode("");
+                  setResendIn(0);
+                  setRateLimited(false);
+                  setError(null);
                 }}
               />
             </label>
 
+            {!sent && (
             <button
               onClick={sendMagicLink}
-              disabled={busy || !email || oauthBusy !== null}
+              disabled={busy || !email || oauthBusy !== null || resendIn > 0}
               className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:bg-emerald-300 hover:shadow-accent-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60"
             >
               {busy ? t("auth.login.sending") : t("auth.login.sendLink")}
             </button>
+            )}
 
             {sent && (
               <div
@@ -249,6 +269,18 @@ export default function LoginPage() {
                   </button>
                   {codeError && <p className="text-sm text-danger-400">{t("auth.login.codeError")}</p>}
                 </form>
+                <button
+                  type="button"
+                  onClick={sendMagicLink}
+                  disabled={busy || resendIn > 0}
+                  className="mt-3 w-full cursor-pointer text-center text-sm text-accent-100/80 underline-offset-4 transition hover:text-accent-50 hover:underline disabled:cursor-default disabled:no-underline disabled:opacity-60"
+                >
+                  {busy
+                    ? t("auth.login.sending")
+                    : resendIn > 0
+                      ? t("auth.login.resendIn", { seconds: resendIn })
+                      : t("auth.login.resend")}
+                </button>
               </div>
             )}
 
@@ -316,6 +348,9 @@ export default function LoginPage() {
             </button>
 
             {error && <div className="text-sm text-danger-400">{error}</div>}
+            {rateLimited && resendIn > 0 && (
+              <div className="text-sm text-danger-400">{t("auth.login.rateLimited", { seconds: resendIn })}</div>
+            )}
 
           </div>
         </div>

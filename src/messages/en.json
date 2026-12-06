@@ -790,7 +790,6 @@
   "auth": {
     "login": {
       "eyebrow": "Sign in or sign up",
-      "subtitle": "Sign in to create promises and track reputation",
       "signInCta": "Sign in",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
@@ -809,7 +808,11 @@
       "codeLabel": "Code from the email",
       "verify": "Sign in",
       "verifying": "Checking...",
-      "codeError": "The code is wrong or has expired"
+      "codeError": "The code is wrong or has expired",
+      "resend": "Send the email again",
+      "resendIn": "Send again in {seconds}s",
+      "rateLimited": "You can request a new email in {seconds}s",
+      "sendError": "Couldn't send the email. Try again"
     },
     "callback": {
       "signingIn": "Signing you in…",

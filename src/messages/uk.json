@@ -790,7 +790,6 @@
   "auth": {
     "login": {
       "eyebrow": "Вхід або реєстрація",
-      "subtitle": "Увійдіть, щоб створювати обіцянки та відстежувати репутацію",
       "signInCta": "Увійти",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
@@ -809,7 +808,11 @@
       "codeLabel": "Код з листа",
       "verify": "Увійти",
       "verifying": "Перевіряємо...",
-      "codeError": "Код не підходить або застарів"
+      "codeError": "Код не підходить або застарів",
+      "resend": "Надіслати лист ще раз",
+      "resendIn": "Надіслати ще раз через {seconds} с",
+      "rateLimited": "Новий лист можна надіслати через {seconds} с",
+      "sendError": "Не вдалося надіслати лист. Спробуйте ще раз"
     },
     "callback": {
       "signingIn": "Входимо в акаунт…",
