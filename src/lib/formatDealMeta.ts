@@ -17,7 +17,7 @@ export type DealMetaInput = {
   declined_at?: string | null;
 };
 
-const formatDateTimeShort = (value: string, locale: string) => {
+const formatDateTimeShort = (value: string, locale: string, hour12 = false) => {
   try {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
@@ -26,9 +26,9 @@ const formatDateTimeShort = (value: string, locale: string) => {
       day: "numeric",
     }).format(date);
     const timeText = new Intl.DateTimeFormat(locale, {
-      hour: "2-digit",
+      hour: hour12 ? "numeric" : "2-digit",
       minute: "2-digit",
-      hour12: false,
+      hour12,
     }).format(date);
     return `${dateText}, ${timeText}`;
   } catch {
@@ -52,21 +52,26 @@ const resolveClosedAt = (deal: DealMetaInput): string | null => {
   return null;
 };
 
-export const formatDealMeta = (deal: DealMetaInput, locale: string, labels: DealMetaLabels) => {
+export const formatDealMeta = (
+  deal: DealMetaInput,
+  locale: string,
+  labels: DealMetaLabels,
+  { hour12 = false }: { hour12?: boolean } = {}
+) => {
   if (isClosedStatus(deal.status)) {
     const closedAt = resolveClosedAt(deal);
     if (closedAt) {
-      return labels.closed(formatDateTimeShort(closedAt, locale));
+      return labels.closed(formatDateTimeShort(closedAt, locale, hour12));
     }
   }
 
   if (deal.due_at) {
-    const formatted = formatDueDate(deal.due_at, locale, { includeYear: false, includeTime: true });
+    const formatted = formatDueDate(deal.due_at, locale, { includeYear: false, includeTime: true, hour12 });
     return labels.due(formatted ?? deal.due_at);
   }
 
   if (deal.created_at) {
-    return labels.created(formatDateTimeShort(deal.created_at, locale));
+    return labels.created(formatDateTimeShort(deal.created_at, locale, hour12));
   }
 
   return "";

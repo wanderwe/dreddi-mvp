@@ -63,7 +63,7 @@ const DEMO_DEALS: DemoDealSource[] = [
     titleKey: "landing.demoDeals.deal1.title",
     partiesKey: "landing.demoDeals.deal1.parties",
     status: "active",
-    due_at: "2026-12-14T23:40:00",
+    due_at: "2026-12-14T01:30:00",
   },
   {
     id: "demo-2",
@@ -299,15 +299,21 @@ export default function Home() {
   };
 
 
-  const getMetaText = (item: DealRow) => {
+  // hour12: the English demo shows US time («1:30 AM»); real promises keep 24-hour for now.
+  const getMetaText = (item: DealRow, { hour12 = false }: { hour12?: boolean } = {}) => {
     if (item.meta) {
       return item.meta;
     }
-    return formatDealMeta(item, locale, {
-      created: (date) => t("deal.meta.created", { date }),
-      due: (date) => t("deal.meta.due", { date }),
-      closed: (date) => t("deal.meta.closed", { date }),
-    });
+    return formatDealMeta(
+      item,
+      locale,
+      {
+        created: (date) => t("deal.meta.created", { date }),
+        due: (date) => t("deal.meta.due", { date }),
+        closed: (date) => t("deal.meta.closed", { date }),
+      },
+      { hour12 }
+    );
   };
 
   const getRecentDealActionTime = (item: DealRow) => {
@@ -823,7 +829,7 @@ export default function Home() {
                             key={item.id}
                             item={item}
                             isClickable={false}
-                            metaText={`${t(demoDealsSource[index].partiesKey)} · ${getMetaText(item)}`}
+                            metaText={`${t(demoDealsSource[index].partiesKey)} · ${getMetaText(item, { hour12: locale === "en" })}`}
                             statusLabels={statusLabels}
                           />
                         ))}
