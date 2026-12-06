@@ -726,9 +726,6 @@ export default function Home() {
             </div>
           )}
 
-          {/* For visitors who came straight to the site: the reels show the use cases best. */}
-          <SocialLinks label={copy.hero.socialLabel} className="order-4 md:order-5" />
-
         </div>
 
         <div className="w-full min-w-0 md:w-[32rem] md:flex-none lg:w-[34rem]">
@@ -878,6 +875,9 @@ export default function Home() {
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+        {/* For visitors who came straight to the site: the reels show the use cases best. Below the first
+            screen, so the hero keeps only what Dreddi is and the two buttons. */}
+        <SocialLinks label={copy.hero.socialLabel} className="mb-10 justify-center" />
         <DecideEntry />
       </div>
     </main>
