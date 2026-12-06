@@ -1,7 +1,10 @@
 "use client";
 
 import { LocalizedLink } from "@/app/components/LocalizedLink";
+import { userError } from "@/lib/userError";
 import { useEffect, useMemo, useState } from "react";
+import { Check, Flag } from "lucide-react";
+import { Tooltip } from "@/app/components/ui/Tooltip";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { publicProfileDirectorySelect } from "@/lib/publicProfileQueries";
@@ -99,7 +102,7 @@ export default function PublicProfilesDirectoryPage() {
       if (!active) return;
 
       if (listError) {
-        setError(listError.message);
+        setError(userError(listError, t("common.errors.generic")));
         setProfiles([]);
         setHasMore(false);
       } else {
@@ -145,7 +148,7 @@ export default function PublicProfilesDirectoryPage() {
     const { data, error: listError } = await query.range(startIndex, startIndex + pageSize);
 
     if (listError) {
-      setLoadMoreError(listError.message);
+      setLoadMoreError(userError(listError, t("common.errors.generic")));
       setLoadingMore(false);
       return;
     }
@@ -173,45 +176,57 @@ export default function PublicProfilesDirectoryPage() {
         const reputationScore = profile.reputation_score ?? 50;
 
         return (
+          // Compact, so three fit side by side on a wide screen: the numbers carry their meaning in tooltips.
           <LocalizedLink
             key={profile.handle}
             href={`/u/${encodeURIComponent(profile.handle)}?from=profiles`}
-            className="group relative flex w-full min-w-0 flex-col gap-3 rounded-3xl border border-tone-white/10 bg-tone-white/5 p-4 transition hover:border-accent-300/40 hover:bg-emerald-500/5 sm:p-5"
+            className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-tone-white/10 bg-tone-white/5 p-3.5 transition hover:border-accent-300/40 hover:bg-emerald-500/5"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 flex-1 items-center gap-4 pr-0 sm:pr-12">
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-tone-white/10">
-                  {profile.avatar_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={profile.avatar_url}
-                      alt={title}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-lg font-semibold text-tone-white/80">
-                      {avatarLabel.slice(0, 1).toUpperCase()}
-                    </span>
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-lg font-semibold text-tone-white truncate">{title}</div>
-                  {subtitle && <div className="text-sm text-tone-white/60 truncate">{subtitle}</div>}
-                </div>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10">
+              {profile.avatar_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={profile.avatar_url} alt={title} className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-base font-semibold text-tone-white/80">
+                  {avatarLabel.slice(0, 1).toUpperCase()}
+                </span>
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold text-tone-white">{title}</div>
+              {subtitle && <div className="truncate text-xs text-tone-white/55">{subtitle}</div>}
+              <div className="mt-1.5 flex items-center gap-1.5 text-xs">
+                <Tooltip label={t("publicProfile.confirmed")} placement="top">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
+                      confirmedCount > 0 ? "bg-emerald-400/10 text-accent-100" : "bg-tone-white/5 text-tone-white/45"
+                    }`}
+                  >
+                    <Check className="h-3 w-3" aria-hidden />
+                    <span className="sr-only">{t("publicProfile.confirmed")}: </span>
+                    {confirmedCount}
+                  </span>
+                </Tooltip>
+                <Tooltip label={t("publicProfile.disputed")} placement="top">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
+                      // Coloured only when there is something to count: rows of coloured zeros were just noise.
+                      disputedCount > 0 ? "bg-red-500/10 text-danger-200" : "bg-tone-white/5 text-tone-white/45"
+                    }`}
+                  >
+                    <Flag className="h-3 w-3" aria-hidden />
+                    <span className="sr-only">{t("publicProfile.disputed")}: </span>
+                    {disputedCount}
+                  </span>
+                </Tooltip>
               </div>
-              <div className="rounded-full border border-tone-white/15 bg-tone-white/10 px-3 py-1 text-sm font-semibold text-tone-white shadow-sm shadow-tone-black/30 sm:absolute sm:right-4 sm:top-4">
-                <span className="sr-only">{t("publicProfile.reputationScore")}</span>
+            </div>
+            <Tooltip label={t("publicProfile.reputationScore")} placement="top" className="shrink-0">
+              <span className="rounded-full border border-tone-white/15 bg-tone-white/10 px-2.5 py-1 text-sm font-semibold text-tone-white">
+                <span className="sr-only">{t("publicProfile.reputationScore")}: </span>
                 {reputationScore}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-tone-white/70">
-              <span className="inline-flex min-h-8 items-center rounded-full border border-accent-300/30 bg-emerald-400/10 px-2.5 py-1.5">
-                {t("publicProfile.confirmed")}: {confirmedCount}
               </span>
-              <span className="inline-flex min-h-8 items-center rounded-full border border-danger-300/30 bg-red-500/10 px-2.5 py-1.5">
-                {t("publicProfile.disputed")}: {disputedCount}
-              </span>
-            </div>
+            </Tooltip>
           </LocalizedLink>
         );
       }),
@@ -275,7 +290,7 @@ export default function PublicProfilesDirectoryPage() {
           </div>
         ) : (
           <div className="flex flex-col gap-6">
-            <div className="grid w-full gap-4 md:grid-cols-2">
+            <div className="grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {cards}
             </div>
             <div className="flex flex-col items-center gap-2">

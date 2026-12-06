@@ -1,6 +1,7 @@
 "use client";
 
 import { ChoiceToggle } from "@/app/components/ui/ChoiceToggle";
+import { userError } from "@/lib/userError";
 import { markUseful } from "@/lib/install";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -112,10 +113,15 @@ export default function NewPromisePage() {
     searchParams?.get("visibility") === "public" ? "public" : "private",
   );
   const [isImportant, setIsImportant] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [showCounterpartyDropdown, setShowCounterpartyDropdown] = useState(false);
   const [counterpartyActiveIndex, setCounterpartyActiveIndex] = useState(0);
   const shouldShowCondition = !selfPromise && (showCondition || conditionText.trim().length > 0);
   const promiseLabels = useMemo(() => getPromiseLabels(t), [t]);
+  // A switch that is on (from a restored draft or ?visibility=public) must not hide in the folded «Параметри».
+  useEffect(() => {
+    if (visibility === "public" || (isImportant && !selfPromise)) setSettingsOpen(true);
+  }, [visibility, isImportant, selfPromise]);
   const prefillResolved = useRef(false);
   const draftHydrated = useRef(false);
   const [prefillRetryTick, setPrefillRetryTick] = useState(0);
@@ -999,7 +1005,7 @@ export default function NewPromisePage() {
         .eq("id", session.user.id);
       if (profileError) {
         setBusy(false);
-        setError(profileError.message);
+        setError(userError(profileError, t("common.errors.generic")));
         return;
       }
       setIsPublicProfile(true);
@@ -1043,14 +1049,14 @@ export default function NewPromisePage() {
       const body = await res.json().catch(() => ({}));
       if (res.status === 401) {
         if (process.env.NODE_ENV !== "production") {
-          console.warn("[promises:new] Missing/expired session while creating deal");
+          console.warn("[promises:new] Missing or expired session while creating a promise");
         }
         setSessionExpired(true);
-        setError("Session expired. Please sign in again to create this deal.");
+        setError(t("common.errors.sessionExpired"));
         return;
       }
       setError(
-        body.error ?? t("promises.new.errors.createFailed", { entityLower: promiseLabels.entityLower })
+        userError(body.error, t("promises.new.errors.createFailed", { entityLower: promiseLabels.entityLower }))
       );
       return;
     }
@@ -1084,9 +1090,6 @@ export default function NewPromisePage() {
               <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">
                 {t("promises.new.title", { entityLower: promiseLabels.entityLower })}
               </h1>
-              <p className="text-sm text-tone-300">
-                {t("promises.new.subtitle", { entityLower: promiseLabels.entityLower })}
-              </p>
               {showPrefillConfirmation && (
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-accent-200/20 bg-emerald-400/5 px-2.5 py-1.5 text-xs text-accent-100/90">
                   <Info className="h-3.5 w-3.5" aria-hidden />
@@ -1458,10 +1461,37 @@ export default function NewPromisePage() {
             </div>
 
             <div className="mt-6 space-y-2">
-              <p className="text-xs uppercase tracking-[0.2em] text-accent-200">
-                {t("promises.new.fields.settings")}
-              </p>
+              {/* Folded by default to keep the form short; opens by itself when a switch is already on
+                  (a restored draft, ?visibility=public), so nothing changes out of sight. */}
+              <button
+                type="button"
+                onClick={() => setSettingsOpen((prev) => !prev)}
+                aria-expanded={settingsOpen}
+                aria-label={t(settingsOpen ? "promises.new.settings.collapseLabel" : "promises.new.settings.expandLabel")}
+                className="flex w-full cursor-pointer items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/40"
+              >
+                {/* The same label as every field above; a faint line leads to the chevron. */}
+                <span className="text-xs uppercase tracking-[0.2em] text-accent-200">
+                  {t("promises.new.fields.settings")}
+                </span>
+                <span className="h-px flex-1 bg-tone-white/10" aria-hidden />
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-tone-white/10 bg-tone-black/40 text-tone-white/70 transition-transform duration-200 ${
+                    settingsOpen ? "rotate-180" : "rotate-0"
+                  }`}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25 12 15.75 4.5 8.25" />
+                  </svg>
+                </span>
+              </button>
 
+              <div
+                inert={!settingsOpen}
+                className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
+                  settingsOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+                }`}
+              >
               <div className="rounded-2xl border border-tone-white/10 bg-tone-white/5 p-4 text-sm text-tone-200">
                 <div className="space-y-4">
                 {/* A promise to oneself earns no reputation (decided 2026-11-15), so there is nothing to stake. */}
@@ -1534,6 +1564,7 @@ export default function NewPromisePage() {
                 </div>
               </div>
             </div>
+              </div>
             </div>
 
             {predictionResult && (

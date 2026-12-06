@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { userError } from "@/lib/userError";
 import { useEffect, useMemo, useState } from "react";
 import { Copy, ExternalLink } from "lucide-react";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
@@ -120,7 +121,7 @@ export default function InvitePage() {
     const j = await res.json();
 
     if (!res.ok) {
-      setError(j?.error ?? t("invite.errors.notFound"));
+      setError(userError(j?.error, t("invite.errors.notFound")));
       setInfo(null);
       return;
     }
@@ -267,7 +268,7 @@ export default function InvitePage() {
         goToSignInToAccept(conditionText);
         return;
       }
-      setError(j?.error ?? t("invite.errors.acceptFailed"));
+      setError(userError(j?.error, t("invite.errors.acceptFailed")));
       return;
     }
 
@@ -320,7 +321,7 @@ export default function InvitePage() {
         router.push(localizeLoginPath(nextPath, locale));
         return;
       }
-      setError(j?.error ?? t("invite.errors.declineFailed"));
+      setError(userError(j?.error, t("invite.errors.declineFailed")));
       return;
     }
 

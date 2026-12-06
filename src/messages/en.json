@@ -128,7 +128,7 @@
     },
     "pushLabel": "Notifications on this device",
     "pushDescription": "Reminders and updates on your promises, even when Dreddi is closed",
-    "pushNeedsInstall": "On iPhone, notifications work once Dreddi is on the home screen: Share → Add to Home Screen.",
+    "pushNeedsInstall": "On iPhone, notifications work once Dreddi is on the home screen: Share → Add to Home Screen",
     "pushDenied": "Notifications are blocked in this browser. Allow them in the site settings for dreddi.com.",
     "pushUnsupported": "This browser doesn't support notifications",
     "emailLabel": "Email notifications",
@@ -202,8 +202,8 @@
     },
     "status": {
       "active": "Active",
-      "pendingConfirmation": "Awaiting review",
-      "waitingConfirmation": "Awaiting review",
+      "pendingConfirmation": "Awaiting confirmation",
+      "waitingConfirmation": "Awaiting confirmation",
       "confirmed": "Fulfilled",
       "disputed": "Disputed",
       "pendingCompletion": "Pending completion",
@@ -518,7 +518,6 @@
     },
     "new": {
       "title": "Record the {entityLower}",
-      "subtitle": "Name the {entityLower}, add context, and an optional deadline",
       "prefill": {
         "loading": "Prefilled from expired promise",
         "fromExpiredDeal": "Prefilled from expired promise"
@@ -583,7 +582,7 @@
         },
         "public": {
           "label": "Public promise",
-          "helper": "Visible on your public profile, demonstrating transparency and reliability."
+          "helper": "Visible on your public profile, demonstrating transparency and reliability"
         }
       },
       "settings": {
@@ -597,13 +596,15 @@
           "title": "Visibility",
           "helper": "Shown on your public profile",
           "makesProfilePublic": "Your profile is hidden now. It will become public along with the promise."
-        }
+        },
+        "expandLabel": "Expand settings",
+        "collapseLabel": "Collapse settings"
       },
       "search": {
         "searching": "Searching users…",
         "noResults": "User not found",
         "inviteByLink": "Invite by link",
-        "inviteByLinkSelected": "This promise will be created with an invite link.",
+        "inviteByLinkSelected": "This promise will be created with an invite link",
         "inDreddi": "On Dreddi"
       },
       "errors": {
@@ -907,10 +908,6 @@
           "one": "deadline",
           "other": "deadlines"
         },
-        "disputes": {
-          "one": "dispute",
-          "other": "disputes"
-        },
         "days": {
           "one": "day",
           "other": "days"
@@ -943,8 +940,8 @@
       "active": "Active",
       "pendingAcceptance": "Pending acceptance",
       "overdue": "Overdue",
-      "inProgress": "In progress",
-      "awaitingOutcome": "Awaiting outcome",
+      "inProgress": "Active",
+      "awaitingOutcome": "Awaiting confirmation",
       "awaitingAcceptance": "Awaiting acceptance"
     },
     "meta": {
@@ -1021,7 +1018,7 @@
     "types": {
       "accepted": {
         "title": "Promise accepted",
-        "description": "The other party accepted the promise.",
+        "description": "The other party accepted the promise",
         "cta": "Open"
       },
       "invite": {
@@ -1141,17 +1138,17 @@
       },
       "counter_condition_proposed": {
         "title": "Counter-obligation proposed",
-        "description": "Review and confirm or cancel the promise.",
+        "description": "Review and confirm or cancel the promise",
         "cta": "Review"
       },
       "counter_condition_confirmed": {
         "title": "Counter-obligation confirmed",
-        "description": "The promise is now active.",
+        "description": "The promise is now active",
         "cta": "Open"
       },
       "counter_condition_rejected": {
         "title": "Promise cancelled",
-        "description": "The creator did not accept your obligation.",
+        "description": "The creator did not accept your obligation",
         "cta": "Open"
       }
     }
@@ -1513,7 +1510,7 @@
       "taken": "Someone has already answered this dispute",
       "own": "This is your dispute. Send the link to the other side.",
       "expired": "The dispute is closed: the other side didn't answer within 7 days",
-      "startOwn": "Start your own dispute",
+      "startOwn": "Start your own",
       "previewFallback": "You're called to Dreddi to settle a dispute"
     },
     "chat": {
@@ -1549,7 +1546,7 @@
       "title": "My disputes",
       "subtitle": "All your disputes and Dreddi's verdicts",
       "empty": "No disputes yet",
-      "browserOnly": "Without signing in, only disputes from this browser show here.",
+      "browserOnly": "Without signing in, only disputes from this browser show here",
       "status": {
         "awaiting_b": "Waiting for the other side",
         "awaiting_question": "In progress",
@@ -1565,7 +1562,7 @@
     "errors": {
       "daily_limit": "You've reached today's dispute limit. Try again tomorrow.",
       "service_limit": "Dreddi has settled too many disputes today. Try again tomorrow.",
-      "not_a_side": "Only the sides can see this dispute",
+      "not_a_side": "Only its participants can see this dispute",
       "stale": "The dispute has changed. Refresh the page.",
       "generic": "Something went wrong. Please try again.",
       "plan_limit": "You've used all {count} disputes this month. The limit resets on {date}."
@@ -1715,5 +1712,11 @@
     "cancel": "Cancel",
     "switchTo": "Switch to {plan}",
     "switched": "Your plan will update in a minute"
+  },
+  "common": {
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "sessionExpired": "Your session ended. Please sign in again."
+    }
   }
 }

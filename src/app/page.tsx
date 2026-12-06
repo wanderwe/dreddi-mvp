@@ -1,6 +1,7 @@
 "use client";
 
 import { LocalizedLink } from "@/app/components/LocalizedLink";
+import { userError } from "@/lib/userError";
 import { DecideEntry } from "@/app/decide/DecideEntry";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
@@ -431,7 +432,7 @@ export default function Home() {
 
       if (userErr || !userId) {
         if (!cancelled) {
-          setRecentError(userErr?.message ?? copy.errors.userSession);
+          setRecentError(userError(userErr, copy.errors.userSession));
           setRecentLoading(false);
         }
         return;
@@ -448,7 +449,7 @@ export default function Home() {
       if (cancelled) return;
 
       if (error) {
-        setRecentError(error.message);
+        setRecentError(userError(error, t("common.errors.generic")));
       } else {
         const normalized: DealRow[] = (data ?? []).flatMap((row) => {
           if (!isPromiseStatus(row.status)) return [];
@@ -538,7 +539,7 @@ export default function Home() {
 
       if (sessionError || !token) {
         if (!cancelled) {
-          setReputationError(sessionError?.message ?? copy.errors.notAuthenticated);
+          setReputationError(userError(sessionError, copy.errors.notAuthenticated));
           setReputationLoading(false);
         }
         return;
@@ -554,7 +555,7 @@ export default function Home() {
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setReputationError(body.error ?? copy.errors.reputation);
+        setReputationError(userError(body.error, copy.errors.reputation));
       } else {
         const body = (await res.json()) as ReputationResponse;
         setReputation(body);

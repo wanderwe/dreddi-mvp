@@ -925,7 +925,8 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                     )}
                   </div>
                   <div className="w-full min-w-0">
-                    <div className="flex items-center gap-2">
+                    {/* Centred on a phone like the avatar and the handle under it; left-aligned from sm. */}
+                    <div className="flex items-center justify-center gap-2 sm:justify-start">
                       <h1 className="truncate text-2xl font-semibold">{primaryLabel}</h1>
                       {socialLinks.length > 0 && (
                         <div className="flex shrink-0 items-center gap-1.5">
@@ -988,7 +989,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                   </div>
                 ) : null}
               </div>
-              <div className="text-xs text-tone-white/50">
+              <div className="text-center text-xs text-tone-white/50 sm:text-left">
                 {isEmbed ? t("publicProfile.embed.verifiedBy") : lastActivityLabel}
               </div>
             </section>
@@ -1174,9 +1175,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                               <span className="text-2xl font-semibold">
                                 {numberFormatter.format(reputationEvidence.disputes)}
                               </span>
-                              <span className="text-sm text-tone-white/70">
-                                {formatPlural(reputationEvidence.disputes, "disputes")}
-                              </span>
+                              {/* No unit: «Оскарження · 2 · оскарження» repeated the title. */}
                             </div>
                             {reputationEvidence.totalDeals > 0 &&
                               reputationEvidence.disputeRate !== null && (
