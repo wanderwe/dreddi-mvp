@@ -41,6 +41,9 @@ type DealRow = {
 type DemoDealSource = {
   id: string;
   titleKey: string;
+  // Who promised whom («Макс → тобі», «Собі»), shown before the date: without it every demo row read as
+  // a promise to oneself.
+  partiesKey: string;
   status: PromiseStatus;
   due_at?: string | null;
   created_at?: string | null;
@@ -54,18 +57,21 @@ const DEMO_DEALS: DemoDealSource[] = [
   {
     id: "demo-1",
     titleKey: "landing.demoDeals.deal1.title",
+    partiesKey: "landing.demoDeals.deal1.parties",
     status: "active",
     due_at: "2026-12-31T18:00:00",
   },
   {
     id: "demo-2",
     titleKey: "landing.demoDeals.deal2.title",
+    partiesKey: "landing.demoDeals.deal2.parties",
     status: "confirmed",
     confirmed_at: "2026-03-29T10:15:00",
   },
   {
     id: "demo-3",
     titleKey: "landing.demoDeals.deal3.title",
+    partiesKey: "landing.demoDeals.deal3.parties",
     status: "disputed",
     disputed_at: "2026-09-03T12:00:00",
   },
@@ -796,12 +802,12 @@ export default function Home() {
                   {!isAuthenticated ? (
                     <div className="mt-3">
                       <div className="mt-1 divide-y divide-tone-white/10 text-sm">
-                        {demoDeals.map((item) => (
+                        {demoDeals.map((item, index) => (
                           <DealRow
                             key={item.id}
                             item={item}
                             isClickable={false}
-                            metaText={getMetaText(item)}
+                            metaText={`${t(demoDealsSource[index].partiesKey)} · ${getMetaText(item)}`}
                             statusLabels={statusLabels}
                           />
                         ))}

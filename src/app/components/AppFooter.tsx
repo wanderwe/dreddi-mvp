@@ -2,6 +2,7 @@
 
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { FeedbackModalTrigger } from "@/app/components/FeedbackModal";
+import { SocialIcons } from "@/app/components/SocialLinks";
 import { getAuthState } from "@/lib/auth/getAuthState";
 import { extractLocaleFromPathname } from "@/lib/i18n/routing";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -38,7 +39,10 @@ export function AppFooter() {
   return (
     <footer className="border-t border-tone-white/5 bg-tone-950/60 text-tone-400">
       <div className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-3 px-6 py-6 text-xs sm:flex-row sm:gap-3">
-        <span>© {year} Dreddi knows</span>
+        <div className="flex flex-col-reverse items-center gap-3 sm:flex-row sm:gap-4">
+          <span>© {year} Dreddi knows</span>
+          <SocialIcons small />
+        </div>
         <div className="flex w-full flex-col items-center gap-1 text-center sm:w-auto sm:flex-row sm:gap-4 sm:text-left">
           {canSendFeedback && (
             <FeedbackModalTrigger

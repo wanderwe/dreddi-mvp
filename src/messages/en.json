@@ -55,13 +55,16 @@
     },
     "demoDeals": {
       "deal1": {
-        "title": "Nova Energy: 500 charging stations by December"
+        "title": "Pick up from the airport",
+        "parties": "You → Emma"
       },
       "deal2": {
-        "title": "Run a half marathon by April 1"
+        "title": "Lose 20 lbs",
+        "parties": "To yourself"
       },
       "deal3": {
-        "title": "Open a tech hub in Vinnytsia by September"
+        "title": "Pay back $500",
+        "parties": "Alex → you"
       }
     }
   },
@@ -783,7 +786,7 @@
   },
   "auth": {
     "login": {
-      "eyebrow": "Welcome back",
+      "eyebrow": "Sign in or sign up",
       "subtitle": "Sign in to create promises and track reputation",
       "signInCta": "Sign in",
       "emailLabel": "Email",
@@ -794,7 +797,7 @@
       "appleCta": "Continue with Apple",
       "appleError": "Unable to start Apple sign-in. Please try again.",
       "or": "Or",
-      "sendLink": "Send magic link",
+      "sendLink": "Continue with email",
       "sending": "Sending...",
       "sentTitle": "Email sent",
       "sentBody": "Enter the code from the email or open its link",

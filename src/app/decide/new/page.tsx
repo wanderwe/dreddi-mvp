@@ -9,6 +9,7 @@ import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizePath } from "@/lib/i18n/routing";
 import { LIMITS } from "@/lib/quickDisputes/state";
 import { ChatForm } from "./ChatForm";
+import { funnelRef, track } from "@/lib/events/client";
 import {
   Bubble,
   IdentityChoice,
@@ -62,6 +63,22 @@ export default function NewQuickDisputePage() {
     if (q) update({ question: q.slice(0, LIMITS.question) });
   }, [update]);
 
+  // Funnel events: the form opened, something was typed, «Кинути виклик» pressed. Each once per visit.
+  const funnelSent = useRef(new Set<string>());
+  const funnel = (name: "dispute_form_open" | "dispute_form_start" | "dispute_form_submit") => {
+    if (signedIn === null || funnelSent.current.has(name)) return;
+    funnelSent.current.add(name);
+    track(name, funnelRef(signedIn));
+  };
+  useEffect(() => {
+    if (signedIn !== null) funnel("dispute_form_open");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedIn]);
+  useEffect(() => {
+    if (draft.question.trim() || draft.position.trim()) funnel("dispute_form_start");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.question, draft.position, signedIn]);
+
   const questionRef = useRef<HTMLInputElement>(null);
   const positionRef = useRef<HTMLTextAreaElement>(null);
   const overLimit =
@@ -102,6 +119,7 @@ export default function NewQuickDisputePage() {
     if (!draft.question.trim()) return questionRef.current?.focus();
     if (!draft.position.trim()) return positionRef.current?.focus();
     if (!ready || signedIn === null) return;
+    funnel("dispute_form_submit");
     if (signedIn) void create(null);
     else setAskIdentity(true);
   };

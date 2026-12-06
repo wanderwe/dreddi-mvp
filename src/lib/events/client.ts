@@ -1,6 +1,7 @@
 "use client";
 
 import type { EventName } from "./names";
+import { readSignupSourceCookie } from "@/lib/signupSource";
 
 const VISITOR_KEY = "dreddi_vid";
 
@@ -32,4 +33,12 @@ export function track(name: EventName, ref: string) {
   } catch {
     // Nothing to do.
   }
+}
+
+// The ref of a funnel event: who it is, so the owner's own visits and the networks can be told apart.
+// A signed-in person is «signed_in»; a guest is the network they first came from (utm_source), or «direct».
+export function funnelRef(signedIn: boolean) {
+  if (signedIn) return "signed_in";
+  const source = readSignupSourceCookie()?.source.replace(/\./g, "_");
+  return source || "direct";
 }

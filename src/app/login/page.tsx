@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { stripTrailingPeriod } from "@/lib/text";
+import { funnelRef, track } from "@/lib/events/client";
 
 type OAuthProvider = "google" | "apple";
 
@@ -27,7 +28,23 @@ export default function LoginPage() {
   const [codeError, setCodeError] = useState(false);
   const [codeFocused, setCodeFocused] = useState(false);
 
+  // Funnel events. The ref says what brought the person here (the promise form, a dispute, or the
+  // «Увійти» button) and the network they first came from, e.g. «promise-instagram».
+  const loginRef = () => {
+    const next = searchParams.get("next") ?? "";
+    const from = next.includes("/promises/new") ? "promise" : next.includes("/decide") ? "dispute" : "other";
+    return `${from}-${funnelRef(false)}`.slice(0, 64);
+  };
+  const openTracked = useRef(false);
+  useEffect(() => {
+    if (openTracked.current) return;
+    openTracked.current = true;
+    track("login_open", loginRef());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function signInWithProvider(provider: OAuthProvider) {
+    track("login_oauth_click", `${provider}-${loginRef()}`.slice(0, 64));
     setOauthBusy(provider);
     setError(null);
 
@@ -90,8 +107,10 @@ export default function LoginPage() {
     setBusy(false);
 
     if (error) {
+      track("login_email_error", loginRef());
       setError(error.message);
     } else {
+      track("login_email_sent", loginRef());
       setSent(true);
     }
   }
@@ -107,6 +126,7 @@ export default function LoginPage() {
       return;
     }
     // The same steps as /auth/callback after a link: the profile, then back where they came from.
+    track("login_code_ok", loginRef());
     const { upsertProfile } = await import("@/lib/ensureProfile");
     await upsertProfile(data.session.user);
     const next = searchParams.get("next");

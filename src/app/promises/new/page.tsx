@@ -5,6 +5,7 @@ import { markUseful } from "@/lib/install";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { funnelRef, track } from "@/lib/events/client";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
 import { localizeLoginPath, localizePath } from "@/lib/i18n/routing";
@@ -505,6 +506,21 @@ export default function NewPromisePage() {
     };
   }, [isCalendarOpen, calendarMonth]);
 
+  // Funnel events: the form opened, a title or details typed, «Створити» pressed. Each once per visit.
+  const funnelSent = useRef(new Set<string>());
+  const promiseFunnel = (
+    name: "promise_form_open" | "promise_form_start" | "promise_form_submit",
+    signedIn: boolean
+  ) => {
+    if (funnelSent.current.has(name)) return;
+    funnelSent.current.add(name);
+    track(name, funnelRef(signedIn));
+  };
+  useEffect(() => {
+    if (title.trim() || details.trim()) promiseFunnel("promise_form_start", Boolean(authToken));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, details]);
+
   useEffect(() => {
     let active = true;
 
@@ -520,6 +536,7 @@ export default function NewPromisePage() {
       }
       const { data: sessionData } = await supabase.auth.getSession();
       if (!active) return;
+      promiseFunnel("promise_form_open", Boolean(sessionData.session));
       // A guest fills the form first and signs in on «Create» (see createPromise).
       if (!sessionData.session) return;
       setAuthToken(sessionData.session.access_token);
@@ -963,6 +980,7 @@ export default function NewPromisePage() {
 
     const { data: sessionData } = await supabase.auth.getSession();
     const session = sessionData.session;
+    promiseFunnel("promise_form_submit", Boolean(session));
 
     // Not signed in (a guest, or the session ended): keep what they wrote and come back to it after
     // signing in, where they press «Create» once more.

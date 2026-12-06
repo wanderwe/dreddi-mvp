@@ -49,6 +49,27 @@ const SOCIAL_LINKS: { name: string; href: string; icon: ReactNode }[] = [
   },
 ];
 
+// The four icons alone, for the footer (every page) and under the homepage buttons.
+export function SocialIcons({ small = false }: { small?: boolean }) {
+  return (
+    <div className="flex items-center gap-2">
+      {SOCIAL_LINKS.map((link) => (
+        <Tooltip key={link.name} label={link.name}>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.name}
+            className={`inline-flex ${small ? "h-8 w-8 [&_svg]:h-4 [&_svg]:w-4" : "h-9 w-9"} items-center justify-center rounded-full border border-tone-white/10 text-tone-200 transition hover:border-accent-300/50 hover:text-accent-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70`}
+          >
+            {link.icon}
+          </a>
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+
 export function SocialLinks({
   label,
   className,
@@ -62,21 +83,7 @@ export function SocialLinks({
       className={`flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:gap-x-3 ${className ?? ""}`}
     >
       <span className="text-sm text-tone-300/80">{label}</span>
-      <div className="flex items-center gap-2">
-        {SOCIAL_LINKS.map((link) => (
-          <Tooltip key={link.name} label={link.name}>
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.name}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-tone-white/10 text-tone-200 transition hover:border-accent-300/50 hover:text-accent-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70"
-            >
-              {link.icon}
-            </a>
-          </Tooltip>
-        ))}
-      </div>
+      <SocialIcons />
     </div>
   );
 }
