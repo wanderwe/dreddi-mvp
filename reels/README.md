@@ -7,6 +7,7 @@ A separate Remotion project: not part of the site build, excluded in the root `t
 2. `npm run verdicts` asks the real judge (needs `../.env.local`, a few cents per dispute) and saves `src/verdicts.json`.
    `npm run verdicts -- hot-dog` redoes one.
 Promises to oneself (`SelfPromise.tsx`) come from `src/promises.ts`, written by hand: no judge call. Dreddi takes people at their word there, so a reel never shows him demanding proof.
+Promises to a friend (`FriendPromise.tsx`) are in the same file: the friend accepts the invite, marks it done, and the other side confirms, so the reel says «Confirmed», not «Checked by Dreddi».
 
 3. `npm run studio` to preview, `npm run render` to make `out/<id>.mp4` (or `npm run render -- hot-dog`).
 
