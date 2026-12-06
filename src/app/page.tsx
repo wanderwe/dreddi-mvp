@@ -16,6 +16,7 @@ import { formatDealMeta } from "@/lib/formatDealMeta";
 import { getPromiseUiStatus, PromiseUiStatus } from "@/lib/promiseUiStatus";
 import { productFlags } from "@/lib/config/productFlags";
 import AgreementNetworkBackground from "@/components/AgreementNetworkBackground";
+import { SocialLinks } from "@/app/components/SocialLinks";
 
 type DealRow = {
   id: string;
@@ -695,6 +696,9 @@ export default function Home() {
               </LocalizedLink>
             </div>
           )}
+
+          {/* For visitors who came straight to the site: the reels show the use cases best. */}
+          <SocialLinks label={copy.hero.socialLabel} className="order-4 md:order-5" />
 
         </div>
 

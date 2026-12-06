@@ -184,10 +184,7 @@ export default function LoginPage() {
                     void verifyCode();
                   }}
                 >
-                  <label className="block space-y-2">
-                    <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
-                      {t("auth.login.codeLabel")}
-                    </span>
+                  <div>
                     {/* One real input (so paste and the keyboard's code suggestion work) over a box per digit. */}
                     <span className="relative block">
                       <span className="grid gap-2" style={{ gridTemplateColumns: `repeat(${CODE_LENGTH}, minmax(0, 1fr))` }} aria-hidden>
@@ -222,7 +219,7 @@ export default function LoginPage() {
                         }}
                       />
                     </span>
-                  </label>
+                  </div>
                   <button
                     type="submit"
                     disabled={verifying || code.length < CODE_LENGTH}

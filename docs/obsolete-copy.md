@@ -282,3 +282,10 @@ const CLASSIC_OG_COPY = {
   },
 };
 ```
+
+## Підзаголовок головної «Обіцянки», 2026-11 … 2026-12-06
+
+Замінено 2026-12-06 на «Свідок і суддя, якого завжди бракувало…»: люди приходять з рілсів, де продукт уже пояснено на конкретному випадку, тож підзаголовок дає ідею Дредді як нейтрального свідка й судді (узгоджено з біо в соцмережах «AI judge for promises and disputes»), а не перелік функцій. Цей самий текст досі стоїть в описі сайту для пошуку (`src/app/[locale]/layout.tsx`), у `src/app/manifest.ts` і в `src/lib/whyCopy.ts`.
+
+- uk: Тримай слово перед іншими й перед собою. / Фіксуй обіцянки і ставки в суперечках. Кожна виконана додає до репутації, якій довіряють.
+- en: Keep your word to others and to yourself. / Record your promises and dispute stakes. Every one you keep adds to a reputation people trust.

@@ -5,6 +5,7 @@ export type LandingCopy = {
     headline: string;
     description: string;
     whyLink: string;
+    socialLabel: string;
   };
   useDreddi: {
     label: string;
@@ -84,7 +85,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "Легкий трекер домовленостей",
       headline: "Пообіцяв? Dreddi знає",
-      description: "Тримай слово перед іншими й перед собою.\nФіксуй обіцянки і ставки в суперечках. Кожна виконана додає до репутації, якій довіряють.",
+      description: "Свідок і суддя, якого завжди бракувало.\nДредді пам'ятає ваші обіцянки, нагадає вчасно і чесно розсудить, хто правий.",
+      socialLabel: "Більше історій з життя",
       whyLink: "Чому Dreddi →"
     },
     useDreddi: {
@@ -177,7 +179,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "A lightweight deal tracker",
       headline: "Promised? Dreddi knows",
-      description: "Keep your word to others and to yourself.\nRecord your promises and dispute stakes. Every one you keep adds to a reputation people trust.",
+      description: "The witness and judge you always needed.\nDreddi remembers your promises, sends reminders on time and fairly decides who's right.",
+      socialLabel: "More real-life stories",
       whyLink: "Why Dreddi →"
     },
     useDreddi: {
