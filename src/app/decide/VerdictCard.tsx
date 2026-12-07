@@ -1,4 +1,4 @@
-import { Scale, Trophy } from "lucide-react";
+import { Scale, Trophy, UserRound } from "lucide-react";
 import type { QuickVerdict } from "@/lib/ai/quickVerdict";
 import type { TFunction } from "@/lib/i18n/t";
 import { MarkUseful } from "@/app/components/InstallBanner";
@@ -19,12 +19,15 @@ export function VerdictCard({
   nicknames,
   headline,
   won,
+  oneSided = false,
   t,
 }: {
   verdict: Pick<QuickVerdict, "short_answer" | "explanation" | "nuance" | "sources"> & { winner: string };
   nicknames?: { A: string; B: string };
   headline?: string;
   won?: boolean;
+  // «Сам за обох»: one person wrote both positions, and the card says so.
+  oneSided?: boolean;
   t: TFunction;
 }) {
   const title = headline ?? verdictHeadline(verdict as QuickVerdict, nicknames ?? { A: "A", B: "B" }, t);
@@ -42,6 +45,12 @@ export function VerdictCard({
           {trophy && <Trophy className="h-4 w-4 text-amber-400" aria-hidden />}
           {title}
         </p>
+        {oneSided && (
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-tone-300">
+            <UserRound className="h-3.5 w-3.5" aria-hidden />
+            {t("decide.solo.badge")}
+          </p>
+        )}
       </div>
       <p className="relative text-2xl font-semibold leading-snug text-tone-white sm:text-3xl">{verdict.short_answer}</p>
       <p className="whitespace-pre-wrap text-sm leading-relaxed text-tone-200">{verdict.explanation}</p>

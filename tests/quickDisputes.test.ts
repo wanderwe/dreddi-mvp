@@ -228,3 +228,22 @@ test("the stake: pending until final, then the loser owes it, or nobody without 
   assert.deepEqual(stakeOutcome(decided({ stake: "кава", verdict: verdictOf("B") }), skipped), { state: "lost", loser: "A" });
   assert.deepEqual(stakeOutcome(decided({ stake: "кава", verdict: verdictOf("both") }), skipped), { state: "void" });
 });
+
+test("«Сам за обох»: the judge is told one side wrote both positions, and the view says so", () => {
+  const input = {
+    lang: "uk" as const,
+    question: "Хот-дог це сендвіч?",
+    nicknameA: "Максим",
+    nicknameB: "Оля",
+    positionA: "Так",
+    positionB: "Ні",
+  };
+  assert.equal(buildQuickVerdictUser(input).includes("<note>"), false);
+  assert.match(buildQuickVerdictUser({ ...input, oneSided: true }), /Side A wrote both positions/);
+
+  const reviewed = { ...decided(), one_sided: true, verdict_reviewed_at: "2026-11-08T12:00:00Z" };
+  const view = buildView(reviewed, [party("A"), party("B")], "A");
+  assert.equal(view.oneSided, true);
+  assert.equal(view.replyOpen, false);
+  assert.equal(buildView(decided(), [party("A"), party("B")], "A").oneSided, false);
+});

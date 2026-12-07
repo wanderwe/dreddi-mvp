@@ -51,7 +51,7 @@ export async function QuickCardPage({ slug, locale }: { slug: string; locale: Lo
               {card.nicknameA} · {card.nicknameB}
             </p>
           </div>
-          <VerdictCard verdict={card.verdict} nicknames={{ A: card.nicknameA, B: card.nicknameB }} t={t} />
+          <VerdictCard verdict={card.verdict} nicknames={{ A: card.nicknameA, B: card.nicknameB }} oneSided={card.oneSided} t={t} />
           {card.stake && card.stakeOutcome && card.stakeOutcome.state !== "pending" && (
             <p className="rounded-2xl border border-violet-400/40 bg-violet-400/[0.08] px-4 py-3 text-sm font-semibold text-tone-white">
               {card.stakeOutcome.state === "lost"
@@ -62,7 +62,7 @@ export async function QuickCardPage({ slug, locale }: { slug: string; locale: Lo
                 : t("decide.stake.void")}
             </p>
           )}
-          <ShareVerdict slug={slug} question={card.question} shareText={card.verdict.share_text} />
+          <ShareVerdict slug={slug} question={card.question} shareText={card.verdict.share_text} oneSided={card.oneSided} />
         </div>
       </div>
     </main>

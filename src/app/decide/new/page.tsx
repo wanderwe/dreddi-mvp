@@ -4,24 +4,23 @@ import { ChoiceToggle } from "@/app/components/ui/ChoiceToggle";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Info, Swords } from "lucide-react";
+import { Info, Scale, Swords } from "lucide-react";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizePath } from "@/lib/i18n/routing";
-import { LIMITS } from "@/lib/quickDisputes/state";
+import { LIMITS, randomNickname } from "@/lib/quickDisputes/state";
 import { ChatForm } from "./ChatForm";
 import { funnelRef, track } from "@/lib/events/client";
 import {
   Bubble,
   IdentityChoice,
-  NicknameTag,
+  NameField,
   PageShell,
   StepsBar,
   decideFetch,
   inputClass,
   primaryButtonClass,
   useDraft,
-  useDraftNickname,
-  useMyName,
+  useSideName,
   useErrorText,
   useSignedIn,
   CharCount,
@@ -33,26 +32,36 @@ import {
 } from "../shared";
 
 // «Хто правий?»: side A writes the question and their position as the first message of a chat, then
-// sends the challenge. How to appear (signed in or a random nickname) is asked only on sending.
+// sends the challenge. The name is typed in the bubble (a random nickname or the profile name to start); a
+// guest is asked on sending whether to sign in.
 export default function NewQuickDisputePage() {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
   const signedIn = useSignedIn();
   const errorText = useErrorText();
-  const { nickname, reroll } = useDraftNickname();
-  const myName = useMyName(signedIn);
-  const { draft, update, stash } = useDraft("new", { question: "", position: "", stake: "" });
+  // The name this side goes by: typed, a random nickname, or the profile name (see useSideName).
+  const side = useSideName(signedIn);
+  const { draft, update, stash } = useDraft("new", {
+    question: "",
+    position: "",
+    stake: "",
+    opponentName: "",
+    opponentPosition: "",
+  });
   const [askIdentity, setAskIdentity] = useState(false);
   const allowance = useAllowance(signedIn);
   // A guest who already took part in a dispute signs in for the next one.
   const [mustSignIn, setMustSignIn] = useState(false);
   const signInOnly = !signedIn && (mustSignIn || Boolean(allowance?.limited && allowance.signInRequired));
   const [showStake, setShowStake] = useState(false);
-  // Two people, or a whole chat; ?format=chat opens the second.
-  const [format, setFormat] = useState<"duo" | "chat">("duo");
+  // Two people, one person writing both sides («Сам за обох»: the verdict at once, no link to send), or a
+  // whole chat; ?format=solo or ?format=chat opens the other two.
+  const [format, setFormat] = useState<"duo" | "solo" | "chat">("duo");
+  const solo = format === "solo";
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("format") === "chat") setFormat("chat");
+    const asked = new URLSearchParams(window.location.search).get("format");
+    if (asked === "chat" || asked === "solo") setFormat(asked);
   }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,15 +84,20 @@ export default function NewQuickDisputePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn]);
   useEffect(() => {
-    if (draft.question.trim() || draft.position.trim()) funnel("dispute_form_start");
+    if (draft.question.trim() || draft.position.trim() || draft.opponentPosition.trim()) funnel("dispute_form_start");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draft.question, draft.position, signedIn]);
+  }, [draft.question, draft.position, draft.opponentPosition, signedIn]);
 
   const questionRef = useRef<HTMLInputElement>(null);
   const positionRef = useRef<HTMLTextAreaElement>(null);
+  const opponentPositionRef = useRef<HTMLTextAreaElement>(null);
   const overLimit =
-    tooLong(draft.question, LIMITS.question) || tooLong(draft.stake, LIMITS.stake) || tooLong(draft.position, LIMITS.position);
-  const ready = Boolean(draft.question.trim() && draft.position.trim()) && !overLimit;
+    tooLong(draft.question, LIMITS.question) ||
+    (!solo && tooLong(draft.stake, LIMITS.stake)) ||
+    tooLong(draft.position, LIMITS.position) ||
+    (solo && tooLong(draft.opponentPosition, LIMITS.position));
+  const ready =
+    Boolean(draft.question.trim() && draft.position.trim() && (!solo || draft.opponentPosition.trim())) && !overLimit;
 
   const create = async (asNickname: string | null) => {
     setBusy(true);
@@ -95,8 +109,9 @@ export default function NewQuickDisputePage() {
           lang: locale === "en" ? "en" : "uk",
           question: draft.question,
           position: draft.position,
-          stake: draft.stake.trim() || null,
+          stake: solo ? null : draft.stake.trim() || null,
           nickname: asNickname,
+          ...(solo ? { solo: true, opponentName: draft.opponentName, opponentPosition: draft.opponentPosition } : {}),
         }),
       });
       const body = await res.json().catch(() => ({}));
@@ -118,23 +133,28 @@ export default function NewQuickDisputePage() {
     // Like the reply under a verdict: an empty field sends nothing, the cursor goes to it instead.
     if (!draft.question.trim()) return questionRef.current?.focus();
     if (!draft.position.trim()) return positionRef.current?.focus();
+    if (solo && !draft.opponentPosition.trim()) return opponentPositionRef.current?.focus();
     if (!ready || signedIn === null) return;
     funnel("dispute_form_submit");
-    if (signedIn) void create(null);
+    // «Сам»: the name is already in the form, so nothing to ask; a guest past the free one signs in.
+    if (solo) {
+      if (signedIn || !signInOnly) void create(side.name);
+      else setAskIdentity(true);
+      return;
+    }
+    if (signedIn) void create(side.name);
     else setAskIdentity(true);
   };
 
   return (
     <PageShell>
       <StepsBar current={draft.question.trim() ? 1 : 0} />
-      <div className="space-y-1">
-        <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("decide.title")}</h1>
-        <p className="text-sm text-tone-300">{format === "chat" ? t("decide.format.chatHint") : t("decide.format.duoHint")}</p>
-      </div>
+      {/* No subtitle: each format explains itself at the bottom, by the other side's bubble and the button. */}
+      <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("decide.title")}</h1>
 
       <ChoiceToggle
         label={t("decide.format.label")}
-        options={(["duo", "chat"] as const).map((option) => ({ value: option, label: t(`decide.format.${option}`) }))}
+        options={(["duo", "solo", "chat"] as const).map((option) => ({ value: option, label: t(`decide.format.${option}`) }))}
         value={format}
         onChange={setFormat}
       />
@@ -162,8 +182,9 @@ export default function NewQuickDisputePage() {
           <CharCount value={draft.question} max={LIMITS.question} />
         </label>
 
-        {/* Optional, so hidden behind a link and removable, as the counter-condition on a new promise. */}
-        {showStake || draft.stake ? (
+        {/* Optional, so hidden behind a link and removable, as the counter-condition on a new promise. Not
+            in a dispute with oneself: nobody would owe it. */}
+        {solo ? null : showStake || draft.stake ? (
           <label className="block space-y-1.5">
             <span className="flex items-center gap-1.5">
               <span className="text-sm font-semibold text-tone-200">{t("decide.stake.label")}</span>
@@ -210,9 +231,18 @@ export default function NewQuickDisputePage() {
         <div className="space-y-4 rounded-2xl border border-tone-white/10 bg-tone-black/20 p-3 sm:p-4">
           <Bubble
             side="me"
-            name={(signedIn ? myName : nickname) ?? "?"}
-            label={<NicknameTag nickname={signedIn ? null : nickname} onReroll={signedIn ? undefined : reroll} />}
-              wide
+            name={side.name.trim() || "?"}
+            label={
+              <NameField
+                value={side.name}
+                onChange={side.change}
+                onReroll={side.reroll}
+                onRestore={side.restore}
+                placeholder={t("decide.solo.myNamePlaceholder")}
+                align="right"
+              />
+            }
+            wide
           >
             <textarea
               ref={positionRef}
@@ -225,16 +255,44 @@ export default function NewQuickDisputePage() {
             />
             <CharCount value={draft.position} max={LIMITS.position} />
           </Bubble>
-          <Bubble side="other" name="?" label={t("decide.opponent")} ghost delayMs={120}>
-            {t("decide.opponentEmpty")}
-          </Bubble>
+          {solo ? (
+            <Bubble
+              side="other"
+              name={draft.opponentName.trim() || t("decide.opponent")}
+              label={
+                <NameField
+                  value={draft.opponentName}
+                  onChange={(value) => update({ opponentName: value })}
+                  onReroll={() => update({ opponentName: randomNickname(locale === "en" ? "en" : "uk", draft.opponentName || side.name) })}
+                  placeholder={t("decide.solo.namePlaceholder")}
+                />
+              }
+              wide
+              delayMs={120}
+            >
+              <textarea
+                ref={opponentPositionRef}
+                className="min-h-[96px] w-full resize-y bg-transparent text-sm text-tone-100 outline-none placeholder:text-tone-500"
+                autoComplete="off"
+                value={draft.opponentPosition}
+                placeholder={t("decide.solo.positionPlaceholder")}
+                aria-label={t("decide.solo.positionPlaceholder")}
+                onChange={(e) => update({ opponentPosition: e.target.value })}
+              />
+              <CharCount value={draft.opponentPosition} max={LIMITS.position} />
+            </Bubble>
+          ) : (
+            <Bubble side="other" name="?" label={t("decide.opponent")} ghost delayMs={120}>
+              {t("decide.opponentEmpty")}
+            </Bubble>
+          )}
         </div>
 
-        {askIdentity && !signedIn && nickname ? (
+        {askIdentity && !signedIn ? (
           <IdentityChoice
-            nickname={nickname}
+            nickname={side.name.trim() || "?"}
             busy={busy}
-            onAnonymous={() => void create(nickname)}
+            onAnonymous={() => void create(side.name)}
             onSignIn={stash}
             signInOnly={signInOnly ? t("decide.signInRequired.create") : undefined}
           />
@@ -244,8 +302,8 @@ export default function NewQuickDisputePage() {
               <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
             ) : (
               <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
-                <Swords className="h-4 w-4" aria-hidden />
-                {t("decide.create")}
+                {solo ? <Scale className="h-4 w-4" aria-hidden /> : <Swords className="h-4 w-4" aria-hidden />}
+                {solo ? t("decide.solo.create") : t("decide.create")}
               </button>
             )}
           </div>

@@ -12,7 +12,6 @@ import {
   LIMITS,
   buildView,
   isExpired,
-  isRandomNickname,
   maskNames,
   randomNickname,
   readyForReview,
@@ -58,7 +57,7 @@ export function makeIdentity(userId: string | null, cookieToken: string | undefi
 }
 
 const DISPUTE_COLUMNS =
-  "id,created_at,lang,question,question_proposed,question_confirmed_at,status,invite_token,share_slug,positions_done_at,verdict,decided_at,first_verdict,verdict_reviewed_at,stake,stake_promise_id";
+  "id,created_at,lang,question,question_proposed,question_confirmed_at,status,invite_token,share_slug,positions_done_at,verdict,decided_at,first_verdict,verdict_reviewed_at,stake,stake_promise_id,one_sided";
 const PARTY_COLUMNS = "id,dispute_id,role,user_id,nickname,secret_hash,position,rebuttal,rebuttal_skipped";
 
 const clean = (value: unknown, max: number) => {
@@ -68,18 +67,31 @@ const clean = (value: unknown, max: number) => {
   return text;
 };
 
+// The name a side goes by: what the person typed (the form starts it as their profile name or a random
+// nickname), up to LIMITS.name. Nothing typed: a random nickname, or the profile name for a page from
+// before names were typed, which sent none.
+const typedName = (value: unknown) =>
+  typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, LIMITS.name) : "";
 async function nicknameFor(identity: Identity, lang: QuickLang, avoid?: string, requested?: unknown) {
-  if (identity.userId) {
+  const same = (name: string) => Boolean(avoid) && name.toLowerCase() === avoid?.toLowerCase();
+  const typed = typedName(requested);
+  if (typed && !same(typed)) return typed;
+  if (identity.userId && (requested === undefined || requested === null)) {
     const { data } = await getAdminClient()
       .from("profiles")
       .select("display_name,handle")
       .eq("id", identity.userId)
       .maybeSingle<{ display_name: string | null; handle: string | null }>();
     const name = data?.display_name?.trim() || (data?.handle ? `@${data.handle}` : "");
-    if (name && name !== avoid) return name.slice(0, 60);
+    if (name && !same(name)) return name.slice(0, 60);
   }
-  if (isRandomNickname(lang, requested) && requested !== avoid) return requested;
   return randomNickname(lang, avoid);
+}
+
+// «Сам за обох»: the name the person gave the other side, or «Опонент»; never the same as their own.
+function opponentNameFor(lang: QuickLang, requested: unknown, avoid: string) {
+  const name = typedName(requested);
+  return name && name.toLowerCase() !== avoid.toLowerCase() ? name : lang === "en" ? "Opponent" : "Опонент";
 }
 
 const isMine = (party: PartyRow, identity: Identity) =>
@@ -147,13 +159,25 @@ async function notifySides(
 
 export async function createDispute(
   identity: Identity,
-  body: { lang?: unknown; question?: unknown; position?: unknown; nickname?: unknown; stake?: unknown }
+  body: {
+    lang?: unknown;
+    question?: unknown;
+    position?: unknown;
+    nickname?: unknown;
+    stake?: unknown;
+    // «Сам за обох»: the other side's name and position, written by the same person.
+    solo?: unknown;
+    opponentName?: unknown;
+    opponentPosition?: unknown;
+  }
 ) {
   const lang: QuickLang = body.lang === "en" ? "en" : "uk";
   const question = clean(body.question, LIMITS.question);
   const position = clean(body.position, LIMITS.position);
-  // The stake is optional: what the loser does for the winner.
-  const stake = typeof body.stake === "string" && body.stake.trim() ? clean(body.stake, LIMITS.stake) : null;
+  const solo = body.solo === true;
+  const opponentPosition = solo ? clean(body.opponentPosition, LIMITS.position) : null;
+  // The stake is optional: what the loser does for the winner. Nobody to owe it in a dispute with oneself.
+  const stake = !solo && typeof body.stake === "string" && body.stake.trim() ? clean(body.stake, LIMITS.stake) : null;
   const admin = getAdminClient();
   const creatorKey = sha256(identity.userId ? `user:${identity.userId}` : `anon:${identity.secretHash}`);
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -175,6 +199,7 @@ export async function createDispute(
   }
   await checkDisputeAllowance(identity, "create");
 
+  const now = new Date().toISOString();
   const { data: dispute, error } = await admin
     .from("quick_disputes")
     .insert({
@@ -184,20 +209,40 @@ export async function createDispute(
       invite_token: randomToken(18),
       creator_key: creatorKey,
       creator_ip_hash: identity.ipHash,
+      // Both positions are in: straight to the verdict, which the page asks for on opening.
+      ...(solo ? { one_sided: true, status: "rebuttals", question_confirmed_at: now, positions_done_at: now } : {}),
     })
     .select(DISPUTE_COLUMNS)
     .single<DisputeRow>();
   if (error || !dispute) throw new JudgeError(`Could not create: ${error?.message}`, 500);
 
-  const { error: partyError } = await admin.from("quick_dispute_parties").insert({
-    dispute_id: dispute.id,
-    role: "A",
-    user_id: identity.userId,
-    secret_hash: identity.secretHash,
-    nickname: await nicknameFor(identity, lang, undefined, body.nickname),
-    position,
-    position_at: new Date().toISOString(),
-  });
+  const nicknameA = await nicknameFor(identity, lang, undefined, body.nickname);
+  const { error: partyError } = await admin.from("quick_dispute_parties").insert([
+    {
+      dispute_id: dispute.id,
+      role: "A",
+      user_id: identity.userId,
+      secret_hash: identity.secretHash,
+      nickname: nicknameA,
+      position,
+      position_at: now,
+    },
+    // The other side belongs to nobody: no account, and the hash of a secret nobody holds (a side must
+    // have one or the other), so nobody can act as them.
+    ...(solo
+      ? [
+          {
+            dispute_id: dispute.id,
+            role: "B",
+            user_id: null,
+            secret_hash: sha256(randomToken(32)),
+            nickname: opponentNameFor(lang, body.opponentName, nicknameA),
+            position: opponentPosition,
+            position_at: now,
+          },
+        ]
+      : []),
+  ]);
   if (partyError) {
     await admin.from("quick_disputes").delete().eq("id", dispute.id);
     throw new JudgeError(`Could not create: ${partyError.message}`, 500);
@@ -497,6 +542,7 @@ const verdictInput = (dispute: DisputeRow, parties: PartyRow[]) => {
     positionB: b?.position ?? "",
     rebuttalA: a?.rebuttal,
     rebuttalB: b?.rebuttal,
+    oneSided: Boolean(dispute.one_sided),
   };
 };
 
@@ -529,8 +575,9 @@ async function decide(dispute: DisputeRow, parties: PartyRow[]) {
         cost_usd: answer.usage.costUsd,
         share_slug: randomToken(9),
         decided_at: new Date().toISOString(),
-        // Disputes from before replies moved after the verdict already had theirs: no second round.
-        ...(parties.some(rebuttalDone) ? { verdict_reviewed_at: new Date().toISOString() } : {}),
+        // No reply round: disputes from before replies moved after the verdict already had theirs, and
+        // a dispute with oneself has nobody to reply.
+        ...(parties.some(rebuttalDone) || dispute.one_sided ? { verdict_reviewed_at: new Date().toISOString() } : {}),
       })
       .eq("id", dispute.id);
     await notifySides(dispute, parties, "dispute_verdict", { question: dispute.question });
@@ -662,16 +709,24 @@ export async function listMine(identity: Identity, page: { offset?: number; limi
 }
 
 // The public card: the question, the nicknames and the verdict, never the positions.
+// Disputes from before this took the profile name without asking, so their cards still hide it.
+const TYPED_NAMES_SINCE = "2026-12-07T21:30:00Z";
+
 export async function getPublicCard(slug: string) {
   if (!/^[A-Za-z0-9_-]{8,20}$/.test(slug)) return null;
   const admin = getAdminClient();
   const { data: dispute } = await admin
     .from("quick_disputes")
-    .select("id,status,lang,question,verdict,decided_at,verdict_reviewed_at,stake")
+    .select("id,created_at,status,lang,question,verdict,decided_at,verdict_reviewed_at,stake,one_sided")
     .eq("share_slug", slug)
     // While the review runs the card keeps showing the verdict it had.
     .in("status", ["decided", "deciding"])
-    .maybeSingle<Pick<DisputeRow, "id" | "status" | "lang" | "question" | "verdict" | "decided_at" | "verdict_reviewed_at" | "stake">>();
+    .maybeSingle<
+      Pick<
+        DisputeRow,
+        "id" | "created_at" | "status" | "lang" | "question" | "verdict" | "decided_at" | "verdict_reviewed_at" | "stake" | "one_sided"
+      >
+    >();
   if (!dispute?.verdict) return null;
   const { data: parties } = await admin
     .from("quick_dispute_parties")
@@ -681,7 +736,11 @@ export async function getPublicCard(slug: string) {
   // Anyone can open the card, and either side can share it. When both sides are signed in, both play
   // under their own names and the card shows them. Otherwise a signed-in side shows up under a random
   // nickname of their own, never their profile name next to an anonymous one.
-  const bothSignedIn = (parties ?? []).length === 2 && (parties ?? []).every((party) => party.user_id);
+  // Since names are typed (TYPED_NAMES_SINCE) each side chose the name it shows, so it stays as written.
+  const bothSignedIn =
+    Boolean(dispute.one_sided) ||
+    dispute.created_at >= TYPED_NAMES_SINCE ||
+    ((parties ?? []).length === 2 && (parties ?? []).every((party) => party.user_id));
   const nickname = (role: QuickRole) => {
     const party = parties?.find((row) => row.role === role);
     if (!party) return role;
@@ -700,6 +759,7 @@ export async function getPublicCard(slug: string) {
     nicknameA: nickname("A"),
     nicknameB: nickname("B"),
     decidedAt: dispute.decided_at,
+    oneSided: Boolean(dispute.one_sided),
     stake: dispute.stake ? mask(dispute.stake) : null,
     stakeOutcome: stakeOutcome(dispute, parties ?? []),
     verdict: {

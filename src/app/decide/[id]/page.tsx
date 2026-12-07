@@ -380,7 +380,7 @@ export default function QuickDisputePage() {
             </p>
           ) : null}
           <div className={reviewing ? "opacity-60 transition-opacity" : "transition-opacity"}>
-            <VerdictCard verdict={verdict} nicknames={nicknames} t={t} />
+            <VerdictCard verdict={verdict} nicknames={nicknames} oneSided={view.oneSided} t={t} />
           </div>
 
           {view.stakeOutcome && view.stake && (

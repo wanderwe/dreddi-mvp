@@ -9,8 +9,19 @@ import { primaryButtonClass } from "@/app/decide/shared";
 import { track } from "@/lib/events/client";
 
 // Under a public verdict. Whoever opens the card is mostly someone new, so starting their own dispute is
-// the main action; sharing is the same icon as on the dispute page.
-export function ShareVerdict({ slug, question, shareText }: { slug: string; question: string; shareText: string }) {
+// the main action; sharing is the same icon as on the dispute page. Under a verdict told by one side the
+// action is that the other side tells theirs: a new two-person dispute on the same question.
+export function ShareVerdict({
+  slug,
+  question,
+  shareText,
+  oneSided = false,
+}: {
+  slug: string;
+  question: string;
+  shareText: string;
+  oneSided?: boolean;
+}) {
   const t = useT();
   const locale = useLocale();
   const [copied, setCopied] = useState(false);
@@ -36,12 +47,16 @@ export function ShareVerdict({ slug, question, shareText }: { slug: string; ques
   return (
     <div className="flex items-center gap-2 sm:justify-end">
       <a
-        href={localizePath("/decide/new", locale)}
+        href={localizePath(oneSided ? `/decide/new?q=${encodeURIComponent(question)}` : "/decide/new", locale)}
         onClick={() => track("dispute_card_start_own", slug)}
-        className={`${primaryButtonClass} h-[42px] flex-1 whitespace-nowrap py-0 sm:flex-none`}
+        // «Не згоден? Виклади свою версію» is long for a phone: it may take two lines instead of pushing
+        // the share button off the screen.
+        className={`${primaryButtonClass} min-w-0 flex-1 sm:flex-none ${
+          oneSided ? "min-h-[42px] py-2 text-center leading-tight" : "h-[42px] whitespace-nowrap py-0"
+        }`}
       >
         <Swords className="h-4 w-4" aria-hidden />
-        {t("decide.join.startOwn")}
+        {oneSided ? t("decide.solo.disagree") : t("decide.join.startOwn")}
       </a>
       <Tooltip label={shareLabel} placement="top">
         <button

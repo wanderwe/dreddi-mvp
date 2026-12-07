@@ -35,6 +35,8 @@ export type QuickDisputeInput = {
   rebuttalB?: string | null;
   // Set for the review after the verdict: the verdict the sides replied to.
   previousVerdict?: QuickVerdict | null;
+  // «Сам за обох»: one person wrote both positions, B's as they see it.
+  oneSided?: boolean;
 };
 
 const LANG_NAME: Record<QuickLang, string> = { uk: "Ukrainian", en: "English" };
@@ -81,6 +83,11 @@ export const buildQuickVerdictUser = (input: QuickDisputeInput) => {
     side("A", input.nicknameA, input.positionA, input.rebuttalA),
     side("B", input.nicknameB, input.positionB, input.rebuttalB),
     "</dispute>",
+    ...(input.oneSided
+      ? [
+          "<note>Side A wrote both positions: side B's is A's account of what B says, not B's own words. Judge what is written as usual, and in the nuance say in one sentence that the verdict rests on one side's account.</note>",
+        ]
+      : []),
     ...(input.previousVerdict
       ? [
           "<previous_verdict>",

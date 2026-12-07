@@ -1570,6 +1570,7 @@
       "verdict": "Verdict"
     },
     "anotherNickname": "Another nickname",
+    "profileName": "Profile name",
     "opponent": "Opponent",
     "opponentEmpty": "The reply of whoever you send the link to will show here",
     "identityAsk": "How should your opponent see you?",
@@ -1610,8 +1611,8 @@
       "remove": "Remove stake"
     },
     "format": {
-      "duoHint": "Send the link to your opponent, each of you writes your side, Dreddi decides",
       "duo": "Two of us",
+      "solo": "Just me",
       "label": "Who's arguing",
       "chat": "The whole chat",
       "chatHint": "Drop the link in a chat, everyone picks a position, Dreddi decides"
@@ -1667,6 +1668,14 @@
         "other": "{count} of {limit} disputes left this month"
       },
       "more": "Get more disputes"
+    },
+    "solo": {
+      "myNamePlaceholder": "Your name",
+      "namePlaceholder": "Opponent's name",
+      "positionPlaceholder": "What the other side says and why",
+      "create": "Decide",
+      "badge": "Based on one side's account",
+      "disagree": "Disagree? Tell your side"
     }
   },
   "install": {

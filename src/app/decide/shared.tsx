@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Check, Copy, Dices, Send } from "lucide-react";
+import { Check, Copy, Dices, Send, UserRound } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizeLoginPath } from "@/lib/i18n/routing";
-import { randomNickname } from "@/lib/quickDisputes/state";
+import { LIMITS, randomNickname } from "@/lib/quickDisputes/state";
 import { stashForSignIn, takeSignInStash } from "@/lib/signInStash";
 import { PLANS, type Allowance } from "@/lib/billing/plans";
 
@@ -225,6 +225,93 @@ export function NicknameTag({ nickname, onReroll }: { nickname: string | null; o
             className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-tone-400 transition hover:bg-tone-white/10 hover:text-accent-200"
           >
             <Dices className="h-3.5 w-3.5" aria-hidden />
+          </button>
+        </Tooltip>
+      )}
+    </span>
+  );
+}
+
+// The name a side goes by in a dispute (2026-12-07): the person may type any, up to LIMITS.name. It
+// starts as the profile name when signed in, or a random nickname for a guest; the dice gives another
+// nickname, and the person icon brings the profile name back.
+export function useSideName(signedIn: boolean | null) {
+  const locale = useLocale();
+  const lang = locale === "en" ? "en" : "uk";
+  const profileName = useMyName(signedIn);
+  const [name, setName] = useState("");
+  const touched = useRef(false);
+  useEffect(() => {
+    if (touched.current || signedIn === null) return;
+    if (signedIn) {
+      if (profileName) setName(profileName);
+    } else {
+      setName((current) => current || randomNickname(lang));
+    }
+  }, [signedIn, profileName, lang]);
+  const change = useCallback((value: string) => {
+    touched.current = true;
+    setName(value);
+  }, []);
+  const reroll = useCallback(() => {
+    touched.current = true;
+    setName((current) => randomNickname(lang, current || undefined));
+  }, [lang]);
+  const restore = profileName && name !== profileName ? () => change(profileName) : undefined;
+  return { name, change, reroll, restore };
+}
+
+// A name typed into the label line of a bubble, with the dice (another random nickname) and, for a
+// signed-in side whose name was changed, the way back to the profile name.
+export function NameField({
+  value,
+  onChange,
+  onReroll,
+  onRestore,
+  placeholder,
+  align = "left",
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  onReroll: () => void;
+  onRestore?: () => void;
+  placeholder: string;
+  align?: "left" | "right";
+}) {
+  const t = useT();
+  const iconButton =
+    "inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-tone-400 transition hover:bg-tone-white/10 hover:text-accent-200";
+  return (
+    <span className={`inline-flex max-w-full items-center gap-1 ${align === "right" ? "flex-row-reverse" : ""}`}>
+      {/* As wide as the text (or the hint), so the dice sits right next to the name: an invisible copy of
+          the text sizes the cell the input fills. Both 16px on a phone, like every field there. */}
+      <span className="inline-grid min-w-0 max-w-[13rem]">
+        <span className="invisible col-start-1 row-start-1 overflow-hidden whitespace-pre px-px text-base font-semibold sm:text-xs" aria-hidden>
+          {value || placeholder}
+        </span>
+        <input
+          className={`col-start-1 row-start-1 w-full min-w-0 bg-transparent text-xs font-semibold text-tone-200 outline-none placeholder:text-tone-500 ${
+            align === "right" ? "text-right" : ""
+          }`}
+          autoComplete="off"
+          // An input is 20 characters wide by itself; size 1 lets the copy above set the width.
+          size={1}
+          maxLength={LIMITS.name}
+          value={value}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </span>
+      <Tooltip label={t("decide.anotherNickname")} placement="top">
+        <button type="button" onClick={onReroll} aria-label={t("decide.anotherNickname")} className={iconButton}>
+          <Dices className="h-3.5 w-3.5" aria-hidden />
+        </button>
+      </Tooltip>
+      {onRestore && (
+        <Tooltip label={t("decide.profileName")} placement="top">
+          <button type="button" onClick={onRestore} aria-label={t("decide.profileName")} className={iconButton}>
+            <UserRound className="h-3.5 w-3.5" aria-hidden />
           </button>
         </Tooltip>
       )}

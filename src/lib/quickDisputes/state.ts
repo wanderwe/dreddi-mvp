@@ -28,6 +28,8 @@ export type DisputeRow = {
   verdict_reviewed_at: string | null;
   stake?: string | null;
   stake_promise_id?: string | null;
+  // «Сам за обох»: side A wrote both positions; the verdict comes at once, with no reply round.
+  one_sided?: boolean | null;
 };
 
 export type PartyRow = {
@@ -47,6 +49,8 @@ export const LIMITS = {
   position: 2000,
   rebuttal: 1000,
   stake: 200,
+  // A name a side types for itself (or, in «Сам», for the other side).
+  name: 24,
   // B has this long to come; then the dispute expires.
   inviteDays: 7,
   // After the verdict, a side who replied waits this long for the other; then the review runs anyway.
@@ -193,6 +197,7 @@ export type QuickView = {
   stakeInviteToken?: string | null;
   shareSlug: string | null;
   verdict: QuickVerdict | null;
+  oneSided: boolean;
   parties: {
     role: QuickRole;
     nickname: string;
@@ -235,6 +240,7 @@ export function buildView(dispute: DisputeRow, parties: PartyRow[], myRole: Quic
     stakePromiseId: dispute.stake_promise_id ?? null,
     shareSlug: dispute.share_slug,
     verdict: dispute.status === "decided" || reviewing ? dispute.verdict : null,
+    oneSided: Boolean(dispute.one_sided),
     parties: (["A", "B"] as const).flatMap((role) => {
       const party = parties.find((row) => row.role === role);
       if (!party) return [];

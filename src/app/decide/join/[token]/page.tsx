@@ -10,7 +10,7 @@ import { LIMITS, type QuickRole, type QuickStatus } from "@/lib/quickDisputes/st
 import {
   Bubble,
   IdentityChoice,
-  NicknameTag,
+  NameField,
   PageShell,
   SkeletonRows,
   actionRowClass,
@@ -19,8 +19,7 @@ import {
   inputClass,
   primaryButtonClass,
   useDraft,
-  useDraftNickname,
-  useMyName,
+  useSideName,
   useErrorText,
   useSignedIn,
   CharCount,
@@ -48,8 +47,7 @@ export default function JoinQuickDisputePage() {
   const { token } = useParams<{ token: string }>();
   const signedIn = useSignedIn();
   const errorText = useErrorText();
-  const { nickname, reroll } = useDraftNickname();
-  const myName = useMyName(signedIn);
+  const side = useSideName(signedIn);
   const { draft, update, stash } = useDraft(`join:${token}`, { position: "", question: "", reword: "" });
   const [preview, setPreview] = useState<Preview | null>(null);
   const [askIdentity, setAskIdentity] = useState(false);
@@ -121,7 +119,7 @@ export default function JoinQuickDisputePage() {
 
   const submit = () => {
     if (!ready || signedIn === null) return;
-    if (signedIn) void join(null);
+    if (signedIn) void join(side.name);
     else setAskIdentity(true);
   };
 
@@ -192,8 +190,17 @@ export default function JoinQuickDisputePage() {
           {closedText ? null : (
             <Bubble
               side="me"
-              name={(signedIn ? myName : nickname) ?? "?"}
-              label={<NicknameTag nickname={signedIn ? null : nickname} onReroll={signedIn ? undefined : reroll} />}
+              name={side.name.trim() || "?"}
+              label={
+                <NameField
+                  value={side.name}
+                  onChange={side.change}
+                  onReroll={side.reroll}
+                  onRestore={side.restore}
+                  placeholder={t("decide.solo.myNamePlaceholder")}
+                  align="right"
+                />
+              }
               wide
               delayMs={120}
             >
@@ -249,11 +256,11 @@ export default function JoinQuickDisputePage() {
               )}
             </div>
 
-            {askIdentity && !signedIn && nickname ? (
+            {askIdentity && !signedIn ? (
               <IdentityChoice
-                nickname={nickname}
+                nickname={side.name.trim() || "?"}
                 busy={busy}
-                onAnonymous={() => void join(nickname)}
+                onAnonymous={() => void join(side.name)}
                 onSignIn={stash}
                 signInOnly={signInOnly ? t("decide.signInRequired.join") : undefined}
               />
