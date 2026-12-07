@@ -20,6 +20,7 @@ import { useSignInHref } from "@/lib/i18n/useSignInHref";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { isAwaitingYourAction } from "@/lib/promiseActions";
 import { productFlags } from "@/lib/config/productFlags";
+import { markAdminBrowser } from "@/lib/events/client";
 import { getPromiseInviteStatus } from "@/lib/promiseAcceptance";
 import { resolveExecutorId } from "@/lib/promiseParticipants";
 import {
@@ -77,6 +78,16 @@ export function AppHeader() {
       const nextState = buildAuthState(user);
       setAuthState(nextState);
       window.localStorage.setItem("dreddi_was_logged_in", String(nextState.isLoggedIn));
+      if (user) {
+        void client
+          .from("admin_users")
+          .select("id")
+          .eq("id", user.id)
+          .maybeSingle()
+          .then(({ data }) => {
+            if (data) markAdminBrowser();
+          });
+      }
     });
 
     return () => {

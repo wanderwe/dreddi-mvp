@@ -4,6 +4,28 @@ import type { EventName } from "./names";
 import { readSignupSourceCookie } from "@/lib/signupSource";
 
 const VISITOR_KEY = "dreddi_vid";
+const NO_TRACK_KEY = "dreddi_no_track";
+
+// Our own visits are not counted: a local dev server writes to the same database, and an admin's
+// browser stays marked after sign-out, so testing the guest flow there is not counted either.
+function trackingOff() {
+  try {
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) return true;
+    return window.localStorage.getItem(NO_TRACK_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+// Called once a signed-in person turns out to be an admin (admin_users lets a person read only
+// their own row, so anyone else gets nothing back).
+export function markAdminBrowser() {
+  try {
+    window.localStorage.setItem(NO_TRACK_KEY, "1");
+  } catch {
+    // Nothing to do.
+  }
+}
 
 // A random id kept in this browser so that one person opening a card five times counts once.
 function visitorId() {
@@ -21,6 +43,7 @@ function visitorId() {
 
 // Fire and forget: a lost event never gets in the way of the page.
 export function track(name: EventName, ref: string) {
+  if (trackingOff()) return;
   try {
     const body = JSON.stringify({ name, ref, visitor: visitorId() });
     if (typeof navigator.sendBeacon === "function") {
