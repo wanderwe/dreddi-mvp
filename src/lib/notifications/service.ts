@@ -249,6 +249,9 @@ export async function createNotification(
       ctaUrl: request.ctaUrl,
       title,
       body,
+      locale: settings.locale,
+      ctaLabel: request.ctaLabel ?? copy.ctaLabel ?? null,
+      promiseTitle: request.params?.title ?? null,
     });
 
     emailSent = emailResult?.sent ?? false;
@@ -282,6 +285,9 @@ export const mapPriorityForType = (type: NotificationType): NotificationPriority
     case "overdue":
     case "reminder_overdue":
     case "deadline_passed":
+    case "deadline_passed_3d":
+    case "deadline_passed_7d":
+    case "outcome_check":
     case "reminder_deadline":
     case "manual_reminder":
     case "reminder_manual":

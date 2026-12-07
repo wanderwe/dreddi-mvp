@@ -13,7 +13,13 @@ const EMAIL_ELIGIBLE_TYPES = new Set<NotificationType>([
   "completion_auto_confirmed",
   "dispute_verdict",
   "dispute_reply",
+  "reminder_due_week",
   "reminder_due_24h",
+  "deadline_passed",
+  "deadline_passed_3d",
+  "deadline_passed_7d",
+  "outcome_check",
+  "not_accepted_reminder",
   "reminder_overdue",
   "reminder_deadline",
   "reminder_manual",
@@ -34,7 +40,27 @@ type EmailPayload = {
   ctaUrl: string;
   title: string;
   body: string;
+  // Set for the deadline reminders, which are written in the reader's language end to end.
+  locale?: "en" | "uk";
+  ctaLabel?: string | null;
+  promiseTitle?: string | null;
 };
+
+// Deadline reminders: the letter repeats the notification itself (already in the reader's language),
+// with the promise named in the subject.
+const LOCALIZED_REMINDER_TYPES = new Set<NotificationType>([
+  "reminder_due_week",
+  "reminder_due_24h",
+  "deadline_passed",
+  "deadline_passed_3d",
+  "deadline_passed_7d",
+  "outcome_check",
+  "not_accepted_reminder",
+]);
+
+// Texts can carry what people typed (a promise title), so the HTML part never takes them as markup.
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 type EmailLogOptions = {
   provider?: EmailProvider;
@@ -62,16 +88,18 @@ const renderTemplate = (data: {
   ctaLabel: string;
   ctaUrl: string;
   manageUrl: string;
+  footer?: { before: string; link: string };
 }) => {
+  const footer = data.footer ?? { before: "Need fewer alerts?", link: "Manage notifications" };
   const html = `
   <div style="font-family: Inter, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; line-height: 1.5;">
     <p style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #065f46; margin: 0 0 12px;">Dreddi</p>
-    <h1 style="font-size: 20px; margin: 0 0 12px;">${data.heading}</h1>
-    <p style="font-size: 15px; margin: 0 0 20px;">${data.message}</p>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">${escapeHtml(data.heading)}</h1>
+    <p style="font-size: 15px; margin: 0 0 20px;">${escapeHtml(data.message)}</p>
     <p style="margin: 0 0 20px;">
-      <a href="${data.ctaUrl}" style="display: inline-block; background: #10b981; color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600;">${data.ctaLabel}</a>
+      <a href="${data.ctaUrl}" style="display: inline-block; background: #10b981; color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600;">${escapeHtml(data.ctaLabel)}</a>
     </p>
-    <p style="font-size: 13px; color: #475569; margin: 0;">Need fewer alerts? <a href="${data.manageUrl}">Manage notifications</a>.</p>
+    <p style="font-size: 13px; color: #475569; margin: 0;">${footer.before} <a href="${data.manageUrl}">${footer.link}</a></p>
   </div>`.trim();
 
   const text = [
@@ -83,7 +111,7 @@ const renderTemplate = (data: {
     "",
     `${data.ctaLabel}: ${data.ctaUrl}`,
     "",
-    `Manage notifications: ${data.manageUrl}`,
+    `${footer.before} ${footer.link}: ${data.manageUrl}`,
   ].join("\n");
 
   return { html, text };
@@ -92,6 +120,22 @@ const renderTemplate = (data: {
 const resolveEmailCopy = (payload: EmailPayload) => {
   const manageUrl = absoluteUrl("/notifications");
   const ctaUrl = absoluteUrl(payload.ctaUrl);
+
+  if (LOCALIZED_REMINDER_TYPES.has(payload.type)) {
+    const uk = payload.locale === "uk";
+    const content = renderTemplate({
+      heading: payload.title,
+      message: payload.body,
+      ctaLabel: payload.ctaLabel || (uk ? "Відкрити обіцянку" : "Open promise"),
+      ctaUrl,
+      manageUrl,
+      footer: uk
+        ? { before: "Менше листів?", link: "Налаштування сповіщень" }
+        : { before: "Fewer emails?", link: "Notification settings" },
+    });
+    const named = payload.promiseTitle ? (uk ? `«${payload.promiseTitle}»` : `“${payload.promiseTitle}”`) : null;
+    return { subject: named ? `${payload.title}: ${named}` : payload.title, ...content };
+  }
 
   switch (payload.type) {
     case "invite": {

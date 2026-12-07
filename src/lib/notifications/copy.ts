@@ -97,15 +97,42 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
       body: "The other side added an update to this agreement",
       ctaLabel: "Open",
     },
+    // Deadline reminders name the promise ({title}); a date is left out, since the server does not
+    // know the reader's time zone.
+    reminder_due_week: {
+      title: "One week left",
+      body: "“{title}” is due in a week",
+      ctaLabel: "Open promise",
+    },
     reminder_due_24h: {
-      title: "Deadline approaching",
-      body: "The due date is within 24 hours. Check the agreement details and plan completion.",
-      ctaLabel: "View",
+      title: "Due in less than a day",
+      body: "“{title}” is due within a day. Already done? Mark it.",
+      ctaLabel: "Open promise",
     },
     deadline_passed: {
-      title: "Agreement deadline passed",
-      body: "Review the agreement and mark it completed if it’s done",
-      ctaLabel: "Open",
+      title: "Deadline passed",
+      body: "The deadline for “{title}” has passed. If you've kept it, mark it done.",
+      ctaLabel: "Open promise",
+    },
+    deadline_passed_3d: {
+      title: "Still open",
+      body: "3 days past the deadline for “{title}”. If you've kept it, mark it done.",
+      ctaLabel: "Open promise",
+    },
+    deadline_passed_7d: {
+      title: "Last reminder",
+      body: "A week past the deadline for “{title}”. Dreddi won't remind you again.",
+      ctaLabel: "Open promise",
+    },
+    outcome_check: {
+      title: "Was it kept?",
+      body: "The deadline for “{title}” has passed. Tell Dreddi if the promise was kept.",
+      ctaLabel: "Answer",
+    },
+    not_accepted_reminder: {
+      title: "Not accepted yet",
+      body: "“{title}” is due within a day, but the other side hasn't accepted it. Send them the link again.",
+      ctaLabel: "Send the link",
     },
     reminder_deadline: {
       title: "Deadline passed",
@@ -284,15 +311,40 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
       body: "Інша сторона додала оновлення до цієї угоди",
       ctaLabel: "Відкрити",
     },
+    reminder_due_week: {
+      title: "До дедлайну тиждень",
+      body: "Обіцянка «{title}» має бути виконана за тиждень",
+      ctaLabel: "Відкрити обіцянку",
+    },
     reminder_due_24h: {
-      title: "Наближається дедлайн",
-      body: "Дедлайн уже в межах 24 годин. Перегляньте деталі угоди та сплануйте завершення.",
-      ctaLabel: "Переглянути",
+      title: "До дедлайну менше доби",
+      body: "Обіцянка «{title}» має бути виконана протягом доби. Вже виконали? Позначте це.",
+      ctaLabel: "Відкрити обіцянку",
     },
     deadline_passed: {
-      title: "Дедлайн угоди минув",
-      body: "Перегляньте угоду та позначте виконаною, якщо все завершено",
-      ctaLabel: "Відкрити",
+      title: "Дедлайн минув",
+      body: "Строк обіцянки «{title}» минув. Якщо ви її виконали, позначте це.",
+      ctaLabel: "Відкрити обіцянку",
+    },
+    deadline_passed_3d: {
+      title: "Обіцянка досі відкрита",
+      body: "Минуло 3 дні після дедлайну «{title}». Якщо ви її виконали, позначте це.",
+      ctaLabel: "Відкрити обіцянку",
+    },
+    deadline_passed_7d: {
+      title: "Останнє нагадування",
+      body: "Минув тиждень після дедлайну «{title}». Більше Дредді не нагадуватиме.",
+      ctaLabel: "Відкрити обіцянку",
+    },
+    outcome_check: {
+      title: "Обіцянку виконали?",
+      body: "Дедлайн «{title}» минув. Скажіть Дредді, чи слово дотримано.",
+      ctaLabel: "Відповісти",
+    },
+    not_accepted_reminder: {
+      title: "Обіцянку ще не прийняли",
+      body: "До дедлайну «{title}» менше доби, а інша сторона ще не прийняла обіцянку. Надішліть їй посилання ще раз.",
+      ctaLabel: "Надіслати посилання",
     },
     reminder_deadline: {
       title: "Дедлайн минув",
@@ -511,11 +563,14 @@ export const getNotificationCopy = ({
     body = body.replace("{date}", formatted);
   }
 
-  for (const [key, value] of Object.entries(params ?? {})) body = body.split(`{${key}}`).join(value);
+  // Params go in after the wording swap: they carry what people typed (a promise title), which
+  // must reach the reader as written, «deal» included.
+  let finalBody = stripTrailingPeriod(pledgeWording(body));
+  for (const [key, value] of Object.entries(params ?? {})) finalBody = finalBody.split(`{${key}}`).join(value);
 
   return {
     title: stripTrailingPeriod(pledgeWording(title)),
-    body: stripTrailingPeriod(pledgeWording(body)),
+    body: finalBody,
     ctaLabel,
   };
 };

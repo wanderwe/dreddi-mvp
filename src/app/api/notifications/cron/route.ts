@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 import { getAdminClient } from "@/app/api/promises/[id]/common";
-import { dispatchNotificationEvent } from "@/lib/notifications/dispatch";
 import { notifyAgreementWatchers } from "@/lib/notifications/watchers";
-import { createNotification, mapPriorityForType } from "@/lib/notifications/service";
+import { buildCtaUrl, createNotification, mapPriorityForType } from "@/lib/notifications/service";
+import {
+  LOOKAHEAD as DEADLINE_LOOKAHEAD,
+  LOOKBACK as DEADLINE_LOOKBACK,
+  planDeadlineReminders,
+  type DeadlineReminderPromise,
+} from "@/lib/notifications/deadlineReminders";
 import { getCompletionFollowupStage } from "@/lib/notifications/policy";
 import { isPromiseAccepted } from "@/lib/promiseAcceptance";
-import { resolveCounterpartyId, resolveExecutorId } from "@/lib/promiseParticipants";
+import { resolveCounterpartyId } from "@/lib/promiseParticipants";
 import { autoConfirmDate, autoConfirmDue, finalNoticeDue } from "@/lib/promises/silenceRules";
 import { confirmBySilence } from "@/lib/promises/silenceConfirm";
 
 const REQUIRED_ENV_VARS = ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"] as const;
-const HOURS_24 = 24 * 60 * 60 * 1000;
-const HOURS_72 = 72 * 60 * 60 * 1000;
 
 type CronSuccessResponse = {
   processed: number;
@@ -89,20 +92,6 @@ export const authorizeCron = (req: Request): NextResponse<CronErrorResponse> | n
   return unauthorizedResponse();
 };
 
-export const isEligibleDeadlineReminder = (dueAt: string | null, now: Date) => {
-  if (!dueAt) return false;
-  return new Date(dueAt).getTime() <= now.getTime();
-};
-export const shouldSendOverdueReminder = (
-  overdueNotifiedAt: string | null | undefined,
-  now: Date
-) => {
-  if (!overdueNotifiedAt) return true;
-  const lastSentAt = new Date(overdueNotifiedAt).getTime();
-  if (Number.isNaN(lastSentAt)) return true;
-  return now.getTime() - lastSentAt >= HOURS_72;
-};
-export const getOverdueTimeBucket = (now: Date) => Math.floor(now.getTime() / HOURS_72);
 
 const getNotificationState = (state: PromiseRow["promise_notification_state"]) => state?.[0] ?? {};
 
@@ -149,41 +138,26 @@ const runCron = async (req: Request) => {
     const admin = getAdminClient();
     const now = new Date();
     const nowIso = now.toISOString();
-    const dueSoonCutoff = new Date(now.getTime() + HOURS_24).toISOString();
     const inviteIgnoreCutoffIso =
       inviteIgnoreTimeoutMs !== null ? new Date(now.getTime() - inviteIgnoreTimeoutMs).toISOString() : null;
     const triggeredTypes = new Set<string>();
 
-    const { data: dueSoonRows, error: dueSoonFetchError } = await admin
+    // Deadline reminders: every active promise with a deadline in the window around now.
+    const { data: deadlineRows, error: deadlineFetchError } = await admin
       .from("promises")
       .select(
-        "id,due_at,creator_id,counterparty_id,counterparty_accepted_at,accepted_at,invite_status,promisor_id,promisee_id,promise_notification_state(due_soon_notified_at)"
+        "id,title,status,due_at,created_at,creator_id,counterparty_id,counterparty_accepted_at,accepted_at,invite_status,expires_at,promisor_id,promisee_id,condition_text,condition_met_at,activated_without_counterparty"
       )
       .eq("status", "active")
-      .gte("due_at", nowIso)
-      .lte("due_at", dueSoonCutoff);
+      .gte("due_at", new Date(now.getTime() - DEADLINE_LOOKBACK).toISOString())
+      .lte("due_at", new Date(now.getTime() + DEADLINE_LOOKAHEAD).toISOString());
 
-    if (dueSoonFetchError) {
-      response.errors.push("due_soon_fetch_failed");
-      console.error("[notifications] cron_due_soon_fetch_failed", { error: dueSoonFetchError.message });
+    if (deadlineFetchError) {
+      response.errors.push("deadline_fetch_failed");
+      console.error("[notifications] cron_deadline_fetch_failed", { error: deadlineFetchError.message });
     }
 
-    const { data: overdueRows, error: overdueFetchError } = await admin
-      .from("promises")
-      .select(
-        "id,due_at,creator_id,counterparty_id,counterparty_accepted_at,accepted_at,invite_status,promisor_id,promisee_id,promise_notification_state(overdue_notified_at)"
-      )
-      .eq("status", "active")
-      .not("due_at", "is", null)
-      .lte("due_at", nowIso);
-
-    if (overdueFetchError) {
-      response.errors.push("overdue_fetch_failed");
-      console.error("[notifications] cron_overdue_fetch_failed", { error: overdueFetchError.message });
-    }
-
-    const dueSoonCandidates = (dueSoonRows ?? []) as PromiseRow[];
-    const overdueCandidates = (overdueRows ?? []) as PromiseRow[];
+    const deadlineCandidates = (deadlineRows ?? []) as DeadlineReminderPromise[];
     const { data: completionRows, error: completionFetchError } = await admin
       .from("promises")
       .select(
@@ -223,10 +197,9 @@ const runCron = async (req: Request) => {
 
     console.info("[notifications] reminder_cron_candidate_reminders_found", {
       ts: nowIso,
-      dueSoon: dueSoonCandidates.length,
-      overdue: overdueCandidates.length,
+      deadline: deadlineCandidates.length,
       completionFollowup: completionCandidates.length,
-      total: dueSoonCandidates.length + overdueCandidates.length + completionCandidates.length,
+      total: deadlineCandidates.length + completionCandidates.length,
     });
     console.info("[notifications] reminder_cron_candidate_invite_ignored_found", {
       ts: nowIso,
@@ -236,151 +209,49 @@ const runCron = async (req: Request) => {
       inviteIgnoreMinutesOverride,
     });
 
-    const processCandidate = async (row: PromiseRow, reminderType: "reminder_due_24h" | "deadline_passed") => {
-      const recipientIds = [row.creator_id, row.counterparty_id].filter(Boolean);
-      const logBase = {
-        promiseId: row.id,
-        userId: recipientIds,
-        reminderType,
-        hasDueAt: Boolean(row.due_at),
-      };
-
-      const skip = (reason: string) => {
-        response.skipped += 1;
-        console.info("[notifications] reminder_cron_candidate", {
-          ...logBase,
-          eligibility: false,
-          reason,
-        });
-      };
-
-      if (reminderType === "deadline_passed" && !row.due_at) {
-        skip("invalid_due_at_for_deadline");
-        return;
-      }
-
-      if (reminderType === "reminder_due_24h") {
-        const state = getNotificationState(row.promise_notification_state);
-        if (state.due_soon_notified_at) {
-          skip("dedupe_key_exists");
-          return;
+    const processDeadlineCandidate = async (row: DeadlineReminderPromise) => {
+      const planned = planDeadlineReminders(row, now);
+      for (const item of planned) {
+        const logBase = { promiseId: row.id, userId: item.userId, reminderType: item.type };
+        response.processed += 1;
+        if (dryRun) {
+          console.info("[notifications] reminder_cron_candidate", { ...logBase, eligibility: true, reason: "dry_run" });
+          continue;
         }
-      }
-      if (reminderType === "deadline_passed") {
-        const state = getNotificationState(row.promise_notification_state);
-        if (!shouldSendOverdueReminder(state.overdue_notified_at, now)) {
-          skip("overdue_interval_not_elapsed");
-          return;
-        }
-      }
-
-      if (!isPromiseAccepted(row)) {
-        skip("dedupe_key_exists");
-        return;
-      }
-
-      if (reminderType === "deadline_passed" && !isEligibleDeadlineReminder(row.due_at, now)) {
-        skip("invalid_due_at_for_deadline");
-        return;
-      }
-
-      response.processed += 1;
-      console.info("[notifications] reminder_cron_candidate", {
-        ...logBase,
-        eligibility: true,
-        reason: null,
-      });
-
-      if (dryRun) {
-        skip("dedupe_key_exists");
-        return;
-      }
-
-      try {
-        const results = await dispatchNotificationEvent({
-          admin,
-          event: reminderType,
-          promise: row,
-          requiresDeadlineReminder: true,
-          dedupeKeyOverride:
-            reminderType === "deadline_passed"
-              ? `reminder_overdue:${row.id}:${resolveExecutorId(row)}:${getOverdueTimeBucket(now)}`
-              : undefined,
-        });
-
-        let createdCount = 0;
-        for (const result of results) {
-          if (result.outcome.created) {
-            triggeredTypes.add(reminderType);
-            createdCount += 1;
-            if (result.outcome.emailSent) {
-              response.emailsSent += 1;
-              console.info("[notifications] reminder_cron_candidate", {
-                ...logBase,
-                userId: result.userId,
-                eligibility: true,
-                reason: "sent",
-              });
-            } else if (result.outcome.emailSkippedReason) {
-              response.skipped += 1;
-              console.info("[notifications] reminder_cron_candidate", {
-                ...logBase,
-                userId: result.userId,
-                eligibility: false,
-                reason: result.outcome.emailSkippedReason,
-              });
-            }
-          } else {
+        try {
+          const outcome = await createNotification(admin, {
+            userId: item.userId,
+            promiseId: row.id,
+            type: item.type,
+            role: item.role,
+            dedupeKey: item.dedupeKey,
+            ctaUrl: buildCtaUrl(row.id),
+            priority: mapPriorityForType(item.type),
+            requiresDeadlineReminder: true,
+            params: { title: (row.title ?? "").trim() },
+          });
+          if (!outcome.created) {
             response.skipped += 1;
-            console.info("[notifications] reminder_cron_candidate", {
-              ...logBase,
-              userId: result.userId,
-              eligibility: false,
-              reason: result.outcome.skippedReason ?? "resend_failed",
-            });
+            continue;
           }
-        }
-
-        if (createdCount === 0 && results.length === 0) {
-          response.skipped += 1;
+          triggeredTypes.add(item.type);
+          if (outcome.emailSent) response.emailsSent += 1;
           console.info("[notifications] reminder_cron_candidate", {
             ...logBase,
-            eligibility: false,
-            reason: "missing_recipient_email",
+            eligibility: true,
+            reason: outcome.emailSent ? "sent" : outcome.emailSkippedReason ?? "notification_created",
           });
-        }
-
-        if (createdCount > 0 && reminderType === "reminder_due_24h") {
-          const { error: upsertError } = await admin.from("promise_notification_state").upsert({
-            promise_id: row.id,
-            due_soon_notified_at: nowIso,
-            updated_at: nowIso,
-          });
-          if (upsertError) {
-            response.errors.push("due_soon_state_upsert_failed");
-            console.error("[notifications] cron_due_soon_state_upsert_failed", { promiseId: row.id, error: upsertError.message });
+          // Followers of a public promise hear once, when the deadline comes.
+          if (item.type === "deadline_passed") {
+            await notifyAgreementWatchers(admin, row, "public_agreement_deadline");
           }
-        }
-
-        if (createdCount > 0 && reminderType === "deadline_passed") {
-          await notifyAgreementWatchers(admin, row, "public_agreement_deadline");
-          const { error: upsertError } = await admin.from("promise_notification_state").upsert({
-            promise_id: row.id,
-            overdue_notified_at: nowIso,
-            updated_at: nowIso,
+        } catch (error) {
+          response.errors.push("deadline_dispatch_failed");
+          console.error("[notifications] reminder_cron_dispatch_failed", {
+            ...logBase,
+            error: error instanceof Error ? error.message : String(error),
           });
-          if (upsertError) {
-            response.errors.push("overdue_state_upsert_failed");
-            console.error("[notifications] cron_overdue_state_upsert_failed", { promiseId: row.id, error: upsertError.message });
-          }
         }
-      } catch (error) {
-        response.errors.push(reminderType === "reminder_due_24h" ? "due_soon_dispatch_failed" : "overdue_dispatch_failed");
-        console.error("[notifications] reminder_cron_dispatch_failed", {
-          promiseId: row.id,
-          reminderType,
-          error: error instanceof Error ? error.message : String(error),
-        });
       }
     };
 
@@ -647,11 +518,8 @@ const runCron = async (req: Request) => {
       }
     };
 
-    for (const row of dueSoonCandidates) {
-      await processCandidate(row, "reminder_due_24h");
-    }
-    for (const row of overdueCandidates) {
-      await processCandidate(row, "deadline_passed");
+    for (const row of deadlineCandidates) {
+      await processDeadlineCandidate(row);
     }
     for (const row of completionCandidates) {
       await processCompletionFollowupCandidate(row);

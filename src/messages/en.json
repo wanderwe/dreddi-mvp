@@ -1055,11 +1055,6 @@
         "description": "The promise was disputed, check details",
         "cta": "View"
       },
-      "reminder_due_24h": {
-        "title": "Deadline approaching",
-        "description": "The due date is within 24 hours. Check the promise details and plan completion.",
-        "cta": "View"
-      },
       "reminder_deadline": {
         "title": "Deadline passed",
         "description": "The deadline has passed. Review the promise and complete the needed actions.",
@@ -1133,11 +1128,6 @@
       "agreement_updated": {
         "title": "New promise update",
         "description": "The other side added an update to this promise",
-        "cta": "Open"
-      },
-      "deadline_passed": {
-        "title": "Deadline passed",
-        "description": "The deadline has passed. Review the promise and complete the needed actions.",
         "cta": "Open"
       },
       "counter_condition_proposed": {
