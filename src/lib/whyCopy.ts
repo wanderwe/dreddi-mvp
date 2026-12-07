@@ -200,7 +200,7 @@ export const whyCopy: Record<Locale, WhyCopy> = {
         kind: "body",
         paragraphs: [
           "And the easiest to put off",
-          "Here a promise has a deadline and a judge"
+          "Here a promise has a deadline and a referee"
         ]
       },
       {

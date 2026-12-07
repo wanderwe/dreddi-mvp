@@ -179,7 +179,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "A lightweight deal tracker",
       headline: "Promised? Dreddi knows",
-      description: "The witness and judge you never had.\nDreddi remembers every promise, sends reminders on time and fairly decides who's right.",
+      description: "The witness and referee you never had.\nDreddi remembers every promise, sends reminders on time and fairly decides who's right.",
       socialLabel: "More real-life stories",
       whyLink: "Why Dreddi →"
     },

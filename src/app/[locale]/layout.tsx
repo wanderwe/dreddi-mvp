@@ -9,16 +9,15 @@ import { ServiceWorkerRegistration } from "@/app/components/ServiceWorkerRegistr
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getMessages } from "@/lib/i18n/getMessages";
 import { resolveRouteLocale } from "@/lib/i18n/resolveRouteLocale";
+import { getLandingCopy } from "@/lib/landingCopy";
 
 const OG_COPY = {
   en: {
     title: "Promised? Dreddi knows",
-    description: "Keep your word to others and to yourself. Record your promises and dispute stakes. Every one you keep adds to a reputation people trust.",
     locale: "en_US",
   },
   uk: {
     title: "Пообіцяв? Dreddi знає",
-    description: "Тримай слово перед іншими й перед собою. Фіксуй обіцянки і ставки в суперечках. Кожна виконана додає до репутації, якій довіряють.",
     locale: "uk_UA",
   },
 };
@@ -29,7 +28,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const locale = resolveRouteLocale((await params).locale);
-  const copy = OG_COPY[locale] ?? OG_COPY.en;
+  // The description is the homepage subtitle, so a link preview and the page never drift apart.
+  const copy = {
+    ...(OG_COPY[locale] ?? OG_COPY.en),
+    description: getLandingCopy(locale).hero.description.replace(/\s*\n\s*/g, " "),
+  };
 
   return {
     title: copy.title,
