@@ -12,8 +12,8 @@
     "logout": "Log out",
     "notifications": "Notifications",
     "switchLanguage": "Switch language",
-    "privacy": "Privacy",
-    "terms": "Terms",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
     "actionQueueBadge": "Action required",
     "sendFeedback": "Send feedback",
     "groups": "Groups",
@@ -214,7 +214,7 @@
     "important": {
       "blockTitle": "Reputation stake",
       "label": "Reputation stake",
-      "helper": "Has a stronger impact on reputation after confirmation or dispute",
+      "helper": "Has a stronger impact on reputation once it's confirmed or disputed",
       "tooltip": "Has a stronger impact on reputation"
     },
     "confirmModal": {
@@ -590,7 +590,7 @@
         "importance": {
           "title": "Reputation stake",
           "toggle": "Reputation stake",
-          "helper": "Has a stronger impact on reputation after confirmation or dispute"
+          "helper": "Has a stronger impact on reputation once it's confirmed or disputed"
         },
         "visibility": {
           "title": "Visibility",
@@ -636,8 +636,8 @@
           "lowFulfillmentHistory": "your low fulfillment history increases risk",
           "strongCompletionHistory": "you complete promises often, which lowers risk",
           "lowCompletionHistory": "you rarely complete promises, which increases risk",
-          "highDisputeRate": "your high dispute rate increases risk",
-          "lowDisputeRate": "clean record: no disputes so far",
+          "highDisputeRate": "many disputed promises increase risk",
+          "lowDisputeRate": "clean record: nothing disputed so far",
           "limitedHistory": "your history is limited, so the prediction is less certain",
           "positiveButLimitedHistory": "you have positive history, but there is still limited data",
           "deepSharedHistory": "you have a successful shared history with this person",
@@ -790,7 +790,6 @@
   },
   "auth": {
     "login": {
-      "eyebrow": "Sign in or sign up",
       "signInCta": "Sign in",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
@@ -813,7 +812,12 @@
       "resend": "Send the email again",
       "resendIn": "Send again in {seconds}s",
       "rateLimited": "You can request a new email in {seconds}s",
-      "sendError": "Couldn't send the email. Try again"
+      "sendError": "Couldn't send the email. Try again.",
+      "consentBefore": "By continuing, you agree to the",
+      "consentTerms": "Terms of Use",
+      "consentBetween": " and ",
+      "consentPrivacy": "Privacy Policy",
+      "eyebrow": "Sign in"
     },
     "callback": {
       "signingIn": "Signing you in…",
@@ -821,8 +825,8 @@
       "unavailable": "Sign-in is unavailable in this preview",
       "linkExpired": "The sign-in link has expired. Sign in again.",
       "noSession": "Couldn't sign you in. Try again.",
-      "error": "Sign-in error: {detail}",
-      "unexpected": "Something went wrong: {detail}"
+      "error": "Couldn't sign you in. Try again.",
+      "unexpected": "Something went wrong. Please try again."
     }
   },
   "publicProfile": {
@@ -853,7 +857,7 @@
       "sections": {
         "workedWith": "Worked with",
         "commitments": "Commitments",
-        "disputes": "Disputes",
+        "disputes": "Disputed",
         "trackRecord": "Promise pace",
         "completionRate": "Completion rate",
         "completionReview": "Response"
@@ -931,7 +935,7 @@
         "active": "active",
         "fulfilled": "fulfilled",
         "disputed": "disputed",
-        "dispute": "Dispute",
+        "dispute": "Disputed",
         "disputedBy": "{name} challenged the outcome",
         "openProfile": "Open profile"
       }

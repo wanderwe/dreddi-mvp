@@ -790,17 +790,16 @@
   },
   "auth": {
     "login": {
-      "eyebrow": "Вхід або реєстрація",
       "signInCta": "Увійти",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
-      "googleCta": "Увійти через Google",
+      "googleCta": "Продовжити з Google",
       "googleSigningIn": "Підключення...",
       "googleError": "Не вдалося запустити вхід через Google. Спробуйте ще раз.",
-      "appleCta": "Увійти через Apple",
+      "appleCta": "Продовжити з Apple",
       "appleError": "Не вдалося запустити вхід через Apple. Спробуйте ще раз.",
       "or": "Або",
-      "sendLink": "Увійти через пошту",
+      "sendLink": "Продовжити з поштою",
       "sending": "Надсилання...",
       "sentTitle": "Лист надіслано",
       "sentBody": "Введіть код з листа або відкрийте посилання в ньому",
@@ -813,7 +812,12 @@
       "resend": "Надіслати лист ще раз",
       "resendIn": "Надіслати ще раз через {seconds} с",
       "rateLimited": "Новий лист можна надіслати через {seconds} с",
-      "sendError": "Не вдалося надіслати лист. Спробуйте ще раз"
+      "sendError": "Не вдалося надіслати лист. Спробуйте ще раз.",
+      "consentBefore": "Продовжуючи, ви погоджуєтесь з",
+      "consentTerms": "Умовами користування",
+      "consentBetween": " і ",
+      "consentPrivacy": "Політикою конфіденційності",
+      "eyebrow": "Вхід"
     },
     "callback": {
       "signingIn": "Входимо в акаунт…",
@@ -821,8 +825,8 @@
       "unavailable": "Вхід недоступний у цьому перегляді",
       "linkExpired": "Посилання для входу застаріло. Увійдіть ще раз.",
       "noSession": "Не вдалося увійти. Спробуйте ще раз.",
-      "error": "Помилка входу: {detail}",
-      "unexpected": "Щось пішло не так: {detail}"
+      "error": "Не вдалося увійти. Спробуйте ще раз.",
+      "unexpected": "Щось пішло не так. Спробуйте ще раз."
     }
   },
   "publicProfile": {

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
+import { LocalizedLink } from "@/app/components/LocalizedLink";
+import { userError } from "@/lib/userError";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { funnelRef, track } from "@/lib/events/client";
@@ -16,6 +18,8 @@ export default function LoginPage() {
   const t = useT();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
+  // Something@something.domain: the button stays off until then, so «a» never reaches Supabase.
+  const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [oauthBusy, setOauthBusy] = useState<OAuthProvider | null>(null);
@@ -76,7 +80,7 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(userError(error, t(provider === "apple" ? "auth.login.appleError" : "auth.login.googleError")));
       setOauthBusy(null);
       return;
     }
@@ -110,7 +114,7 @@ export default function LoginPage() {
     }
 
     const { error } = await supabase.auth.signInWithOtp({
-      email,
+      email: email.trim(),
       options: { emailRedirectTo: redirectTo.toString() },
     });
 
@@ -157,15 +161,19 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,var(--auth-wash-1),transparent_30%),radial-gradient(circle_at_70%_10%,var(--auth-wash-2),transparent_28%),radial-gradient(circle_at_55%_65%,var(--auth-wash-3),transparent_40%)]" />
 
       <div className="relative flex min-h-screen items-center justify-center px-4 py-10">
-        <div className="w-full max-w-lg rounded-3xl border border-tone-white/10 bg-tone-black/40 p-8 shadow-2xl shadow-tone-black/40 backdrop-blur">
+        <div className="w-full max-w-lg rounded-3xl border border-tone-white/10 bg-tone-black/40 p-6 shadow-2xl sm:p-8 shadow-tone-black/40 backdrop-blur">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
-              <p className="text-sm uppercase tracking-[0.2em] text-accent-200">
-                {t("auth.login.eyebrow")}
-              </p>
-              <h1 className="text-4xl font-semibold text-tone-white">Dreddi knows</h1>
+              {/* The name of the screen, the same size as the «EMAIL» label below. */}
+              <p className="text-xs uppercase tracking-[0.2em] text-accent-200">{t("auth.login.eyebrow")}</p>
+              {/* The brand as on the homepage hero: «Dreddi» in the accent colour, «knows» white. */}
+              {/* Smaller on a phone so it stays on one line beside the logo, as on desktop. */}
+              <h1 className="whitespace-nowrap text-3xl font-semibold text-tone-white sm:text-4xl">
+                <span className="text-accent-300">Dreddi</span> knows
+              </h1>
             </div>
-            <DreddiLogoMark className="h-12 w-12 drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
+            {/* On the narrowest screens the title takes the whole row; the header already shows the logo. */}
+            <DreddiLogoMark className="h-12 w-12 shrink-0 max-[359px]:hidden drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
           </div>
 
           <div className="mt-6 space-y-4">
@@ -174,6 +182,11 @@ export default function LoginPage() {
                 {t("auth.login.emailLabel")}
               </span>
               <input
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 className="block w-full rounded-xl border border-tone-white/10 bg-tone-white/5 px-4 py-3 text-tone-white outline-none transition focus:border-accent-300/60 focus:ring-2 focus:ring-accent-400/40"
                 placeholder={t("auth.login.emailPlaceholder")}
                 value={email}
@@ -191,7 +204,7 @@ export default function LoginPage() {
             {!sent && (
             <button
               onClick={sendMagicLink}
-              disabled={busy || !email || oauthBusy !== null || resendIn > 0}
+              disabled={busy || !emailLooksValid || oauthBusy !== null || resendIn > 0}
               className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:bg-emerald-300 hover:shadow-accent-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60"
             >
               {busy ? t("auth.login.sending") : t("auth.login.sendLink")}
@@ -284,6 +297,11 @@ export default function LoginPage() {
               </div>
             )}
 
+            {/* Right under the button that caused it, not below the Google and Apple buttons. */}
+            {error && <div className="text-sm text-danger-400">{error}</div>}
+            {rateLimited && resendIn > 0 && (
+              <div className="text-sm text-danger-400">{t("auth.login.rateLimited", { seconds: resendIn })}</div>
+            )}
             <div className="flex items-center gap-2 text-xs text-accent-200/80">
               <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
               <span>{t("auth.login.secure")}</span>
@@ -347,10 +365,20 @@ export default function LoginPage() {
                 : t("auth.login.appleCta")}
             </button>
 
-            {error && <div className="text-sm text-danger-400">{error}</div>}
-            {rateLimited && resendIn > 0 && (
-              <div className="text-sm text-danger-400">{t("auth.login.rateLimited", { seconds: resendIn })}</div>
-            )}
+
+            {/* Signing in also signs up, so this is where a new person agrees to the terms and privacy policy. */}
+            <p className="pt-2 text-center text-xs leading-relaxed text-tone-400">
+              {/* The links never break inside: both on the second line, or one per line on a narrow phone. */}
+              {t("auth.login.consentBefore")}
+              <br />
+              <LocalizedLink href="/terms" className="whitespace-nowrap underline underline-offset-2 transition hover:text-accent-200">
+                {t("auth.login.consentTerms")}
+              </LocalizedLink>
+              {t("auth.login.consentBetween")}
+              <LocalizedLink href="/privacy" className="whitespace-nowrap underline underline-offset-2 transition hover:text-accent-200">
+                {t("auth.login.consentPrivacy")}
+              </LocalizedLink>
+            </p>
 
           </div>
         </div>

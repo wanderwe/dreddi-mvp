@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { supabaseOptional as supabase } from "@/lib/supabaseClient";
@@ -22,6 +23,10 @@ type CallbackMessage = { key: "signingIn" | "unavailable" | "linkExpired" | "noS
 export default function AuthCallbackPage() {
   const t = useT();
   const [msg, setMsg] = useState<CallbackMessage>({ key: "signingIn" });
+  // The raw Supabase text (English, technical) goes to the console, never on screen.
+  useEffect(() => {
+    if (msg.detail) console.error("[dreddi] sign-in", msg.detail);
+  }, [msg]);
 
   useEffect(() => {
     (async () => {
@@ -135,9 +140,21 @@ export default function AuthCallbackPage() {
       <div className="relative flex min-h-[calc(100dvh-77px)] items-center justify-center px-6">
         <div className="glass-panel w-full max-w-xl rounded-3xl border-tone-white/10 p-8 text-center">
           <DreddiLogoMark className="mx-auto mb-4 h-12 w-12 drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
-          <h1 className="text-3xl font-semibold text-tone-white">Dreddi knows</h1>
-          <p className="mt-2 text-balance text-tone-300">{t(`auth.callback.${msg.key}`, { detail: msg.detail ?? "" })}</p>
-          <div className="mt-4 text-sm text-accent-200">{t("auth.callback.securing")}</div>
+          <h1 className="text-3xl font-semibold text-tone-white">
+            <span className="text-accent-300">Dreddi</span> knows
+          </h1>
+          <p className="mt-2 text-balance text-tone-300">{t(`auth.callback.${msg.key}`)}</p>
+          {/* «Securing the session» only while it is; after a failure, the way back to sign-in instead. */}
+          {msg.key === "signingIn" ? (
+            <div className="mt-4 text-sm text-accent-200">{t("auth.callback.securing")}</div>
+          ) : (
+            <LocalizedLink
+              href="/login"
+              className="mt-5 inline-flex rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+            >
+              {t("auth.login.signInCta")}
+            </LocalizedLink>
+          )}
         </div>
       </div>
     </main>
