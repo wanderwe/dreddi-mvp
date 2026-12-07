@@ -85,7 +85,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "Легкий трекер домовленостей",
       headline: "Пообіцяв? Dreddi знає",
-      description: "Свідок і суддя, якого завжди бракувало.\nДредді пам'ятає ваші обіцянки, нагадає вчасно і чесно розсудить, хто правий.",
+      description: "Свідок і суддя, якого завжди бракувало.\nДредді пам'ятає кожну обіцянку, нагадає вчасно і чесно розсудить, хто правий.",
       socialLabel: "Більше історій з життя",
       whyLink: "Чому Dreddi →"
     },
@@ -179,7 +179,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "A lightweight deal tracker",
       headline: "Promised? Dreddi knows",
-      description: "The witness and judge you always needed.\nDreddi remembers your promises, sends reminders on time and fairly decides who's right.",
+      description: "The witness and judge you never had.\nDreddi remembers every promise, sends reminders on time and fairly decides who's right.",
       socialLabel: "More real-life stories",
       whyLink: "Why Dreddi →"
     },
