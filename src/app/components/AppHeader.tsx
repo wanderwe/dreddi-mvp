@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { useEffect, useState } from "react";
-import { UsersRound } from "lucide-react";
+import { UserRound, UsersRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { extractLocaleFromPathname, localizePath } from "@/lib/i18n/routing";
 import { DreddiLogo } from "@/app/components/DreddiLogo";
@@ -269,14 +269,19 @@ export function AppHeader() {
               <div className="flex items-center gap-2 md:hidden">
                 <ThemeSwitcher />
                 <LocaleSwitcher />
-                {/* Signed out, a menu would hold only this one button: show it right here. */}
+                {/* Signed out, a menu would hold only this one button: show it right here, as a round icon
+                    like its neighbours (2026-12-07: the text button crowded a phone's header), green so it
+                    still reads as the way in. */}
                 {showSignIn && (
-                  <Link
-                    href={signInHref}
-                    className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-xl bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70"
-                  >
-                    {t("auth.login.signInCta")}
-                  </Link>
+                  <Tooltip label={t("auth.login.signInCta")} placement="bottom">
+                    <Link
+                      href={signInHref}
+                      aria-label={t("auth.login.signInCta")}
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-emerald-400 text-slate-950 shadow-lg shadow-accent-500/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70"
+                    >
+                      <UserRound className="h-5 w-5" aria-hidden />
+                    </Link>
+                  </Tooltip>
                 )}
               </div>
             </>
