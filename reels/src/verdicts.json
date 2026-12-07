@@ -116,7 +116,8 @@
       "share_text": "За Merriam-Webster хот-дог у розрізаній булочці є сендвічем. Перемога Максима за визначенням словника.",
       "suggest_mediation": false,
       "injection_attempt": false
-    }
+    },
+    "femaleB": true
   },
   "plane-seat-uk": {
     "id": "plane-seat-uk",
@@ -141,6 +142,37 @@
       "share_text": "Відкинути спинку можна, але з повагою до сусіда позаду. На зльоті й посадці її треба повернути вертикально. Обидва по-своєму праві.",
       "suggest_mediation": false,
       "injection_attempt": false
-    }
+    },
+    "femaleB": true
+  },
+  "great-wall-uk": {
+    "id": "great-wall-uk",
+    "lang": "uk",
+    "question": "Чи видно Велику китайську стіну з космосу неозброєним оком?",
+    "nicknameA": "Тарас",
+    "nicknameB": "Соня",
+    "positionA": "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
+    "positionB": "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "B",
+      "short_answer": "Ні, Велику китайську стіну не видно з космосу неозброєним оком, її можна лише сфотографувати з телеоб'єктивом",
+      "explanation": "Астронавти, зокрема перший китайський космонавт Ян Лівей у 2003 році, заявляли, що стіни не бачили з орбіти неозброєним оком. Стіна дуже вузька, приблизно в десять разів вужча за те, що може розрізнити людське око з низької орбіти, а її колір майже не відрізняється від навколишнього ґрунту. Фото з МКС роблять за допомогою телеоб'єктива. Твердження, що це єдина рукотворна споруда, видна з космосу, також хибне, бо навіть більші споруди без оптики не видно.",
+      "nuance": "Тарас має рацію в тому, що стіну можна знайти на знімках з космосу, тож вона не є суцільною вигадкою. Помилка лише в тому, що її не видно оком, і в тому, що вона єдина така споруда.",
+      "sources": [
+        {
+          "title": "Can you really see the Great Wall of China from space? (Sky at Night Magazine)",
+          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+        },
+        {
+          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
+        }
+      ],
+      "share_text": "Велика китайська стіна з космосу неозброєним оком не видна. Її можна знайти лише на знімках з телеоб'єктивом. Соня має рацію",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    },
+    "femaleB": true
   }
 }

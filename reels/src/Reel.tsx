@@ -43,7 +43,7 @@ const TEXT = {
   en: {
     whosRight: "Who's right?",
     checking: "Dreddi is reaching a verdict",
-    right: (name: string) => `${name} is right`,
+    right: (name: string, _female?: boolean) => `${name} is right`,
     both: "Both have a point",
     neither: "Neither is right",
     undecidable: "No single right answer",
@@ -53,7 +53,7 @@ const TEXT = {
   uk: {
     whosRight: "Хто правий?",
     checking: "Дредді виносить вердикт",
-    right: (name: string) => `${name} правий`,
+    right: (name: string, female?: boolean) => `${name} ${female ? "права" : "правий"}`,
     both: "Обидва мають рацію",
     neither: "Ніхто не правий",
     undecidable: "Однозначної відповіді немає",
@@ -65,8 +65,8 @@ const TEXT = {
 const verdictLabel = (p: ReelProps) => {
   const t = TEXT[p.lang ?? "en"];
   return {
-    A: t.right(p.nicknameA),
-    B: t.right(p.nicknameB),
+    A: t.right(p.nicknameA, p.femaleA),
+    B: t.right(p.nicknameB, p.femaleB),
     both: t.both,
     neither: t.neither,
     undecidable: t.undecidable,

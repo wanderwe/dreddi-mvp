@@ -8,6 +8,9 @@ export type ReelDispute = {
   nicknameB: string;
   positionA: string;
   positionB: string;
+  // Ukrainian past forms and «правий/права» follow gender, which a name does not tell: set it here.
+  femaleA?: boolean;
+  femaleB?: boolean;
 };
 
 export const DISPUTES: ReelDispute[] = [
@@ -49,6 +52,7 @@ export const DISPUTES: ReelDispute[] = [
     question: "Хот-дог це сендвіч?",
     nicknameA: "Максим",
     nicknameB: "Оля",
+    femaleB: true,
     positionA: "М'ясо всередині хліба. Це буквально і є сендвіч.",
     positionB: "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
   },
@@ -58,7 +62,18 @@ export const DISPUTES: ReelDispute[] = [
     question: "Чи неввічливо відкидати спинку крісла в літаку?",
     nicknameA: "Андрій",
     nicknameB: "Катя",
+    femaleB: true,
     positionA: "Я заплатив за місце. Кнопка там не просто так, тож я можу нею користуватися.",
     positionB: "На короткому рейсі, поки я їм? Хоча б спитай того, хто сидить позаду.",
+  },
+  {
+    id: "great-wall-uk",
+    lang: "uk",
+    question: "Чи видно Велику китайську стіну з космосу неозброєним оком?",
+    nicknameA: "Тарас",
+    nicknameB: "Соня",
+    femaleB: true,
+    positionA: "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
+    positionB: "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
   },
 ];
