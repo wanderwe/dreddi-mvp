@@ -228,6 +228,8 @@ Private agreements:
 
 ## Notifications
 
+Deadline reminders (what, to whom, when, in what words): `docs/deadline-reminders.md`.
+
 ### Notification principles
 
 Notifications must:

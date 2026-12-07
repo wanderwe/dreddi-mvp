@@ -1,5 +1,8 @@
 # Notifications v0 (as-built) — audit
 
+> Outdated for deadline reminders since 2026-12-07: see `deadline-reminders.md`. Push and email
+> delivery also exist now.
+
 > Scope: in-app notifications only (no email/SMS/push). This documents what exists **today**, how it works, and where it fails. It is not a redesign.
 
 ## TL;DR
