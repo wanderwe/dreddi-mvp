@@ -663,8 +663,8 @@
       },
       "promiseKind": {
         "self": "To myself",
-        "me": "I promise someone",
-        "other": "Someone promises me"
+        "me": "Me to someone",
+        "other": "Someone to me"
       }
     },
     "actionQueue": {
