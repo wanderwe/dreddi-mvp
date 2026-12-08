@@ -41,16 +41,18 @@ export function VerdictCard({
           <Scale className="h-3.5 w-3.5" aria-hidden />
           {t("decide.verdict.title")}
         </p>
-        <p className="inline-flex items-center gap-2 rounded-full bg-amber-300/20 px-3 py-1 text-sm font-bold text-tone-white">
-          {trophy && <Trophy className="h-4 w-4 text-amber-400" aria-hidden />}
-          {title}
-        </p>
+        {/* Right under «Вердикт Дредді», which it qualifies; below the winner it split two lines of the
+            same width. */}
         {oneSided && (
           <p className="flex items-center gap-1.5 text-xs font-semibold text-tone-300">
             <UserRound className="h-3.5 w-3.5" aria-hidden />
             {t("decide.solo.badge")}
           </p>
         )}
+        <p className="inline-flex items-center gap-2 rounded-full bg-amber-300/20 px-3 py-1 text-sm font-bold text-tone-white">
+          {trophy && <Trophy className="h-4 w-4 text-amber-400" aria-hidden />}
+          {title}
+        </p>
       </div>
       <p className="relative text-2xl font-semibold leading-snug text-tone-white sm:text-3xl">{verdict.short_answer}</p>
       <p className="whitespace-pre-wrap text-sm leading-relaxed text-tone-200">{verdict.explanation}</p>

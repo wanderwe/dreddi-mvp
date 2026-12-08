@@ -1614,7 +1614,7 @@
       "duo": "Two of us",
       "solo": "Just me",
       "label": "Who's arguing",
-      "chat": "The whole chat",
+      "chat": "Group chat",
       "chatHint": "Drop the link in a chat, everyone picks a position, Dreddi decides"
     },
     "group": {
@@ -1675,7 +1675,7 @@
       "positionPlaceholder": "What the other side says and why",
       "create": "Decide",
       "badge": "Based on one side's account",
-      "disagree": "Disagree? Tell your side"
+      "disagree": "Disagree?"
     }
   },
   "install": {

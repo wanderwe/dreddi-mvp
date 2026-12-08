@@ -49,11 +49,7 @@ export function ShareVerdict({
       <a
         href={localizePath(oneSided ? `/decide/new?q=${encodeURIComponent(question)}` : "/decide/new", locale)}
         onClick={() => track("dispute_card_start_own", slug)}
-        // «Не згоден? Виклади свою версію» is long for a phone: it may take two lines instead of pushing
-        // the share button off the screen.
-        className={`${primaryButtonClass} min-w-0 flex-1 sm:flex-none ${
-          oneSided ? "min-h-[42px] py-2 text-center leading-tight" : "h-[42px] whitespace-nowrap py-0"
-        }`}
+        className={`${primaryButtonClass} h-[42px] flex-1 whitespace-nowrap py-0 sm:flex-none`}
       >
         <Swords className="h-4 w-4" aria-hidden />
         {oneSided ? t("decide.solo.disagree") : t("decide.join.startOwn")}
