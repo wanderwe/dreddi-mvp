@@ -14,6 +14,7 @@ const EMAIL_ELIGIBLE_TYPES = new Set<NotificationType>([
   "dispute_verdict",
   "dispute_reply",
   "reminder_due_week",
+  "reminder_halfway",
   "reminder_due_24h",
   "deadline_passed",
   "deadline_passed_3d",
@@ -49,6 +50,7 @@ type EmailPayload = {
 // Deadline reminders: the letter repeats the notification itself (already in the reader's language),
 // with the promise named in the subject.
 const LOCALIZED_REMINDER_TYPES = new Set<NotificationType>([
+  "reminder_halfway",
   "reminder_due_week",
   "reminder_due_24h",
   "deadline_passed",

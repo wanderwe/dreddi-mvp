@@ -47,6 +47,16 @@ describe("deadline reminders schedule", () => {
     assert.deepEqual(types(short, at(-6 * DAY)), []);
   });
 
+  it("reminds halfway through a promise longer than a month, once its window comes", () => {
+    // Created 90 days before the deadline: halfway is 45 days before it.
+    const long = twoSided({ created_at: new Date(DUE.getTime() - 90 * DAY).toISOString() });
+    assert.deepEqual(types(long, at(-46 * DAY)), []);
+    assert.deepEqual(types(long, at(-44 * DAY)), ["A:reminder_halfway"]);
+    assert.deepEqual(types(long, at(-40 * DAY)), []);
+    // 30 days or shorter: only the week and the day.
+    assert.deepEqual(types(twoSided(), at(-15 * DAY)), []);
+  });
+
   it("reminds a day ahead, or 2 hours ahead when made less than a day before", () => {
     assert.deepEqual(types(twoSided(), at(-20 * HOUR)), ["A:reminder_due_24h"]);
     const lastMinute = twoSided({ created_at: new Date(DUE.getTime() - 10 * HOUR).toISOString() });

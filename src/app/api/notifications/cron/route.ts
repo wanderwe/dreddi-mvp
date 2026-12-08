@@ -3,7 +3,6 @@ import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { notifyAgreementWatchers } from "@/lib/notifications/watchers";
 import { buildCtaUrl, createNotification, mapPriorityForType } from "@/lib/notifications/service";
 import {
-  LOOKAHEAD as DEADLINE_LOOKAHEAD,
   LOOKBACK as DEADLINE_LOOKBACK,
   planDeadlineReminders,
   type DeadlineReminderPromise,
@@ -142,15 +141,14 @@ const runCron = async (req: Request) => {
       inviteIgnoreTimeoutMs !== null ? new Date(now.getTime() - inviteIgnoreTimeoutMs).toISOString() : null;
     const triggeredTypes = new Set<string>();
 
-    // Deadline reminders: every active promise with a deadline in the window around now.
+    // Deadline reminders: every active promise with a deadline from a week ago on.
     const { data: deadlineRows, error: deadlineFetchError } = await admin
       .from("promises")
       .select(
         "id,title,status,due_at,created_at,creator_id,counterparty_id,counterparty_accepted_at,accepted_at,invite_status,expires_at,promisor_id,promisee_id,condition_text,condition_met_at,activated_without_counterparty"
       )
       .eq("status", "active")
-      .gte("due_at", new Date(now.getTime() - DEADLINE_LOOKBACK).toISOString())
-      .lte("due_at", new Date(now.getTime() + DEADLINE_LOOKAHEAD).toISOString());
+      .gte("due_at", new Date(now.getTime() - DEADLINE_LOOKBACK).toISOString());
 
     if (deadlineFetchError) {
       response.errors.push("deadline_fetch_failed");

@@ -9,7 +9,8 @@ Supersedes the reminder parts of `notifications-as-built.md` and `reminder-syste
 
 | To whom | When | Type | Title (uk / en) |
 |---|---|---|---|
-| The one who promised (also a promise to oneself) | a week before, only if the promise is longer than two weeks | `reminder_due_week` | До дедлайну тиждень / One week left |
+| The one who promised (also a promise to oneself) | halfway through, only if the promise is longer than a month (since 2026-12-08) | `reminder_halfway` | Пройшла половина строку / Halfway there |
+| | a week before, only if the promise is longer than two weeks | `reminder_due_week` | До дедлайну тиждень / One week left |
 | | a day before; 2 hours before if the promise was made less than a day ahead | `reminder_due_24h` | До дедлайну менше доби / Due in less than a day |
 | | at the deadline | `deadline_passed` | Дедлайн минув / Deadline passed |
 | | 3 days after | `deadline_passed_3d` | Обіцянка досі відкрита / Still open |
@@ -60,14 +61,15 @@ The person's «deadline reminders» setting turns all of these off.
 ## How it runs
 
 - `/api/notifications/cron`, called by cron-job.org every few minutes. It reads active promises with a
-  deadline from 8 days ago to 7 days ahead and asks `planDeadlineReminders` (pure, in
+  deadline from 8 days ago on, with no end (a long promise's halfway point comes months ahead) and asks `planDeadlineReminders` (pure, in
   `src/lib/notifications/deadlineReminders.ts`) what is due now.
 - Each step has a window with an end. If the cron was down, only the latest step goes, and promises
   long past their deadline stay quiet.
 - Each step goes once: the dedupe key holds the step, the person and the deadline
   (`reminder_overdue_3:{promise}:{user}:{deadline}`), so a moved deadline starts the schedule over.
 - Tests: `tests/reminder-behavior.test.ts`.
-- Migration `20261207120000_deadline_reminders.sql`: the new types, and the email log columns.
+- Migrations `20261207120000_deadline_reminders.sql` (the new types, and the email log columns) and
+  `20261208120000_reminder_halfway.sql`.
 
 ## Email log
 

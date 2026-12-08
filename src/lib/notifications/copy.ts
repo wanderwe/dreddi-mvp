@@ -99,6 +99,11 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     // Deadline reminders name the promise ({title}); a date is left out, since the server does not
     // know the reader's time zone.
+    reminder_halfway: {
+      title: "Halfway there",
+      body: "Half the time for “{title}” has passed. How's it going?",
+      ctaLabel: "Open promise",
+    },
     reminder_due_week: {
       title: "One week left",
       body: "“{title}” is due in a week",
@@ -310,6 +315,11 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
       title: "Нове оновлення угоди",
       body: "Інша сторона додала оновлення до цієї угоди",
       ctaLabel: "Відкрити",
+    },
+    reminder_halfway: {
+      title: "Пройшла половина строку",
+      body: "Обіцянка «{title}»: половина часу позаду. Як просувається?",
+      ctaLabel: "Відкрити обіцянку",
     },
     reminder_due_week: {
       title: "До дедлайну тиждень",

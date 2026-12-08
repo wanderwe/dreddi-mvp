@@ -6,6 +6,8 @@ import type { NotificationRole, NotificationType } from "@/lib/notifications/typ
 // and the dedupe keys make each reminder go once (decided 2026-12-07):
 //
 // to the one who promised (also a promise to oneself)
+//   - halfway through, if the promise is longer than a month (added 2026-12-08: a week before is too
+//     late to lose 5 kg by March);
 //   - a week before, if the promise is longer than two weeks;
 //   - a day before; 2 hours before for a promise made less than a day ahead;
 //   - at the deadline, 3 days after and 7 days after (the last), then silence;
@@ -43,9 +45,11 @@ export type PlannedDeadlineReminder = {
   dedupeKey: string;
 };
 
-// The cron looks at promises with a deadline in this range around now.
-export const LOOKAHEAD = 7 * DAY;
+// The cron looks at active promises with a deadline from LOOKBACK ago on (no end: the halfway point of a
+// long promise comes months before its deadline).
 export const LOOKBACK = 8 * DAY;
+// Each step's window: missed by more than this (the cron was down), it is skipped.
+const HALFWAY_WINDOW = 3 * DAY;
 
 const OVERDUE_STEPS: { from: number; to: number; type: NotificationType; step: string }[] = [
   { from: 0, to: 3 * DAY, type: "deadline_passed", step: "0" },
@@ -85,6 +89,10 @@ export const planDeadlineReminders = (
   if (isPromiseAccepted(promise)) {
     const executorId = resolveExecutorId(promise);
 
+    const halfway = created + (due - created) / 2;
+    if (due - created > 30 * DAY && t >= halfway && t < halfway + HALFWAY_WINDOW && untilDue > 7 * DAY) {
+      add(executorId, "reminder_halfway", "reminder_halfway");
+    }
     if (due - created > 14 * DAY && untilDue <= 7 * DAY && untilDue > DAY) {
       add(executorId, "reminder_due_week", "reminder_due_week");
     }

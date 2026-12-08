@@ -8,6 +8,7 @@ export type NotificationType =
   | "marked_completed"
   | "confirmed"
   | "disputed"
+  | "reminder_halfway"
   | "reminder_due_week"
   | "reminder_due_24h"
   | "deadline_passed"
