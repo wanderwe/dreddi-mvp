@@ -172,17 +172,6 @@ export function useLoginHref(extraQuery = "") {
   return localizeLoginPath(`${pathname}${extraQuery}`, locale);
 }
 
-// The nickname an anonymous side would get, picked in the browser (after mount, so the server render
-// matches) and rerollable before sending.
-export function useDraftNickname() {
-  const locale = useLocale();
-  const lang = locale === "en" ? "en" : "uk";
-  const [nickname, setNickname] = useState<string | null>(null);
-  useEffect(() => setNickname(randomNickname(lang)), [lang]);
-  const reroll = useCallback(() => setNickname((current) => randomNickname(lang, current ?? undefined)), [lang]);
-  return { nickname, reroll };
-}
-
 // What a side typed survives a trip to the sign-in page and back, and only that: it is stashed when
 // they go to sign in and taken back once on return, so a new dispute never opens with an old question.
 // A copy goes to signInStash too, for a magic link that opens in a new tab.
@@ -209,27 +198,6 @@ export function useDraft<T extends Record<string, string>>(key: string, initial:
     }
   }, [storageKey, draft]);
   return { draft, update, stash };
-}
-
-export function NicknameTag({ nickname, onReroll }: { nickname: string | null; onReroll?: () => void }) {
-  const t = useT();
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <span>{nickname ? t("decide.youAs", { nickname }) : t("decide.you")}</span>
-      {nickname && onReroll && (
-        <Tooltip label={t("decide.anotherNickname")} placement="top">
-          <button
-            type="button"
-            onClick={onReroll}
-            aria-label={t("decide.anotherNickname")}
-            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-tone-400 transition hover:bg-tone-white/10 hover:text-accent-200"
-          >
-            <Dices className="h-3.5 w-3.5" aria-hidden />
-          </button>
-        </Tooltip>
-      )}
-    </span>
-  );
 }
 
 // The name a side goes by in a dispute (2026-12-07): the person may type any, up to LIMITS.name. It

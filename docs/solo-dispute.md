@@ -18,7 +18,8 @@ back as an extra path, not a replacement, made honest by the label and the «Dis
   (guest); the dice gives another nickname, the person icon brings the profile name back, and an
   emptied field becomes a random nickname. The opponent's starts empty («Ім'я опонента», with its own
   dice) and becomes «Опонент» / «Opponent» if left so. No «how to show you» step in this tab. The same
-  name field is used in «Удвох», for both sides (since 2026-12-07; before, a guest got a random nickname
+  name field is used in «Удвох», for both sides, and in «Весь чат» for whoever takes a side (a name already
+  taken in that chat gives way to a random nickname) (since 2026-12-07; before, a guest got a random nickname
   it could only reroll, and a signed-in side always went by the profile name).
 - No stake: nobody would owe it.
 - «Розсудити» / «Decide». The verdict comes in about 20 seconds.

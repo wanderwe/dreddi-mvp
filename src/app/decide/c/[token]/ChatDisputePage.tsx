@@ -11,7 +11,7 @@ import { CHAT_LIMITS, type ChatPosition, type ChatView } from "@/lib/chatDispute
 import { VerdictCard } from "../../VerdictCard";
 import {
   CopyField,
-  NicknameTag,
+  NameField,
   PageShell,
   ShareButton,
   SkeletonRows,
@@ -21,7 +21,8 @@ import {
   inputClass,
   primaryButtonClass,
   secondaryButtonClass,
-  useDraftNickname,
+  useSideName,
+  useSignedIn,
   useErrorText,
   CharCount,
   tooLong,
@@ -36,7 +37,8 @@ export default function ChatDisputePage() {
   const errorText = useErrorText();
   const params = useParams<{ token: string }>();
   const token = params?.token ?? "";
-  const { nickname, reroll } = useDraftNickname();
+  const signedIn = useSignedIn();
+  const side = useSideName(signedIn);
   const [view, setView] = useState<ChatView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -155,7 +157,7 @@ export default function ChatDisputePage() {
   const takeSide = async (position: ChatPosition) => {
     if (busy || view.mine?.position === position) return;
     const switching = Boolean(view.mine);
-    const ok = await act({ action: "side", position, nickname });
+    const ok = await act({ action: "side", position, nickname: side.name });
     if (ok) {
       track("chat_dispute_side", token);
       // The argument was for the other side: it is gone, and the field starts empty.
@@ -287,8 +289,15 @@ export default function ChatDisputePage() {
           </section>
 
           {!view.mine && (
-            <p className="text-xs font-semibold text-tone-400">
-              <NicknameTag nickname={nickname} onReroll={reroll} />
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-tone-400">
+              <span>{t("decide.you")} ·</span>
+              <NameField
+                value={side.name}
+                onChange={side.change}
+                onReroll={side.reroll}
+                onRestore={side.restore}
+                placeholder={t("decide.solo.myNamePlaceholder")}
+              />
             </p>
           )}
 

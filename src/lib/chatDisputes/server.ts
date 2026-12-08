@@ -5,7 +5,7 @@ import { askChatVerdict } from "@/lib/ai/askChatVerdict";
 import { checkDisputeAllowance } from "@/lib/billing/server";
 import { checkAiBudget, recordAiUsage } from "@/lib/ai/budget";
 import type { QuickLang } from "@/lib/ai/quickVerdict";
-import { LIMITS, isRandomNickname, maskNames, randomNickname, textLang } from "@/lib/quickDisputes/state";
+import { LIMITS, maskNames, randomNickname, textLang } from "@/lib/quickDisputes/state";
 import type { Identity } from "@/lib/quickDisputes/server";
 import {
   CHAT_LIMITS,
@@ -22,7 +22,8 @@ import {
 } from "./state";
 
 // Server only: «Хто правий?» for a chat in the database. Only the service role touches these tables.
-// Anyone with the link is a participant; everyone appears under a random nickname, never a profile name.
+// Anyone with the link is a participant, under the name they typed (the page starts it as their profile
+// name or a random nickname, since 2026-12-08), or a random nickname.
 
 export const DISPUTE_COLUMNS =
   "id,created_at,lang,question,position_1,position_2,status,token,closes_at,closed_at,creator_user_id,creator_secret_hash,verdict,decided_at,source,tg_chat_id,tg_message_id,tg_creator_name,tg_shown_count";
@@ -167,7 +168,9 @@ export async function actOnChat(token: string, identity: Identity, body: ChatAct
       const fromIp = identity.ipHash ? sides.filter((side) => side.ip_hash === identity.ipHash).length : 0;
       if (fromIp >= CHAT_LIMITS.sidesPerIp) throw new JudgeError("daily_limit", 429);
       const taken = sides.map((side) => side.nickname);
-      let nickname = isRandomNickname(dispute.lang, body.nickname) && !taken.includes(body.nickname) ? body.nickname : "";
+      const typed = typeof body.nickname === "string" ? body.nickname.trim().replace(/\s+/g, " ").slice(0, LIMITS.name) : "";
+      // Two people under one name would read as one: a name already here gives way to a random one.
+      let nickname = typed && !taken.some((name) => name.toLowerCase() === typed.toLowerCase()) ? typed : "";
       for (let i = 0; !nickname && i < 20; i++) {
         const candidate = randomNickname(dispute.lang);
         if (!taken.includes(candidate)) nickname = candidate;
