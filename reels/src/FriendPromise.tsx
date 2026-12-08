@@ -1,10 +1,11 @@
-import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, clamp, fade, fontFamily, Label, typed } from "./Reel";
 import type { FriendPromiseReel } from "./promises";
 
 // A 27-second vertical video about a promise between two people, in the style of SelfPromise.tsx:
 // his «I'll pay you back» sinks in the chat, I put it on Dreddi and he accepts, Dreddi reminds him the day before,
-// he marks it done and I confirm, then dreddi.com. The other side confirms, not Dreddi.
+// he marks it done and I confirm (or, with outcomeCheck, Dreddi asks me at the deadline and I confirm), then
+// dreddi.com. The other side confirms, not Dreddi. A group chat (chatTitle) shows its name and who wrote what.
 // Same safe zones as Reel.tsx: clear of the top 220px, the bottom 300px and the right 140px.
 
 const T = { promise: 8, noise: 80, sink: 160, card: 200, link: 245, accepted: 290, remind: 370, report: 480, reply: 558, kept: 625, cta: 720 };
@@ -73,10 +74,19 @@ export const FriendPromise = (p: FriendPromiseReel) => {
 
       {/* His promise in the chat, buried by what comes after */}
       <AbsoluteFill style={{ opacity: chat }}>
+        {p.chatTitle && (
+          <div style={{ position: "absolute", top: 220, left: 80, right: 140, display: "flex", alignItems: "center", gap: 24, paddingBottom: 24, borderBottom: `3px solid ${C.line}` }}>
+            <div style={{ width: 88, height: 88, borderRadius: 44, background: C.card, border: `3px solid ${C.line}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 48 }}>👥</div>
+            <div>
+              <div style={{ fontSize: 46, fontWeight: 800 }}>{p.chatTitle}</div>
+              <div style={{ fontSize: 34, color: C.muted }}>{p.chatMembers}</div>
+            </div>
+          </div>
+        )}
         <div
           style={{
             position: "absolute",
-            top: 220,
+            top: p.chatTitle ? 360 : 220,
             bottom: 320,
             left: 80,
             right: 140,
@@ -87,9 +97,9 @@ export const FriendPromise = (p: FriendPromiseReel) => {
             gap: 24,
           }}
         >
-          <ChatBubble text={p.chatPromise} enter={pop(T.promise)} highlight />
+          <ChatBubble text={p.chatPromise} from={p.chatTitle ? p.friend : undefined} enter={pop(T.promise)} highlight />
           {p.chatNoise.map((m, i) =>
-            frame >= T.noise + i * 12 ? <ChatBubble key={i} me={m.me} text={m.text} image={m.image} enter={pop(T.noise + i * 12)} /> : null,
+            frame >= T.noise + i * 12 ? <ChatBubble key={i} me={m.me} from={m.from} text={m.text} image={m.image} enter={pop(T.noise + i * 12)} /> : null,
           )}
         </div>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: "0 140px 120px 80px", opacity: sink }}>
@@ -208,7 +218,29 @@ export const FriendPromise = (p: FriendPromiseReel) => {
       <AbsoluteFill style={{ opacity: done, padding: "220px 140px 320px 80px", gap: 40, justifyContent: "center" }}>
         <Label color={C.accent}>{p.deadline}</Label>
         <Bubble who={p.friend} color={C.b} text={typed(p.report, frame, T.report + 12)} full={p.report} enter={pop(T.report)} />
-        <Bubble who={t.me} color={C.a} text={typed(p.reply, frame, T.reply + 12)} full={p.reply} enter={pop(T.reply)} />
+        {p.outcomeCheck ? (
+          <>
+            {/* At the deadline Dreddi asks me, and I confirm on the promise page */}
+            <Notice app={t.app} now={t.now} title={p.outcomeCheck.title} body={p.outcomeCheck.body} enter={pop(T.reply)} />
+            <div
+              style={{
+                alignSelf: "flex-start",
+                fontSize: 46,
+                fontWeight: 800,
+                color: C.bg,
+                background: C.accent,
+                padding: "22px 44px",
+                borderRadius: 28,
+                opacity: pop(T.reply + 20),
+                transform: `scale(${frame >= T.kept - 14 && frame < T.kept - 4 ? 0.92 : 1})`,
+              }}
+            >
+              {p.outcomeCheck.button}
+            </div>
+          </>
+        ) : (
+          <Bubble who={t.me} color={C.a} text={typed(p.reply, frame, T.reply + 12)} full={p.reply} enter={pop(T.reply)} />
+        )}
         <div style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 20, opacity: pop(T.kept), transform: `scale(${0.5 + 0.5 * pop(T.kept)})`, transformOrigin: "left center" }}>
           <CheckMark size={130} />
           <div>
@@ -252,7 +284,7 @@ const Sounds = ({ noise }: { noise: number }) => {
   );
 };
 
-const ChatBubble = (props: { text?: string; image?: boolean; me?: boolean; enter: number; highlight?: boolean }) => (
+const ChatBubble = (props: { text?: string; from?: string; image?: boolean | string; me?: boolean; enter: number; highlight?: boolean }) => (
   <div
     style={{
       alignSelf: props.me ? "flex-end" : "flex-start",
@@ -269,7 +301,12 @@ const ChatBubble = (props: { text?: string; image?: boolean; me?: boolean; enter
       overflow: "hidden",
     }}
   >
-    {props.image ? (
+    {props.from && !props.me && (
+      <div style={{ fontSize: 34, fontWeight: 700, color: C.b, padding: props.image ? "18px 28px 12px" : 0, marginBottom: props.image ? 0 : 6 }}>{props.from}</div>
+    )}
+    {typeof props.image === "string" ? (
+      <Img src={staticFile(props.image)} style={{ width: 520, height: 360, objectFit: "cover", display: "block" }} />
+    ) : props.image ? (
       <div style={{ width: 520, height: 360, background: `linear-gradient(135deg, #334155, #1e293b)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 120 }}>
         🖼️
       </div>
@@ -318,4 +355,33 @@ const CheckMark = ({ size }: { size: number }) => (
     <circle cx={50} cy={50} r={42} />
     <path d="M30 51 L44 65 L71 37" />
   </svg>
+);
+
+// A phone notification from Dreddi, as in the reminder scene.
+const Notice = (props: { app: string; now: string; title: string; body: string; enter: number }) => (
+  <div
+    style={{
+      background: "#1c2433",
+      borderRadius: 40,
+      padding: "28px 32px",
+      display: "flex",
+      gap: 24,
+      alignItems: "flex-start",
+      boxShadow: "0 30px 80px #0008",
+      opacity: props.enter,
+      transform: `translateY(${(1 - props.enter) * -120}px)`,
+    }}
+  >
+    <div style={{ width: 84, height: 84, borderRadius: 22, background: C.accent, color: C.bg, fontSize: 52, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      D
+    </div>
+    <div style={{ flex: 1 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 34, color: C.muted }}>
+        <span style={{ fontWeight: 800, color: C.text }}>{props.app}</span>
+        <span>{props.now}</span>
+      </div>
+      <div style={{ fontSize: 42, fontWeight: 700, marginTop: 6 }}>{props.title}</div>
+      <div style={{ fontSize: 38, lineHeight: 1.25, marginTop: 4, color: C.text }}>{props.body}</div>
+    </div>
+  </div>
 );
