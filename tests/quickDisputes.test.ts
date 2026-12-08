@@ -10,6 +10,7 @@ import {
   readyForVerdict,
   reviewOutcome,
   stakeOutcome,
+  textLang,
   verdictFinal,
   type DisputeRow,
   type PartyRow,
@@ -246,4 +247,12 @@ test("«Сам за обох»: the judge is told one side wrote both positions,
   assert.equal(view.oneSided, true);
   assert.equal(view.replyOpen, false);
   assert.equal(buildView(decided(), [party("A"), party("B")], "A").oneSided, false);
+});
+
+test("the verdict's language follows the text, not the page", () => {
+  assert.equal(textLang(["Треба менше їсти солодкого", "Так", "Ні"], "en"), "uk");
+  assert.equal(textLang(["Is a hot dog a sandwich?", "Yes", "No"], "uk"), "en");
+  assert.equal(textLang(["Pizza з ананасом?", "Так, це смачно", "Ні"], "en"), "uk");
+  assert.equal(textLang(["42?", "1", "2"], "en"), "en");
+  assert.equal(textLang([null, undefined], "uk"), "uk");
 });

@@ -49,7 +49,7 @@ export const LIMITS = {
   position: 2000,
   rebuttal: 1000,
   stake: 200,
-  // A name a side types for itself (or, in «Сам», for the other side).
+  // A name a side types for itself (or, in «Тільки я», for the other side).
   name: 24,
   // B has this long to come; then the dispute expires.
   inviteDays: 7,
@@ -88,6 +88,18 @@ export function randomNickname(lang: QuickLang, avoid?: string, random: () => nu
     if (name !== avoid) return name;
   }
   return `${adjectives[0]} ${elements[0]}`;
+}
+
+// The language of the verdict: the one people write in, not the page's (2026-12-08: a dispute typed in
+// Ukrainian on the English page got its verdict in English). More Cyrillic letters than Latin means
+// Ukrainian, the other way English; a tie, or no letters, keeps the page's language.
+export function textLang(texts: unknown[], fallback: QuickLang): QuickLang {
+  const text = texts.filter((value): value is string => typeof value === "string").join(" ");
+  const cyrillic = (text.match(/\p{Script=Cyrillic}/gu) ?? []).length;
+  const latin = (text.match(/\p{Script=Latin}/gu) ?? []).length;
+  if (cyrillic > latin) return "uk";
+  if (latin > cyrillic) return "en";
+  return fallback;
 }
 
 // The nickname the page showed an anonymous side before they started: accepted only if it is one we make.

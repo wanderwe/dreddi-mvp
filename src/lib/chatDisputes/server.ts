@@ -5,7 +5,7 @@ import { askChatVerdict } from "@/lib/ai/askChatVerdict";
 import { checkDisputeAllowance } from "@/lib/billing/server";
 import { checkAiBudget, recordAiUsage } from "@/lib/ai/budget";
 import type { QuickLang } from "@/lib/ai/quickVerdict";
-import { LIMITS, isRandomNickname, maskNames, randomNickname } from "@/lib/quickDisputes/state";
+import { LIMITS, isRandomNickname, maskNames, randomNickname, textLang } from "@/lib/quickDisputes/state";
 import type { Identity } from "@/lib/quickDisputes/server";
 import {
   CHAT_LIMITS,
@@ -45,7 +45,8 @@ export async function createChatDispute(
   identity: Identity,
   body: { lang?: unknown; question?: unknown; position1?: unknown; position2?: unknown; close?: unknown }
 ) {
-  const lang: QuickLang = body.lang === "en" ? "en" : "uk";
+  // The verdict's language follows what people wrote (see textLang), not the page's.
+  const lang: QuickLang = textLang([body.question, body.position1, body.position2], body.lang === "en" ? "en" : "uk");
   const question = clean(body.question, CHAT_LIMITS.question);
   const position1 = clean(body.position1, CHAT_LIMITS.position);
   const position2 = clean(body.position2, CHAT_LIMITS.position);

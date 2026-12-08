@@ -14,6 +14,7 @@ import {
   isExpired,
   maskNames,
   randomNickname,
+  textLang,
   readyForReview,
   readyForVerdict,
   rebuttalDone,
@@ -171,7 +172,7 @@ export async function createDispute(
     opponentPosition?: unknown;
   }
 ) {
-  const lang: QuickLang = body.lang === "en" ? "en" : "uk";
+  const lang = textLang([body.question, body.position, body.opponentPosition], body.lang === "en" ? "en" : "uk");
   const question = clean(body.question, LIMITS.question);
   const position = clean(body.position, LIMITS.position);
   const solo = body.solo === true;
