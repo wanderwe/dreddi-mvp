@@ -1,7 +1,7 @@
 "use client";
 
 import { ChoiceToggle } from "@/app/components/ui/ChoiceToggle";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Link2 } from "lucide-react";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
@@ -25,7 +25,8 @@ import {
 
 // «Хто правий?» for a chat: the creator states the situation and the two positions, picks when it closes,
 // and gets the link for the chat. Everyone, the creator too, then takes a side on that page.
-export function ChatForm() {
+// onStart and onSubmit send the page's funnel events for this tab.
+export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit?: () => void } = {}) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
@@ -44,6 +45,10 @@ export function ChatForm() {
     tooLong(draft.position1, CHAT_LIMITS.position) ||
     tooLong(draft.position2, CHAT_LIMITS.position);
   const ready = Boolean(draft.question.trim() && draft.position1.trim() && draft.position2.trim()) && !overLimit;
+  useEffect(() => {
+    if (draft.question.trim() || draft.position1.trim() || draft.position2.trim()) onStart?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.question, draft.position1, draft.position2]);
 
   const create = async () => {
     // An empty field sends nothing: the cursor goes to the first one left to fill.
@@ -51,6 +56,7 @@ export function ChatForm() {
     if (!draft.position1.trim()) return positionRefs[1].current?.focus();
     if (!draft.position2.trim()) return positionRefs[2].current?.focus();
     if (!ready) return;
+    onSubmit?.();
     if (!signedIn && allowance?.limited && allowance.signInRequired) return setAskSignIn(true);
     setBusy(true);
     setError(null);

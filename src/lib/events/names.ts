@@ -15,6 +15,8 @@ export const EVENT_NAMES = [
   "tg_dispute_argument",
   "tg_dispute_verdict",
   // The funnel from a visit to a created dispute or promise (since 2026-12-06): where people stop.
+  // ref «<tab>-<who>» since 2026-12-08: tab duo | solo | chat, who as in funnelRef (e.g. «solo-instagram»).
+  // Before, the ref was only «who», and the chat tab sent no start or submit.
   "dispute_form_open",
   "dispute_form_start",
   "dispute_form_submit",

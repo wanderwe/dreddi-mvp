@@ -72,17 +72,19 @@ export default function NewQuickDisputePage() {
     if (q) update({ question: q.slice(0, LIMITS.question) });
   }, [update]);
 
-  // Funnel events: the form opened, something was typed, «Кинути виклик» pressed. Each once per visit.
+  // Funnel events: a tab opened, something was typed, the button pressed. Each once per visit and tab;
+  // the ref is «<tab>-<who>», e.g. «solo-instagram» or «chat-signed_in» (tabs: duo, solo, chat).
   const funnelSent = useRef(new Set<string>());
-  const funnel = (name: "dispute_form_open" | "dispute_form_start" | "dispute_form_submit") => {
-    if (signedIn === null || funnelSent.current.has(name)) return;
-    funnelSent.current.add(name);
-    track(name, funnelRef(signedIn));
+  const funnel = (name: "dispute_form_open" | "dispute_form_start" | "dispute_form_submit", tab: string = format) => {
+    const key = `${name}:${tab}`;
+    if (signedIn === null || funnelSent.current.has(key)) return;
+    funnelSent.current.add(key);
+    track(name, `${tab}-${funnelRef(signedIn)}`.slice(0, 64));
   };
   useEffect(() => {
     if (signedIn !== null) funnel("dispute_form_open");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signedIn]);
+  }, [signedIn, format]);
   useEffect(() => {
     if (draft.question.trim() || draft.position.trim() || draft.opponentPosition.trim()) funnel("dispute_form_start");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -160,7 +162,7 @@ export default function NewQuickDisputePage() {
       />
 
       {format === "chat" ? (
-        <ChatForm />
+        <ChatForm onStart={() => funnel("dispute_form_start", "chat")} onSubmit={() => funnel("dispute_form_submit", "chat")} />
       ) : (
       <form
         className="space-y-5"
