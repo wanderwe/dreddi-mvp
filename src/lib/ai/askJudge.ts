@@ -21,7 +21,9 @@ import {
 export class JudgeError extends Error {
   constructor(
     message: string,
-    readonly status: number
+    readonly status: number,
+    // Extra fields for the error response, e.g. where an outsider can see the dispute instead.
+    readonly details?: Record<string, unknown>
   ) {
     super(message);
   }

@@ -53,6 +53,7 @@ export default function QuickDisputePage() {
   const loginHref = useLoginHref();
   const [view, setView] = useState<QuickView | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [outsider, setOutsider] = useState(false);
   const [rebuttal, setRebuttal] = useState("");
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
@@ -70,11 +71,17 @@ export default function QuickDisputePage() {
     const res = await decideFetch(`/api/decide/${id}`);
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
-      setError(errorText(body.error));
+      // Not a side: once there is a verdict, the public card shows it (without the positions).
+      if (body.error === "not_a_side" && typeof body.shareSlug === "string") {
+        router.replace(localizePath(`/d/${body.shareSlug}`, locale));
+        return;
+      }
+      setError(body.error === "not_a_side" && body.ongoing ? t("decide.outsider.ongoing") : errorText(body.error));
+      setOutsider(body.error === "not_a_side");
       return;
     }
     setView(body as QuickView);
-  }, [id, errorText]);
+  }, [id, errorText, router, locale, t]);
 
   const act = useCallback(
     async (payload: Record<string, unknown>) => {
@@ -174,6 +181,15 @@ export default function QuickDisputePage() {
         {error ? (
           <div className="space-y-4">
             <p className="text-sm text-tone-300">{error}</p>
+            {/* A side who signed out, or opened the link in another browser, would otherwise only see «start your own». */}
+            {outsider && signedIn === false && (
+              <p className="text-sm text-tone-300">
+                {t("decide.outsider.yours")}{" "}
+                <a href={loginHref} className="font-semibold text-accent-200 underline-offset-4 hover:underline">
+                  {t("decide.signIn")}
+                </a>
+              </p>
+            )}
             <div className={actionRowClass}>
               <a href={localizePath("/decide/new", locale)} className={primaryButtonClass}>
                 <Swords className="h-4 w-4" aria-hidden />

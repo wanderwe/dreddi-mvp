@@ -138,7 +138,7 @@ export default function NewQuickDisputePage() {
     if (solo && !draft.opponentPosition.trim()) return opponentPositionRef.current?.focus();
     if (!ready || signedIn === null) return;
     funnel("dispute_form_submit");
-    // «Тільки я»: the name is already in the form, so nothing to ask; a guest past the free one signs in.
+    // «Лише мене»: the name is already in the form, so nothing to ask; a guest past the free one signs in.
     if (solo) {
       if (signedIn || !signInOnly) void create(side.name);
       else setAskIdentity(true);

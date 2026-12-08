@@ -1553,6 +1553,10 @@
       },
       "newButton": "New dispute"
     },
+    "outsider": {
+      "ongoing": "The dispute is still going, the verdict will appear here",
+      "yours": "Is this your dispute?"
+    },
     "errors": {
       "daily_limit": "You've reached today's dispute limit. Try again tomorrow.",
       "service_limit": "Dreddi has settled too many disputes today. Try again tomorrow.",
@@ -1611,9 +1615,9 @@
       "remove": "Remove stake"
     },
     "format": {
-      "duo": "Two of us",
+      "duo": "Both of us",
       "solo": "Just me",
-      "label": "Who takes part",
+      "label": "Who will Dreddi hear",
       "chat": "Group chat",
       "chatHint": "Drop the link in a chat, everyone picks a position, Dreddi decides"
     },

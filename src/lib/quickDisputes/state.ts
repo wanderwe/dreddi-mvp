@@ -49,7 +49,7 @@ export const LIMITS = {
   position: 2000,
   rebuttal: 1000,
   stake: 200,
-  // A name a side types for itself (or, in «Тільки я», for the other side).
+  // A name a side types for itself (or, in «Лише мене», for the other side).
   name: 24,
   // B has this long to come; then the dispute expires.
   inviteDays: 7,

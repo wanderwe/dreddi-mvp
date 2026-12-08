@@ -20,7 +20,7 @@ export async function withIdentity(req: Request, handler: (identity: Identity) =
     response = NextResponse.json(await handler(identity));
   } catch (error) {
     if (!(error instanceof JudgeError)) throw error;
-    response = NextResponse.json({ error: error.message }, { status: error.status });
+    response = NextResponse.json({ ...error.details, error: error.message }, { status: error.status });
   }
   if (identity.newToken) {
     response.cookies.set(SECRET_COOKIE, identity.token, {

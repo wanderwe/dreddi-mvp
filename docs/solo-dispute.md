@@ -9,10 +9,12 @@ back as an extra path, not a replacement, made honest by the label and the «Dis
 
 ## What the person sees
 
-- Tabs «Удвох · Тільки я · Весь чат» / «Two of us · Just me · Group chat» (2026-12-08: «Сам» was
-  masculine and unclear, «За обох» sounded like «Удвох»; «The whole chat» wrapped on a phone). Above them
-  «Хто бере участь» / «Who takes part», not «Хто сперечається» (nobody argues alone) or «Хто пише
-  позиції» (in a group chat the author writes both positions). No subtitle under «Хто
+- Above the tabs «Кого вислухає Дредді» / «Who will Dreddi hear», tabs «Обох · Лише мене · Весь чат» /
+  «Both of us · Just me · Group chat» (2026-12-08). Like «Хто кому обіцяє» on the promise form, each tab
+  answers the caption. Tried and dropped: «Хто сперечається» (nobody argues alone), «Хто бере участь»
+  (with «Тільки я» it read as if there were no other side), «Хто пише позиції» / «Хто пише Дредді»
+  (the author always writes the question); «Сам» was masculine, «За обох» sounded like «Удвох», «The
+  whole chat» wrapped on a phone. No subtitle under «Хто
   правий?»: each tab explains itself by its form.
 - Two bubbles, each with a name field. Mine starts as the profile name (signed in) or a random nickname
   (guest); the dice gives another nickname, the person icon brings the profile name back, and an

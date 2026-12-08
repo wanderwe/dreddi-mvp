@@ -85,7 +85,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "Легкий трекер домовленостей",
       headline: "Пообіцяв? Dreddi знає",
-      description: "Свідок і суддя, якого завжди бракувало.\nДредді пам'ятає кожну обіцянку, нагадає вчасно і чесно розсудить, хто правий.",
+      // Non-breaking spaces keep «чесно розсудить» / «fairly decides» on one line, so «чесно» / «fairly» is not read with the reminders.
+      description: "Свідок і суддя, якого завжди бракувало.\nДредді пам'ятає кожну обіцянку, нагадає вчасно і\u00a0чесно\u00a0розсудить, хто правий.",
       socialLabel: "Більше історій з життя",
       whyLink: "Чому Dreddi →"
     },
@@ -179,7 +180,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "A lightweight deal tracker",
       headline: "Promised? Dreddi knows",
-      description: "The witness and referee you never had.\nDreddi remembers every promise, sends reminders on time and fairly decides who's right.",
+      description: "The witness and referee you never had.\nDreddi remembers every promise, sends reminders on time and\u00a0fairly\u00a0decides who's right.",
       socialLabel: "More real-life stories",
       whyLink: "Why Dreddi →"
     },

@@ -343,7 +343,17 @@ export async function joinDispute(
 }
 
 export async function getView(id: string, identity: Identity) {
-  const { admin, dispute, parties, me } = await loadForSide(id, identity);
+  const { admin, dispute, parties } = await loadDispute({ id });
+  const me = parties.find((party) => isMine(party, identity));
+  // Someone else opened the room link (copied from the address bar, or a side signed out): with a
+  // verdict they get the public card, which has no positions; otherwise whether it is still going.
+  if (!me) {
+    const card = dispute.verdict && dispute.share_slug && ["decided", "deciding"].includes(dispute.status);
+    throw new JudgeError("not_a_side", 403, {
+      shareSlug: card ? dispute.share_slug : null,
+      ongoing: !card && dispute.status !== "expired",
+    });
+  }
   const view = buildView(dispute, parties, me.role);
   // The stake was recorded as a promise by the other side: this side gets its invite, unless already in it.
   if (dispute.stake_promise_id) {
