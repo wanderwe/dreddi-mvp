@@ -3,7 +3,7 @@
 import { Info } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 
-// One choice out of a few, with a small caption above: «Хто кому обіцяє», «Хто сперечається»,
+// One choice out of a few, with a small caption above: «Хто кому обіцяє», «Хто бере участь»,
 // «Закрити суперечку». The same look everywhere: the chosen one outlined in green, the others muted, so
 // the green main button of the form stays the only green fill.
 export function ChoiceToggle<T extends string>({

@@ -1573,8 +1573,8 @@
     "profileName": "Profile name",
     "opponent": "Opponent",
     "opponentEmpty": "The reply of whoever you send the link to will show here",
-    "identityAsk": "How should your opponent see you?",
-    "anonAs": "Anonymously as {nickname}",
+    "identityAsk": "Sign in or continue without?",
+    "anonAs": "Continue as {nickname}",
     "readyTitle": "Your challenge is ready. Send it to your opponent.",
     "shareText": "Let's settle it in Dreddi: {question}",
     "cancel": "Cancel the dispute",
@@ -1613,7 +1613,7 @@
     "format": {
       "duo": "Two of us",
       "solo": "Just me",
-      "label": "Who's arguing",
+      "label": "Who takes part",
       "chat": "Group chat",
       "chatHint": "Drop the link in a chat, everyone picks a position, Dreddi decides"
     },
