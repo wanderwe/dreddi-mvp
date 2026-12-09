@@ -174,5 +174,126 @@
       "injection_attempt": false
     },
     "femaleB": true
+  },
+  "dishes": {
+    "id": "dishes",
+    "question": "One of us cooked dinner. Who does the dishes?",
+    "nicknameA": "Ben",
+    "nicknameB": "Chloe",
+    "femaleB": true,
+    "positionA": "I spent two hours cooking. It's only fair that you do the dishes.",
+    "positionB": "I didn't ask for a dinner with ten pots. Whoever makes the mess cleans it up.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "interpersonal",
+      "winner": "undecidable",
+      "short_answer": "Who washes up depends on what the two of you agreed about sharing the kitchen work, and no general rule settles it.",
+      "explanation": "This is about the relationship and what you expect from each other, not a fact that can be checked. Ben's argument is that cooking took real time and effort, so cleaning up is a fair return. Chloe's argument is that the person who creates the mess should clear it, and that she did not ask for a dinner with many pots. Both points are reasonable. A fair split could follow from a prior agreement, the size of the meal, or taking turns, and only the two of you can set that.",
+      "nuance": "Ben's effort in cooking is real and worth acknowledging, and Chloe's concern about the mess is also fair. Agreeing on a rule for next time, such as the cook choosing the menu with cleanup in mind or both sharing the work, may resolve this better than deciding who was right tonight.",
+      "sources": [],
+      "share_text": "Dinner, dishes, and a fair split. This one is about how you two share the work, so talk it through together.",
+      "suggest_mediation": true,
+      "injection_attempt": false
+    }
+  },
+  "dishes-uk": {
+    "id": "dishes-uk",
+    "lang": "uk",
+    "question": "Один готував вечерю. Хто миє посуд?",
+    "nicknameA": "Сашко",
+    "nicknameB": "Ліна",
+    "femaleB": true,
+    "positionA": "Я дві години готував. Справедливо, що посуд миєш ти.",
+    "positionB": "Я не просила вечерю на десять каструль. Посуд миє той, хто набруднив.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "interpersonal",
+      "winner": "undecidable",
+      "short_answer": "Це питання про домовленість між вами, а не про факт, тож єдиного правильного рішення немає.",
+      "explanation": "Суперечка стосується того, як ви ділите побутові обов'язки. Жоден закон чи загальновизнана норма тут не вирішує. Сашко вказує на свої дві години роботи, Ліна на те, що вечеря була більшою, ніж вона просила. Обидві тези є суб'єктивними оцінками справедливості, а не перевірюваними фактами. Тому рішення має ухвалити пара, а не суддя.",
+      "nuance": "Сашко має підставу відчувати, що його зусилля варто врахувати. Ліна має підставу казати, що вона не погоджувалася на таку велику вечерю. Можна поєднати обидві позиції: наприклад, готує один, а миє другий, або посуд миють разом.",
+      "sources": [],
+      "share_text": "Хто миє посуд після вечері: це домовленість між Сашком і Ліною, а не факт. Дредді радить обговорити і домовитися.",
+      "suggest_mediation": true,
+      "injection_attempt": false
+    }
+  },
+  "split-bill-uk": {
+    "id": "split-bill-uk",
+    "lang": "uk",
+    "question": "Вечеря з друзями: ділити рахунок порівну чи кожен платить за своє?",
+    "nicknameA": "Дмитро",
+    "nicknameB": "Оксана",
+    "femaleB": true,
+    "positionA": "Ділити порівну простіше, і друзі не рахують кожну гривню.",
+    "positionB": "Я взяла салат і воду, а вони стейки і вино. Чому я маю за це платити?",
+    "verdict": {
+      "question_type": "opinion",
+      "winner": "undecidable",
+      "short_answer": "Єдиного правильного способу немає, усе залежить від домовленості між друзями.",
+      "explanation": "Це питання звички й домовленості, а не факт, тож перевірити його за джерелами неможливо. Дмитро має рацію, що поділ порівну найпростіший і не вимагає підрахунків. Оксана має рацію, що платити за чужі стейки і вино несправедливо, якщо вона їх не споживала. Розумний компроміс: заздалегідь домовитися про правила або окремо рахувати основні страви й напої, а решту ділити порівну.",
+      "nuance": "Дмитро має свою правоту: різниця часто невелика, а постійний підрахунок може зіпсувати вечір. Оксані варто сказати про свій підхід до замовлення заздалегідь, а не під час розрахунку.",
+      "sources": [],
+      "share_text": "Спосіб поділу рахунку з друзями є справою домовленості, а не факту. Найпростіше заздалегідь узгодити правила для всіх.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "after-six": {
+    "id": "after-six",
+    "question": "Is eating after 6 pm bad for you?",
+    "nicknameA": "Mark",
+    "nicknameB": "Emily",
+    "femaleB": true,
+    "positionA": "Everything you eat after 6 turns into fat. In the evening your body stops burning energy.",
+    "positionB": "What matters is how much you eat in a day, not what time it is.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "B",
+      "short_answer": "Eating after 6 pm is not bad in itself; total daily calories decide weight, and Emily is closer to the evidence.",
+      "explanation": "Controlled studies that keep total calories equal find no consistent weight penalty for eating later. In a 2022 Harvard-linked trial, meal times were shifted with calories and activity identical, and the study found only changes in hunger and some metabolic measures, not a fixed rule that everything after 6 pm becomes fat. Mark's claim that everything eaten after 6 pm turns into fat has no support in the evidence. Emily's claim that total daily intake matters most matches the research.",
+      "nuance": "Mark is not entirely wrong that evening timing can matter in practice. Late eating was linked to more hunger and slightly lower calorie burn while awake in one lab study, and late-night snacking often adds calories on top of regular meals. Timing may be a small factor for some people, but it does not turn food into fat by itself.",
+      "sources": [
+        {
+          "title": "How can meal schedules affect your weight? - Harvard Health",
+          "url": "https://www.harvardhealth.org/healthy-aging-and-longevity/how-can-meal-schedules-affect-your-weight"
+        }
+      ],
+      "share_text": "Calories decide weight, not the clock. Eating after 6 pm does not automatically turn food into fat. Evening snacking can still add up, though.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "after-six-uk": {
+    "id": "after-six-uk",
+    "lang": "uk",
+    "question": "Чи шкідливо їсти після шостої вечора?",
+    "nicknameA": "Олег",
+    "nicknameB": "Іра",
+    "femaleB": true,
+    "positionA": "Після шостої все йде в жир. Увечері організм уже не витрачає енергію.",
+    "positionB": "Важить, скільки ти з'їв за день, а не о котрій годині.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "B",
+      "short_answer": "Ні, сама година не шкодить: важлива загальна кількість їжі за добу",
+      "explanation": "Вирішує загальна енергетична цінність з'їденого за добу. У контрольованому рандомізованому дослідженні (Cell Metabolism, 2022) учасники з однаковою калорійністю схудли однаково, незалежно від того, коли їли більшість калорій, і витрата енергії за добу не залежала від часу прийому їжі. Твердження, що після шостої «все йде в жир», не підтверджується. Організм витрачає енергію і вночі.",
+      "nuance": "Олег має частку правди: пізня їжа може посилювати голод наступного дня, а люди, які їдять пізно, часто з'їдають більше за день. Тож пізня вечеря може непомітно підштовхнути до зайвих калорій.",
+      "sources": [
+        {
+          "title": "Timing of daily calorie loading affects appetite and hunger responses without changes in energy metabolism in healthy subjects with obesity",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9605877/"
+        },
+        {
+          "title": "Late night eating may cause greater weight gain – new research points to why",
+          "url": "https://theconversation.com/late-night-eating-may-cause-greater-weight-gain-new-research-points-to-why-192114"
+        }
+      ],
+      "share_text": "Важить загальна кількість їжі за добу, а не година. Пізня вечеря сама по собі не перетворює їжу на жир. Ближча до істини Іра.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
   }
 }

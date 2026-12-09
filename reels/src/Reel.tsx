@@ -28,6 +28,10 @@ export const C = {
 const T = { cardA: 45, cardB: 195, check: 345, verdict: 425, cta: 720 };
 // The dreddi.com end card stays 5 s (from 2026-12-09; 3 s flew by too fast to read the address).
 export const REEL_FRAMES = 870;
+// The «vote» ending (from 2026-12-09): Dreddi weighs it, the gavel, a verdict card with its text hidden,
+// then «А ти як думаєш?» and dreddi.com/vote for 5 s: the verdict is only on the site.
+const VOTE_CTA = 485;
+export const VOTE_REEL_FRAMES = VOTE_CTA + 150;
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const fade = (frame: number, from: number, to: number) => interpolate(frame, [from, from + 12, to - 10, to], [0, 1, 1, 0], clamp);
@@ -50,6 +54,9 @@ const TEXT = {
     undecidable: "No single right answer",
     cta: "Got a dispute?",
     ctaText: "Let Dreddi hear both sides and decide",
+    voteAsk: "What do you think?",
+    voteHint: "Dreddi's verdict and everyone's votes are there",
+    sealed: "The verdict is in",
   },
   uk: {
     whosRight: "Хто правий?",
@@ -60,6 +67,9 @@ const TEXT = {
     undecidable: "Однозначної відповіді немає",
     cta: "Є суперечка?",
     ctaText: "Нехай Дредді вислухає обидві сторони і вирішить",
+    voteAsk: "А ти як думаєш?",
+    voteHint: "Вердикт Дредді і голоси інших там",
+    sealed: "Вердикт готовий",
   },
 };
 
@@ -87,10 +97,13 @@ export const Reel = (raw: ReelProps) => {
   const { fps } = useVideoConfig();
   const pop = (at: number) => spring({ frame: frame - at, fps, config: { damping: 14, mass: 0.6 } });
 
+  const voteEnd = p.ending === "vote";
   const debate = fade(frame, -12, T.check + 10);
   const checking = fade(frame, T.check, T.verdict + 6);
-  const verdict = fade(frame, T.verdict, T.cta + 6);
-  const cta = interpolate(frame, [T.cta, T.cta + 12], [0, 1], clamp);
+  const verdict = voteEnd ? 0 : fade(frame, T.verdict, T.cta + 6);
+  const sealed = voteEnd ? fade(frame, T.verdict, VOTE_CTA + 6) : 0;
+  const cta = voteEnd ? 0 : interpolate(frame, [T.cta, T.cta + 12], [0, 1], clamp);
+  const voteCta = voteEnd ? interpolate(frame, [VOTE_CTA, VOTE_CTA + 12], [0, 1], clamp) : 0;
 
   const tilt = { A: -14, B: 14, both: 0, neither: 0, undecidable: 0 }[p.verdict.winner];
   const scaleTilt =
@@ -103,7 +116,7 @@ export const Reel = (raw: ReelProps) => {
       <AbsoluteFill
         style={{ background: `radial-gradient(900px 700px at 50% 30%, ${C.accent}22, transparent 70%)` }}
       />
-      <Sounds />
+      <Sounds voteEnd={voteEnd} />
 
       {/* The question and both sides */}
       <AbsoluteFill style={{ opacity: debate, padding: "220px 140px 320px 80px", gap: 44, justifyContent: "center" }}>
@@ -182,12 +195,58 @@ export const Reel = (raw: ReelProps) => {
           dreddi.com
         </div>
       </AbsoluteFill>
+
+      {/* The «vote» ending: the verdict card lands with the gavel, its text hidden */}
+      {voteEnd && (
+        <AbsoluteFill style={{ opacity: sealed, padding: "220px 140px 320px 80px", gap: 40, justifyContent: "center" }}>
+          <Label color={C.accent}>{t.sealed}</Label>
+          <div
+            style={{
+              background: C.card,
+              border: `4px solid ${C.accent}`,
+              borderRadius: 36,
+              padding: "48px 44px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 28,
+              transform: `scale(${0.6 + 0.4 * pop(T.verdict + 10)})`,
+            }}
+          >
+            <Scales tilt={0} size={160} />
+            {[100, 88, 94, 62].map((width, i) => (
+              <div key={i} style={{ height: 34, width: `${width}%`, borderRadius: 17, background: C.line, filter: "blur(2px)" }} />
+            ))}
+          </div>
+        </AbsoluteFill>
+      )}
+
+      {/* The «vote» ending: the question to the viewer and where the verdict and the votes are */}
+      {voteEnd && (
+        <AbsoluteFill style={{ opacity: voteCta, alignItems: "center", justifyContent: "center", gap: 56, padding: "0 140px 300px 80px", textAlign: "center" }}>
+          <Scales tilt={Math.sin(frame / 5) * 8} size={260} />
+          <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.1 }}>{t.voteAsk}</div>
+          <div
+            style={{
+              fontSize: 64,
+              fontWeight: 800,
+              color: C.bg,
+              background: C.accent,
+              padding: "22px 56px",
+              borderRadius: 28,
+              transform: `scale(${pop(VOTE_CTA + 15)})`,
+            }}
+          >
+            dreddi.com/vote
+          </div>
+          <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>{t.voteHint}</div>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
 
 // Sound effects made by sfx.mjs, on the same timeline as the pictures. Music is added in the app when posting.
-const Sounds = () => {
+const Sounds = ({ voteEnd }: { voteEnd: boolean }) => {
   const at = (from: number, file: string, volume: number, frames?: number) => (
     <Sequence from={from} durationInFrames={frames} layout="none">
       <Audio src={staticFile(`sfx/${file}.wav`)} volume={volume} />
@@ -199,7 +258,7 @@ const Sounds = () => {
       {at(T.cardB, "whoosh", 0.5)}
       {at(T.check + 8, "ticks", 0.55, T.verdict - T.check - 2)}
       {at(T.verdict + 10, "gavel", 1)}
-      {at(T.cta + 15, "chime", 0.45)}
+      {at((voteEnd ? VOTE_CTA : T.cta) + 15, "chime", 0.45)}
     </>
   );
 };

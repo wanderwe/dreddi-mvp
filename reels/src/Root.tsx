@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { Reel, REEL_FRAMES, type ReelProps } from "./Reel";
+import { Reel, REEL_FRAMES, VOTE_REEL_FRAMES, type ReelProps } from "./Reel";
 import { SelfPromise, SELF_PROMISE_FRAMES } from "./SelfPromise";
 import { FriendPromise, FRIEND_PROMISE_FRAMES } from "./FriendPromise";
 import { FRIEND_PROMISES, SELF_PROMISES } from "./promises";
@@ -11,7 +11,7 @@ const size = { fps: 30, width: 1080, height: 1920 };
 export const Root = () => (
   <>
     {Object.values(verdicts as Record<string, ReelProps>).map((d) => (
-      <Composition key={d.id} id={d.id} component={Reel} durationInFrames={REEL_FRAMES} {...size} defaultProps={d} />
+      <Composition key={d.id} id={d.id} component={Reel} durationInFrames={d.ending === "vote" ? VOTE_REEL_FRAMES : REEL_FRAMES} {...size} defaultProps={d} />
     ))}
     {SELF_PROMISES.map((d) => (
       <Composition key={d.id} id={d.id} component={SelfPromise} durationInFrames={SELF_PROMISE_FRAMES} {...size} defaultProps={d} />

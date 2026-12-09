@@ -11,6 +11,9 @@ export type ReelDispute = {
   // Ukrainian past forms and «правий/права» follow gender, which a name does not tell: set it here.
   femaleA?: boolean;
   femaleB?: boolean;
+  // «vote» (from 2026-12-09): no verdict in the video, it ends on «А ти як думаєш? dreddi.com/vote», where the
+  // verdict is, so the viewer has a reason to go. Default: the verdict is shown.
+  ending?: "verdict" | "vote";
 };
 
 export const DISPUTES: ReelDispute[] = [
@@ -75,5 +78,57 @@ export const DISPUTES: ReelDispute[] = [
     femaleB: true,
     positionA: "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
     positionB: "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
+  },
+  {
+    id: "dishes",
+    question: "One of us cooked dinner. Who does the dishes?",
+    nicknameA: "Ben",
+    nicknameB: "Chloe",
+    femaleB: true,
+    positionA: "I spent two hours cooking. It's only fair that you do the dishes.",
+    positionB: "I didn't ask for a dinner with ten pots. Whoever makes the mess cleans it up.",
+    ending: "vote",
+  },
+  {
+    id: "dishes-uk",
+    lang: "uk",
+    question: "Один готував вечерю. Хто миє посуд?",
+    nicknameA: "Сашко",
+    nicknameB: "Ліна",
+    femaleB: true,
+    positionA: "Я дві години готував. Справедливо, що посуд миєш ти.",
+    positionB: "Я не просила вечерю на десять каструль. Посуд миє той, хто набруднив.",
+    ending: "vote",
+  },
+  {
+    id: "split-bill-uk",
+    lang: "uk",
+    question: "Вечеря з друзями: ділити рахунок порівну чи кожен платить за своє?",
+    nicknameA: "Дмитро",
+    nicknameB: "Оксана",
+    femaleB: true,
+    positionA: "Ділити порівну простіше, і друзі не рахують кожну гривню.",
+    positionB: "Я взяла салат і воду, а вони стейки і вино. Чому я маю за це платити?",
+  },
+  {
+    id: "after-six",
+    question: "Is eating after 6 pm bad for you?",
+    nicknameA: "Mark",
+    nicknameB: "Emily",
+    femaleB: true,
+    positionA: "Everything you eat after 6 turns into fat. In the evening your body stops burning energy.",
+    positionB: "What matters is how much you eat in a day, not what time it is.",
+    ending: "vote",
+  },
+  {
+    id: "after-six-uk",
+    lang: "uk",
+    question: "Чи шкідливо їсти після шостої вечора?",
+    nicknameA: "Олег",
+    nicknameB: "Іра",
+    femaleB: true,
+    positionA: "Після шостої все йде в жир. Увечері організм уже не витрачає енергію.",
+    positionB: "Важить, скільки ти з'їв за день, а не о котрій годині.",
+    ending: "vote",
   },
 ];
