@@ -33,7 +33,8 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
 - Events (migrations `20261209120000_case_votes.sql`, `20261209140000_vote_events.sql`): `vote_view` with who
   came as its ref (the network from `utm_source`, `direct` or `signed_in`, as in the forms), `vote_cast` and
   `vote_full` (full verdict opened) with the dispute id, `vote_cta` when «Розсудити свою суперечку» is tapped
-  on the last card.
+  on the last card, `vote_seen` for each card shown and `vote_error` (HTTP status or `network`) for a vote not
+  recorded (migration `20261209160000_vote_seen_error.sql`); `vote_view`'s ref is `home` from the home link.
 
 ## Adding a dispute
 Add it to `reels/disputes.ts`, run `npm run verdicts -- <id>` in `reels/`, then copy it into

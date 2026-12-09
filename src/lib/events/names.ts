@@ -34,6 +34,10 @@ export const EVENT_NAMES = [
   "vote_cast",
   "vote_cta",
   "vote_full",
+  // vote_seen: a card shown (the dispute id), to tell skipped disputes from voted ones; vote_error: a vote the
+  // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» from the home link.
+  "vote_seen",
+  "vote_error",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

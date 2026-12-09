@@ -39,8 +39,16 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   const signedIn = useSignedIn();
   // Who came (a network from a reel, direct, signed in), once it is known whether they are signed in.
   useEffect(() => {
-    if (signedIn !== null) track("vote_view", funnelRef(signedIn));
+    if (signedIn === null) return;
+    // From the home page's link («?from=home»), else who came: a network from a reel, direct, signed in.
+    const fromHome = new URLSearchParams(window.location.search).get("from") === "home";
+    track("vote_view", fromHome ? "home" : funnelRef(signedIn));
   }, [signedIn]);
+
+  // Each card shown, once the deck knows where to start: votes against views tell which disputes are skipped.
+  useEffect(() => {
+    if (loaded && item) track("vote_seen", item.id);
+  }, [loaded, item]);
 
   useEffect(() => {
     const visitor = visitorId();
@@ -64,10 +72,20 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   const go = (step: number) => {
     setFull(false);
     setIndex((value) => Math.max(0, Math.min(cases.length, value + step)));
-    // On a phone the answer pushes «Далі» far down: bring the next card's top back into view.
-    const top = deckRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) window.scrollBy({ top: top - 80, behavior: "smooth" });
+    scrollToDeck.current = true;
   };
+
+  // On a phone the answer pushes «Далі» far down, and the next card is often shorter: once it is drawn, bring
+  // the deck's top into view (below the sticky header), measured on the new card, not the old one.
+  const scrollToDeck = useRef(false);
+  useEffect(() => {
+    if (!scrollToDeck.current) return;
+    scrollToDeck.current = false;
+    const deck = deckRef.current;
+    if (!deck) return;
+    const top = deck.getBoundingClientRect().top;
+    if (top < 80) window.scrollTo({ top: window.scrollY + top - 96, behavior: "smooth" });
+  }, [index]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -89,6 +107,7 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ caseId: row.id, side, visitor }),
     }).catch(() => null);
+    if (!res?.ok) track("vote_error", res ? String(res.status) : "network");
     if (res?.ok) {
       const next = (await res.json()) as CaseTally;
       // The vote cast here stays shown even if the server did not record it.
