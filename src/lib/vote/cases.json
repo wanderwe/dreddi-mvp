@@ -1,0 +1,151 @@
+[
+  {
+    "id": "plane-seat",
+    "lang": "en",
+    "question": "Is it rude to recline your seat on a plane?",
+    "nicknameA": "Jake",
+    "nicknameB": "Mia",
+    "positionA": "I paid for the seat. The button is there for a reason, so I can use it.",
+    "positionB": "On a short flight, while I'm eating? At least ask the person behind you first.",
+    "verdict": {
+      "winner": "both",
+      "short_answer": "Reclining is allowed and not inherently rude, but doing it during a meal or without checking behind you is widely seen as inconsiderate, so both are partly right.",
+      "explanation": "This is a social convention, not a legal rule. Airlines generally permit reclining outside taxi, takeoff and landing, and the seat is built to recline, so Jake is right that he may use it. Travel etiquette guides consistently treat reclining during meal service as inconsiderate, because a reclined seat leaves little room for a tray table. Recommended practice is to look behind you, recline slowly, and wait until service is over. Mia's concern about eating on a short flight matches that norm. Asking first is a courtesy rather than a formal requirement.",
+      "nuance": "Jake is right that the seat is designed to recline and he paid for it. Mia is right that the meal service is the accepted moment to stay upright. Waiting until the tray is cleared and reclining slowly covers both points.",
+      "sources": []
+    }
+  },
+  {
+    "id": "split-bill",
+    "lang": "en",
+    "question": "Dinner with friends: split the bill evenly or pay for what you ordered?",
+    "nicknameA": "Chris",
+    "nicknameB": "Emma",
+    "positionA": "Splitting evenly is easier and friends don't count every dollar.",
+    "positionB": "I had a salad and water, they had steaks and wine. Why should I pay for that?",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Neither habit is objectively right; the fair choice depends on what the group agreed beforehand.",
+      "explanation": "No rule or standard settles this. Splitting evenly favours simplicity and group goodwill, and it suits groups with similar spending. Paying for what you order favours accuracy, and it suits groups where orders differ a lot in price. The question also turns on expectations. Chris values ease and Emma values fairness to what each person consumed. Both aims are legitimate, so the answer is a matter of taste and group agreement, not a fact to check.",
+      "nuance": "Emma's concern is reasonable: a shared even split can quietly make lighter eaters subsidise heavier orders. Chris's point is also reasonable: counting every item can make a friendly dinner feel like an audit. A simple fix is to agree on the method before ordering, or to split evenly except for clearly large differences.",
+      "sources": []
+    }
+  },
+  {
+    "id": "great-wall",
+    "lang": "en",
+    "question": "Can you see the Great Wall of China from space with the naked eye?",
+    "nicknameA": "Tom",
+    "nicknameB": "Sara",
+    "positionA": "Of course. It's the only man-made thing visible from space, everybody knows that.",
+    "positionB": "It's a myth. The wall is narrow and the same color as the ground around it.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "No, the Great Wall cannot be seen from space with the naked eye, so Sara is right and Tom's claim is a myth.",
+      "explanation": "Astronauts from Apollo to the ISS, and China's first astronaut Yang Liwei in 2003, have reported they could not see the wall without optical aid. The wall is far narrower than the human eye can resolve from low Earth orbit, and it blends into the surrounding terrain. It is photographed from orbit only with telephoto lenses or radar, and it cannot be seen from the Moon. Tom's claim that it is the only man-made object visible from space is also false, since larger structures would be visible under the same conditions.",
+      "nuance": "Tom is partly right that the wall can be photographed from orbit and occasionally picked out under ideal conditions, such as low sun or fresh snow, when a viewer knows where to look. Sara's line that it is the same color as the ground is a simplification, since its contrast is low rather than zero.",
+      "sources": [
+        {
+          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye? (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
+        },
+        {
+          "title": "Can you see the Great Wall of China from space? (Sky at Night Magazine)",
+          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hot-dog",
+    "lang": "en",
+    "question": "Is a hot dog a sandwich?",
+    "nicknameA": "Mike",
+    "nicknameB": "Lily",
+    "positionA": "Meat inside bread. That's literally what a sandwich is.",
+    "positionB": "Nobody walks into a restaurant and orders a sandwich expecting a hot dog.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "Yes: under the Merriam-Webster definition, a hot dog served in a split roll is a sandwich.",
+      "explanation": "Merriam-Webster defines a sandwich as \"two or more slices of bread or a split roll having a filling in between.\" Its entry for hot dog includes a frankfurter \"served in a long split roll.\" A hot dog in a split roll therefore meets the dictionary definition. Mike's rule that meat goes inside bread is close to this definition, though the dictionary also counts a split roll as bread. Lily's point concerns what people expect when they order, which is a matter of usage rather than the accepted definition.",
+      "nuance": "Lily is right that everyday usage is mixed. Many people picture a sandwich as filling between two separate slices, and menus usually file hot dogs apart from sandwiches. That is a fair reason to say a hot dog is an unusual sandwich, but it does not remove it from the dictionary definition.",
+      "sources": [
+        {
+          "title": "Sandwich History: 10 Words You Can Chew On (Merriam-Webster)",
+          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hot-dog-uk",
+    "lang": "uk",
+    "question": "Хот-дог це сендвіч?",
+    "nicknameA": "Максим",
+    "nicknameB": "Оля",
+    "positionA": "М'ясо всередині хліба. Це буквально і є сендвіч.",
+    "positionB": "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "За словником Merriam-Webster хот-дог у розрізаній булочці є сендвічем, тож Максим правий за визначенням.",
+      "explanation": "Merriam-Webster визначає сендвіч як «два або більше скибочок хліба або розрізану булочку з начинкою всередині». Хот-дог, подані в розрізаній булочці, під це визначення підпадають, і сам словник наводить цей приклад. Аргумент Олі про те, як люди замовляють їжу, не є критерієм для визначення слова. Водночас визначення не універсальне: Cambridge описує сендвіч як такий, що завжди складається з двох скибочок хліба, і тоді булочка не підходить. Тому спір стосується умовного визначення, а не фактичного питання.",
+      "nuance": "Оля має рацію в тому, що в побуті хот-дог зазвичай замовляють як окрему страву, а не як сендвіч. Перемога Максима стосується саме словникового визначення, яке не всі вживають однаково.",
+      "sources": [
+        {
+          "title": "Sandwich - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/dictionary/sandwich"
+        },
+        {
+          "title": "Sandwich History: 10 Words You Can Chew On - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ]
+    }
+  },
+  {
+    "id": "plane-seat-uk",
+    "lang": "uk",
+    "question": "Чи неввічливо відкидати спинку крісла в літаку?",
+    "nicknameA": "Андрій",
+    "nicknameB": "Катя",
+    "positionA": "Я заплатив за місце. Кнопка там не просто так, тож я можу нею користуватися.",
+    "positionB": "На короткому рейсі, поки я їм? Хоча б спитай того, хто сидить позаду.",
+    "verdict": {
+      "winner": "both",
+      "short_answer": "Відкидати спинку саме по собі не грубо, але ввічливість вимагає поваги до пасажира позаду та правил екіпажу",
+      "explanation": "Правил, які забороняють відкидати спинку під час польоту, немає. Регулятор FAA (бюлетень ACOB 1-94-8) вимагає, щоб спинки були повністю вертикальні під час зльоту й посадки, і в цей час відкидати їх не можна. Решту польоту пасажир може користуватися кнопкою, якщо це не заборонено екіпажем. Етикет при цьому радить враховувати сусіда позаду, особливо під час їжі, на коротких рейсах і коли сусід працює або спить. Тому обидві позиції частково мають рацію: право є, але ввічливість важлива.",
+      "nuance": "Андрій має рацію, що спинка рухома і місце оплачене, тож відкинути її можна. Катя має рацію щодо ввічливості: варто попередити або спитати сусіда позаду, а під час їжі й на коротких рейсах краще почекати.",
+      "sources": [
+        {
+          "title": "FAA Air Carrier Operations Bulletin 1-94-8: Upright Position of Seat Backs for Takeoff and Landing",
+          "url": "https://www.faa.gov/sites/faa.gov/files/about/initiatives/cabin_safety/regs/acob209.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "great-wall-uk",
+    "lang": "uk",
+    "question": "Чи видно Велику китайську стіну з космосу неозброєним оком?",
+    "nicknameA": "Тарас",
+    "nicknameB": "Соня",
+    "positionA": "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
+    "positionB": "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "Ні, Велику китайську стіну не видно з космосу неозброєним оком, її можна лише сфотографувати з телеоб'єктивом",
+      "explanation": "Астронавти, зокрема перший китайський космонавт Ян Лівей у 2003 році, заявляли, що стіни не бачили з орбіти неозброєним оком. Стіна дуже вузька, приблизно в десять разів вужча за те, що може розрізнити людське око з низької орбіти, а її колір майже не відрізняється від навколишнього ґрунту. Фото з МКС роблять за допомогою телеоб'єктива. Твердження, що це єдина рукотворна споруда, видна з космосу, також хибне, бо навіть більші споруди без оптики не видно.",
+      "nuance": "Тарас має рацію в тому, що стіну можна знайти на знімках з космосу, тож вона не є суцільною вигадкою. Помилка лише в тому, що її не видно оком, і в тому, що вона єдина така споруда.",
+      "sources": [
+        {
+          "title": "Can you really see the Great Wall of China from space? (Sky at Night Magazine)",
+          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+        },
+        {
+          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
+        }
+      ]
+    }
+  }
+]

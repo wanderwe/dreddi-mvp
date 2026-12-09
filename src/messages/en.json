@@ -1726,5 +1726,24 @@
       "generic": "Something went wrong. Please try again.",
       "sessionExpired": "Your session ended. Please sign in again."
     }
+  },
+  "vote": {
+    "title": "Who's right? Your call",
+    "subtitle": "Pick a side and see what Dreddi decided",
+    "both": "Both",
+    "votes": "Votes: {split}",
+    "cta": "Settle your own dispute",
+    "fullVerdict": "Full verdict",
+    "homeLink": "Vote on other disputes",
+    "next": "Next",
+    "agree": "You think like Dreddi",
+    "disagree": "Dreddi sees it differently",
+    "undecided": "Dreddi didn't pick a side here, the votes decide",
+    "score": "Matched Dreddi: {n} of {total}",
+    "allDone": "All disputes judged",
+    "fewVotes_one": "You're among the first: {count} vote",
+    "fewVotes_other": "You're among the first: {count} votes",
+    "prev": "Previous dispute",
+    "nextCase": "Next dispute"
   }
 }

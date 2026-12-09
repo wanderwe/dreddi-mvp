@@ -28,7 +28,7 @@ export function markAdminBrowser() {
 }
 
 // A random id kept in this browser so that one person opening a card five times counts once.
-function visitorId() {
+export function visitorId() {
   try {
     let id = window.localStorage.getItem(VISITOR_KEY);
     if (!id) {

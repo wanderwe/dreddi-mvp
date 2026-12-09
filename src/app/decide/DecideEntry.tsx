@@ -32,8 +32,12 @@ export function DecideEntry() {
         <div className="space-y-1">
           <h2 className="text-xl font-semibold text-tone-white sm:text-2xl">{t("decide.title")}</h2>
           <p className="text-sm text-tone-300 sm:text-base">{t("decide.homeHint")}</p>
-          {(count > 0 || waiting > 0) && (
+          {/* The vote list is for everyone, so the row is always there. */}
+          {(
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
+              <LocalizedLink href="/vote" className="font-medium text-accent-200 hover:text-accent-100">
+                {t("vote.homeLink")} →
+              </LocalizedLink>
               {count > 0 && (
                 <LocalizedLink href="/decide" className="font-medium text-accent-200 hover:text-accent-100">
                   {t("decide.history.title")} ({count}) →

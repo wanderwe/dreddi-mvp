@@ -28,6 +28,9 @@ export const EVENT_NAMES = [
   "login_email_error",
   "login_code_ok",
   "login_oauth_click",
+  // «Хто правий? Голосуй» (since 2026-12-09): ref «page» for the list seen, the dispute id for a vote.
+  "vote_view",
+  "vote_cast",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];
