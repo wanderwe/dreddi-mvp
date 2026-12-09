@@ -1,5 +1,21 @@
 [
   {
+    "id": "dishes",
+    "lang": "en",
+    "question": "One of us cooked dinner. Who does the dishes?",
+    "nicknameA": "Ben",
+    "nicknameB": "Chloe",
+    "positionA": "I spent two hours cooking. It's only fair that you do the dishes.",
+    "positionB": "I didn't ask for a dinner with ten pots. Whoever makes the mess cleans it up.",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Who washes up depends on what the two of you agreed about sharing the kitchen work, and no general rule settles it.",
+      "explanation": "This is about the relationship and what you expect from each other, not a fact that can be checked. Ben's argument is that cooking took real time and effort, so cleaning up is a fair return. Chloe's argument is that the person who creates the mess should clear it, and that she did not ask for a dinner with many pots. Both points are reasonable. A fair split could follow from a prior agreement, the size of the meal, or taking turns, and only the two of you can set that.",
+      "nuance": "Ben's effort in cooking is real and worth acknowledging, and Chloe's concern about the mess is also fair. Agreeing on a rule for next time, such as the cook choosing the menu with cleanup in mind or both sharing the work, may resolve this better than deciding who was right tonight.",
+      "sources": []
+    }
+  },
+  {
     "id": "after-six",
     "lang": "en",
     "question": "Is eating after 6 pm bad for you?",
@@ -18,22 +34,6 @@
           "url": "https://www.harvardhealth.org/healthy-aging-and-longevity/how-can-meal-schedules-affect-your-weight"
         }
       ]
-    }
-  },
-  {
-    "id": "dishes",
-    "lang": "en",
-    "question": "One of us cooked dinner. Who does the dishes?",
-    "nicknameA": "Ben",
-    "nicknameB": "Chloe",
-    "positionA": "I spent two hours cooking. It's only fair that you do the dishes.",
-    "positionB": "I didn't ask for a dinner with ten pots. Whoever makes the mess cleans it up.",
-    "verdict": {
-      "winner": "undecidable",
-      "short_answer": "Who washes up depends on what the two of you agreed about sharing the kitchen work, and no general rule settles it.",
-      "explanation": "This is about the relationship and what you expect from each other, not a fact that can be checked. Ben's argument is that cooking took real time and effort, so cleaning up is a fair return. Chloe's argument is that the person who creates the mess should clear it, and that she did not ask for a dinner with many pots. Both points are reasonable. A fair split could follow from a prior agreement, the size of the meal, or taking turns, and only the two of you can set that.",
-      "nuance": "Ben's effort in cooking is real and worth acknowledging, and Chloe's concern about the mess is also fair. Agreeing on a rule for next time, such as the cook choosing the menu with cleanup in mind or both sharing the work, may resolve this better than deciding who was right tonight.",
-      "sources": []
     }
   },
   {
@@ -115,6 +115,22 @@
     }
   },
   {
+    "id": "dishes-uk",
+    "lang": "uk",
+    "question": "Один готував вечерю. Хто миє посуд?",
+    "nicknameA": "Сашко",
+    "nicknameB": "Ліна",
+    "positionA": "Я дві години готував. Справедливо, що посуд миєш ти.",
+    "positionB": "Я не просила вечерю на десять каструль. Посуд миє той, хто набруднив.",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Це питання про домовленість між вами, а не про факт, тож єдиного правильного рішення немає.",
+      "explanation": "Суперечка стосується того, як ви ділите побутові обов'язки. Жоден закон чи загальновизнана норма тут не вирішує. Сашко вказує на свої дві години роботи, Ліна на те, що вечеря була більшою, ніж вона просила. Обидві тези є суб'єктивними оцінками справедливості, а не перевірюваними фактами. Тому рішення має ухвалити пара, а не суддя.",
+      "nuance": "Сашко має підставу відчувати, що його зусилля варто врахувати. Ліна має підставу казати, що вона не погоджувалася на таку велику вечерю. Можна поєднати обидві позиції: наприклад, готує один, а миє другий, або посуд миють разом.",
+      "sources": []
+    }
+  },
+  {
     "id": "after-six-uk",
     "lang": "uk",
     "question": "Чи шкідливо їсти після шостої вечора?",
@@ -137,22 +153,6 @@
           "url": "https://theconversation.com/late-night-eating-may-cause-greater-weight-gain-new-research-points-to-why-192114"
         }
       ]
-    }
-  },
-  {
-    "id": "dishes-uk",
-    "lang": "uk",
-    "question": "Один готував вечерю. Хто миє посуд?",
-    "nicknameA": "Сашко",
-    "nicknameB": "Ліна",
-    "positionA": "Я дві години готував. Справедливо, що посуд миєш ти.",
-    "positionB": "Я не просила вечерю на десять каструль. Посуд миє той, хто набруднив.",
-    "verdict": {
-      "winner": "undecidable",
-      "short_answer": "Це питання про домовленість між вами, а не про факт, тож єдиного правильного рішення немає.",
-      "explanation": "Суперечка стосується того, як ви ділите побутові обов'язки. Жоден закон чи загальновизнана норма тут не вирішує. Сашко вказує на свої дві години роботи, Ліна на те, що вечеря була більшою, ніж вона просила. Обидві тези є суб'єктивними оцінками справедливості, а не перевірюваними фактами. Тому рішення має ухвалити пара, а не суддя.",
-      "nuance": "Сашко має підставу відчувати, що його зусилля варто врахувати. Ліна має підставу казати, що вона не погоджувалася на таку велику вечерю. Можна поєднати обидві позиції: наприклад, готує один, а миє другий, або посуд миють разом.",
-      "sources": []
     }
   },
   {
