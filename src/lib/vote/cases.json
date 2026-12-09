@@ -2,7 +2,7 @@
   {
     "id": "dishes",
     "lang": "en",
-    "question": "One of us cooked dinner. Who does the dishes?",
+    "question": "Ben cooked dinner. Who does the dishes?",
     "nicknameA": "Ben",
     "nicknameB": "Chloe",
     "positionA": "I spent two hours cooking. It's only fair that you do the dishes.",
@@ -117,7 +117,7 @@
   {
     "id": "dishes-uk",
     "lang": "uk",
-    "question": "Один готував вечерю. Хто миє посуд?",
+    "question": "Хто миє посуд, якщо вечерю готував Сашко?",
     "nicknameA": "Сашко",
     "nicknameB": "Ліна",
     "positionA": "Я дві години готував. Справедливо, що посуд миєш ти.",

@@ -55,7 +55,7 @@ const TEXT = {
     cta: "Got a dispute?",
     ctaText: "Let Dreddi hear both sides and decide",
     voteAsk: "What do you think?",
-    voteHint: "Dreddi's verdict and everyone's votes are there",
+    voteHint: "See Dreddi's verdict and everyone's votes",
     sealed: "The verdict is in",
   },
   uk: {
@@ -67,8 +67,8 @@ const TEXT = {
     undecidable: "Однозначної відповіді немає",
     cta: "Є суперечка?",
     ctaText: "Нехай Дредді вислухає обидві сторони і вирішить",
-    voteAsk: "А ти як думаєш?",
-    voteHint: "Вердикт Дредді і голоси інших там",
+    voteAsk: "А ти як гадаєш?",
+    voteHint: "Дивись вердикт Дредді та голоси інших",
     sealed: "Вердикт готовий",
   },
 };

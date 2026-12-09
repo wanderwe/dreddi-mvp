@@ -81,7 +81,7 @@ export const DISPUTES: ReelDispute[] = [
   },
   {
     id: "dishes",
-    question: "One of us cooked dinner. Who does the dishes?",
+    question: "Ben cooked dinner. Who does the dishes?",
     nicknameA: "Ben",
     nicknameB: "Chloe",
     femaleB: true,
@@ -92,7 +92,7 @@ export const DISPUTES: ReelDispute[] = [
   {
     id: "dishes-uk",
     lang: "uk",
-    question: "Один готував вечерю. Хто миє посуд?",
+    question: "Хто миє посуд, якщо вечерю готував Сашко?",
     nicknameA: "Сашко",
     nicknameB: "Ліна",
     femaleB: true,
