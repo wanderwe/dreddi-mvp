@@ -18,7 +18,7 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
 - The last card: «Усі суперечки розсуджено» and «Розсудити свою суперечку». Sharing the score was dropped:
   «1 з 3» says little. Next: «Спитати друга» on a card, a link to that dispute with its own preview image.
 - `/vote/<id>`: the deck starting from that dispute if it is not voted yet, for links from reels.
-- Home: «Голосувати в інших суперечках →» in the «Хто правий?» block. A tab in the home card was tried on
+- Home: «Твоє слово в чужих суперечках →» (was «Голосувати в інших суперечках», unclear next to «Мої суперечки») in the «Хто правий?» block. A tab in the home card was tried on
   2026-12-09 and dropped: it crowded the first screen.
 
 ## Data
@@ -37,3 +37,10 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
 Add it to `reels/disputes.ts`, run `npm run verdicts -- <id>` in `reels/`, then copy it into
 `src/lib/vote/cases.json` (same fields as the others). Each language shows only its own disputes; keep the
 same disputes in the same order in both (since 2026-12-09), newest first.
+
+## Not done: votes and accounts (put off 2026-12-09)
+Votes belong to the browser (`dreddi_vid`), not the account. Signing in in the same browser keeps them; another
+device or an in-app browser (Instagram, TikTok) starts the deck over, shows a zero score and lets the same person
+vote again. Fix when people come back from several devices: a `user_id` column in `case_votes`, and on sign-in
+move this browser's votes to the account (as `adoptBrowserDisputes` does for anonymous disputes), with one vote
+per account per dispute. Not worth it while nearly everyone votes once, from a reel, without an account.
