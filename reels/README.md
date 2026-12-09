@@ -1,6 +1,6 @@
 # Dreddi reels
 
-Vertical videos (1080x1920, 27 s, sound effects only) of Dreddi verdicts and promises for TikTok, Instagram Reels and YouTube Shorts.
+Vertical videos (1080x1920, 29 s, sound effects only) of Dreddi verdicts and promises for TikTok, Instagram Reels and YouTube Shorts.
 A separate Remotion project: not part of the site build, excluded in the root `tsconfig.json` and `eslint.config.mjs`.
 
 1. Add or edit invented disputes in `disputes.ts`. Never real users' disputes.

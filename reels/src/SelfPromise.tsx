@@ -7,7 +7,8 @@ import type { SelfPromiseReel } from "./promises";
 // Same safe zones as Reel.tsx: clear of the top 220px, the bottom 300px and the right 140px.
 
 const T = { card: 120, months: 345, report: 435, reply: 520, kept: 600, cta: 720 };
-export const SELF_PROMISE_FRAMES = 810;
+// The dreddi.com end card stays 5 s (from 2026-12-09; 3 s flew by too fast to read the address).
+export const SELF_PROMISE_FRAMES = 870;
 
 const TEXT = {
   en: {

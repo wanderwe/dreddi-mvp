@@ -26,7 +26,8 @@ export const C = {
 
 // Timeline, in frames at 30 fps.
 const T = { cardA: 45, cardB: 195, check: 345, verdict: 425, cta: 720 };
-export const REEL_FRAMES = 810;
+// The dreddi.com end card stays 5 s (from 2026-12-09; 3 s flew by too fast to read the address).
+export const REEL_FRAMES = 870;
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const fade = (frame: number, from: number, to: number) => interpolate(frame, [from, from + 12, to - 10, to], [0, 1, 1, 0], clamp);

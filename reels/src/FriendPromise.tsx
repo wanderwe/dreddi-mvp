@@ -9,7 +9,8 @@ import type { FriendPromiseReel } from "./promises";
 // Same safe zones as Reel.tsx: clear of the top 220px, the bottom 300px and the right 140px.
 
 const T = { promise: 8, noise: 80, sink: 160, card: 200, link: 245, accepted: 290, remind: 370, report: 480, reply: 558, kept: 625, cta: 720 };
-export const FRIEND_PROMISE_FRAMES = 810;
+// The dreddi.com end card stays 5 s (from 2026-12-09; 3 s flew by too fast to read the address).
+export const FRIEND_PROMISE_FRAMES = 870;
 
 const TEXT = {
   en: {
