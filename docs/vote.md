@@ -27,8 +27,12 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
 - Votes: table `case_votes` (migration `20261209120000_case_votes.sql`): one per browser per dispute (the
   `dreddi_vid` visitor id), at most 200 a day from one IP. A second vote from the same browser keeps the
   first. No AI is called.
-- Events: `vote_view` (ref `page`), `vote_cast` (ref = dispute id).
+- Events (migrations `20261209120000_case_votes.sql`, `20261209140000_vote_events.sql`): `vote_view` with who
+  came as its ref (the network from `utm_source`, `direct` or `signed_in`, as in the forms), `vote_cast` and
+  `vote_full` (full verdict opened) with the dispute id, `vote_cta` when «Розсудити свою суперечку» is tapped
+  on the last card.
 
 ## Adding a dispute
 Add it to `reels/disputes.ts`, run `npm run verdicts -- <id>` in `reels/`, then copy it into
-`src/lib/vote/cases.json` (same fields as the others). Each language shows only its own disputes.
+`src/lib/vote/cases.json` (same fields as the others). Each language shows only its own disputes; keep the
+same disputes in the same order in both (since 2026-12-09), newest first.

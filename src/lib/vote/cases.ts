@@ -2,7 +2,8 @@ import data from "./cases.json";
 
 // The disputes we put up for voting (/vote, the home card): made up for the reels, never real users'
 // disputes, so the page never calls them stories from life. Copied from reels/src/verdicts.json, with
-// Dreddi's verdict as the reels show it.
+// Dreddi's verdict as the reels show it. Newest first: a reel that ends on «dreddi.com/vote» leads to its own
+// dispute on top.
 
 export type VoteSide = "A" | "B" | "both";
 export type VoteCase = (typeof data)[number];

@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Scale, Target } from "lucide-react";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
-import { primaryButtonClass } from "@/app/decide/shared";
+import { primaryButtonClass, useSignedIn } from "@/app/decide/shared";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { VerdictCard } from "@/app/decide/VerdictCard";
-import { track, visitorId } from "@/lib/events/client";
+import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import type { VoteCase, VoteSide } from "@/lib/vote/cases";
 import type { CaseTally } from "@/lib/vote/server";
@@ -16,7 +16,8 @@ import type { CaseTally } from "@/lib/vote/server";
 // Swipe or the arrow keys move between disputes; the deck opens on the first one not voted yet.
 
 const SIDES = ["A", "B"] as const;
-const SIDE_COLOR = { A: "bg-sky-400", B: "bg-amber-400", both: "bg-tone-400" } as const;
+// The same colors as in the reels: the first side amber, the second sky.
+const SIDE_COLOR = { A: "bg-amber-400", B: "bg-sky-400", both: "bg-tone-400" } as const;
 
 // Dreddi picked a side (or «both»): only then a vote can match him.
 const dreddiSide = (item: VoteCase): VoteSide | null =>
@@ -35,8 +36,13 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   const done = index >= cases.length;
   const item = done ? null : cases[index];
 
+  const signedIn = useSignedIn();
+  // Who came (a network from a reel, direct, signed in), once it is known whether they are signed in.
   useEffect(() => {
-    track("vote_view", "page");
+    if (signedIn !== null) track("vote_view", funnelRef(signedIn));
+  }, [signedIn]);
+
+  useEffect(() => {
     const visitor = visitorId();
     void fetch(`/api/vote?lang=${lang}${visitor ? `&visitor=${visitor}` : ""}`)
       .then((res) => (res.ok ? res.json() : { tallies: [] }))
@@ -146,7 +152,10 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
               full={full}
               busy={busy}
               onVote={(side) => void vote(item, side)}
-              onFull={() => setFull(true)}
+              onFull={() => {
+                track("vote_full", item.id);
+                setFull(true);
+              }}
               onNext={() => go(1)}
             />
           ) : (
@@ -154,7 +163,7 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
               <Scale className="mx-auto h-10 w-10 text-accent-200" aria-hidden />
               <h2 className="text-2xl font-semibold text-tone-white">{t("vote.allDone")}</h2>
               <div className="flex justify-center pt-2">
-                <LocalizedLink href="/decide/new" className={`${primaryButtonClass} w-full py-3 sm:w-auto`}>
+                <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", "all_done")} className={`${primaryButtonClass} w-full py-3 sm:w-auto`}>
                   <Scale className="h-4 w-4" aria-hidden />
                   {t("vote.cta")}
                 </LocalizedLink>
@@ -227,7 +236,7 @@ function Card({
             onClick={() => onVote(side)}
             className={`group space-y-2 rounded-2xl border border-tone-white/10 bg-tone-white/[0.04] p-4 text-left transition enabled:cursor-pointer enabled:hover:-translate-y-0.5 enabled:hover:border-accent-300/50 enabled:hover:bg-tone-white/[0.07] ${chosen(side)}`}
           >
-            <span className={`block text-sm font-semibold ${side === "A" ? "text-sky-300" : "text-amber-300"}`}>{names[side]}</span>
+            <span className={`block text-sm font-semibold ${side === "A" ? "text-amber-300" : "text-sky-300"}`}>{names[side]}</span>
             <span className="block text-sm leading-relaxed text-tone-100">{side === "A" ? item.positionA : item.positionB}</span>
           </button>
         ))}

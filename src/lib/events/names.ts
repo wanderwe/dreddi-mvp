@@ -28,9 +28,12 @@ export const EVENT_NAMES = [
   "login_email_error",
   "login_code_ok",
   "login_oauth_click",
-  // «Хто правий? Голосуй» (since 2026-12-09): ref «page» for the list seen, the dispute id for a vote.
+  // «Хто правий? Тобі вирішувати» (since 2026-12-09): vote_view's ref is who came, as in funnelRef (from the
+  // evening of 2026-12-09; before, always «page»); vote_cast, vote_full and vote_cta carry the dispute id.
   "vote_view",
   "vote_cast",
+  "vote_cta",
+  "vote_full",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

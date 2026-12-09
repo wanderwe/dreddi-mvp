@@ -1,17 +1,38 @@
 [
   {
-    "id": "plane-seat",
+    "id": "after-six",
     "lang": "en",
-    "question": "Is it rude to recline your seat on a plane?",
-    "nicknameA": "Jake",
-    "nicknameB": "Mia",
-    "positionA": "I paid for the seat. The button is there for a reason, so I can use it.",
-    "positionB": "On a short flight, while I'm eating? At least ask the person behind you first.",
+    "question": "Is eating after 6 pm bad for you?",
+    "nicknameA": "Mark",
+    "nicknameB": "Emily",
+    "positionA": "Everything you eat after 6 turns into fat. In the evening your body stops burning energy.",
+    "positionB": "What matters is how much you eat in a day, not what time it is.",
     "verdict": {
-      "winner": "both",
-      "short_answer": "Reclining is allowed and not inherently rude, but doing it during a meal or without checking behind you is widely seen as inconsiderate, so both are partly right.",
-      "explanation": "This is a social convention, not a legal rule. Airlines generally permit reclining outside taxi, takeoff and landing, and the seat is built to recline, so Jake is right that he may use it. Travel etiquette guides consistently treat reclining during meal service as inconsiderate, because a reclined seat leaves little room for a tray table. Recommended practice is to look behind you, recline slowly, and wait until service is over. Mia's concern about eating on a short flight matches that norm. Asking first is a courtesy rather than a formal requirement.",
-      "nuance": "Jake is right that the seat is designed to recline and he paid for it. Mia is right that the meal service is the accepted moment to stay upright. Waiting until the tray is cleared and reclining slowly covers both points.",
+      "winner": "B",
+      "short_answer": "Eating after 6 pm is not bad in itself; total daily calories decide weight, and Emily is closer to the evidence.",
+      "explanation": "Controlled studies that keep total calories equal find no consistent weight penalty for eating later. In a 2022 Harvard-linked trial, meal times were shifted with calories and activity identical, and the study found only changes in hunger and some metabolic measures, not a fixed rule that everything after 6 pm becomes fat. Mark's claim that everything eaten after 6 pm turns into fat has no support in the evidence. Emily's claim that total daily intake matters most matches the research.",
+      "nuance": "Mark is not entirely wrong that evening timing can matter in practice. Late eating was linked to more hunger and slightly lower calorie burn while awake in one lab study, and late-night snacking often adds calories on top of regular meals. Timing may be a small factor for some people, but it does not turn food into fat by itself.",
+      "sources": [
+        {
+          "title": "How can meal schedules affect your weight? - Harvard Health",
+          "url": "https://www.harvardhealth.org/healthy-aging-and-longevity/how-can-meal-schedules-affect-your-weight"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dishes",
+    "lang": "en",
+    "question": "One of us cooked dinner. Who does the dishes?",
+    "nicknameA": "Ben",
+    "nicknameB": "Chloe",
+    "positionA": "I spent two hours cooking. It's only fair that you do the dishes.",
+    "positionB": "I didn't ask for a dinner with ten pots. Whoever makes the mess cleans it up.",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Who washes up depends on what the two of you agreed about sharing the kitchen work, and no general rule settles it.",
+      "explanation": "This is about the relationship and what you expect from each other, not a fact that can be checked. Ben's argument is that cooking took real time and effort, so cleaning up is a fair return. Chloe's argument is that the person who creates the mess should clear it, and that she did not ask for a dinner with many pots. Both points are reasonable. A fair split could follow from a prior agreement, the size of the meal, or taking turns, and only the two of you can set that.",
+      "nuance": "Ben's effort in cooking is real and worth acknowledging, and Chloe's concern about the mess is also fair. Agreeing on a rule for next time, such as the cook choosing the menu with cleanup in mind or both sharing the work, may resolve this better than deciding who was right tonight.",
       "sources": []
     }
   },
@@ -57,6 +78,22 @@
     }
   },
   {
+    "id": "plane-seat",
+    "lang": "en",
+    "question": "Is it rude to recline your seat on a plane?",
+    "nicknameA": "Jake",
+    "nicknameB": "Mia",
+    "positionA": "I paid for the seat. The button is there for a reason, so I can use it.",
+    "positionB": "On a short flight, while I'm eating? At least ask the person behind you first.",
+    "verdict": {
+      "winner": "both",
+      "short_answer": "Reclining is allowed and not inherently rude, but doing it during a meal or without checking behind you is widely seen as inconsiderate, so both are partly right.",
+      "explanation": "This is a social convention, not a legal rule. Airlines generally permit reclining outside taxi, takeoff and landing, and the seat is built to recline, so Jake is right that he may use it. Travel etiquette guides consistently treat reclining during meal service as inconsiderate, because a reclined seat leaves little room for a tray table. Recommended practice is to look behind you, recline slowly, and wait until service is over. Mia's concern about eating on a short flight matches that norm. Asking first is a courtesy rather than a formal requirement.",
+      "nuance": "Jake is right that the seat is designed to recline and he paid for it. Mia is right that the meal service is the accepted moment to stay upright. Waiting until the tray is cleared and reclining slowly covers both points.",
+      "sources": []
+    }
+  },
+  {
     "id": "hot-dog",
     "lang": "en",
     "question": "Is a hot dog a sandwich?",
@@ -78,26 +115,83 @@
     }
   },
   {
-    "id": "hot-dog-uk",
+    "id": "after-six-uk",
     "lang": "uk",
-    "question": "Хот-дог це сендвіч?",
-    "nicknameA": "Максим",
-    "nicknameB": "Оля",
-    "positionA": "М'ясо всередині хліба. Це буквально і є сендвіч.",
-    "positionB": "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
+    "question": "Чи шкідливо їсти після шостої вечора?",
+    "nicknameA": "Олег",
+    "nicknameB": "Іра",
+    "positionA": "Після шостої все йде в жир. Увечері організм уже не витрачає енергію.",
+    "positionB": "Важить, скільки ти з'їв за день, а не о котрій годині.",
     "verdict": {
-      "winner": "A",
-      "short_answer": "За словником Merriam-Webster хот-дог у розрізаній булочці є сендвічем, тож Максим правий за визначенням.",
-      "explanation": "Merriam-Webster визначає сендвіч як «два або більше скибочок хліба або розрізану булочку з начинкою всередині». Хот-дог, подані в розрізаній булочці, під це визначення підпадають, і сам словник наводить цей приклад. Аргумент Олі про те, як люди замовляють їжу, не є критерієм для визначення слова. Водночас визначення не універсальне: Cambridge описує сендвіч як такий, що завжди складається з двох скибочок хліба, і тоді булочка не підходить. Тому спір стосується умовного визначення, а не фактичного питання.",
-      "nuance": "Оля має рацію в тому, що в побуті хот-дог зазвичай замовляють як окрему страву, а не як сендвіч. Перемога Максима стосується саме словникового визначення, яке не всі вживають однаково.",
+      "winner": "B",
+      "short_answer": "Ні, сама година не шкодить: важлива загальна кількість їжі за добу",
+      "explanation": "Вирішує загальна енергетична цінність з'їденого за добу. У контрольованому рандомізованому дослідженні (Cell Metabolism, 2022) учасники з однаковою калорійністю схудли однаково, незалежно від того, коли їли більшість калорій, і витрата енергії за добу не залежала від часу прийому їжі. Твердження, що після шостої «все йде в жир», не підтверджується. Організм витрачає енергію і вночі.",
+      "nuance": "Олег має частку правди: пізня їжа може посилювати голод наступного дня, а люди, які їдять пізно, часто з'їдають більше за день. Тож пізня вечеря може непомітно підштовхнути до зайвих калорій.",
       "sources": [
         {
-          "title": "Sandwich - Merriam-Webster",
-          "url": "https://www.merriam-webster.com/dictionary/sandwich"
+          "title": "Timing of daily calorie loading affects appetite and hunger responses without changes in energy metabolism in healthy subjects with obesity",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9605877/"
         },
         {
-          "title": "Sandwich History: 10 Words You Can Chew On - Merriam-Webster",
-          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+          "title": "Late night eating may cause greater weight gain – new research points to why",
+          "url": "https://theconversation.com/late-night-eating-may-cause-greater-weight-gain-new-research-points-to-why-192114"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dishes-uk",
+    "lang": "uk",
+    "question": "Один готував вечерю. Хто миє посуд?",
+    "nicknameA": "Сашко",
+    "nicknameB": "Ліна",
+    "positionA": "Я дві години готував. Справедливо, що посуд миєш ти.",
+    "positionB": "Я не просила вечерю на десять каструль. Посуд миє той, хто набруднив.",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Це питання про домовленість між вами, а не про факт, тож єдиного правильного рішення немає.",
+      "explanation": "Суперечка стосується того, як ви ділите побутові обов'язки. Жоден закон чи загальновизнана норма тут не вирішує. Сашко вказує на свої дві години роботи, Ліна на те, що вечеря була більшою, ніж вона просила. Обидві тези є суб'єктивними оцінками справедливості, а не перевірюваними фактами. Тому рішення має ухвалити пара, а не суддя.",
+      "nuance": "Сашко має підставу відчувати, що його зусилля варто врахувати. Ліна має підставу казати, що вона не погоджувалася на таку велику вечерю. Можна поєднати обидві позиції: наприклад, готує один, а миє другий, або посуд миють разом.",
+      "sources": []
+    }
+  },
+  {
+    "id": "split-bill-uk",
+    "lang": "uk",
+    "question": "Вечеря з друзями: ділити рахунок порівну чи кожен платить за своє?",
+    "nicknameA": "Дмитро",
+    "nicknameB": "Оксана",
+    "positionA": "Ділити порівну простіше, і друзі не рахують кожну гривню.",
+    "positionB": "Я взяла салат і воду, а вони стейки і вино. Чому я маю за це платити?",
+    "verdict": {
+      "winner": "undecidable",
+      "short_answer": "Єдиного правильного способу немає, усе залежить від домовленості між друзями.",
+      "explanation": "Це питання звички й домовленості, а не факт, тож перевірити його за джерелами неможливо. Дмитро має рацію, що поділ порівну найпростіший і не вимагає підрахунків. Оксана має рацію, що платити за чужі стейки і вино несправедливо, якщо вона їх не споживала. Розумний компроміс: заздалегідь домовитися про правила або окремо рахувати основні страви й напої, а решту ділити порівну.",
+      "nuance": "Дмитро має свою правоту: різниця часто невелика, а постійний підрахунок може зіпсувати вечір. Оксані варто сказати про свій підхід до замовлення заздалегідь, а не під час розрахунку.",
+      "sources": []
+    }
+  },
+  {
+    "id": "great-wall-uk",
+    "lang": "uk",
+    "question": "Чи видно Велику китайську стіну з космосу неозброєним оком?",
+    "nicknameA": "Тарас",
+    "nicknameB": "Соня",
+    "positionA": "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
+    "positionB": "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "Ні, Велику китайську стіну не видно з космосу неозброєним оком, її можна лише сфотографувати з телеоб'єктивом",
+      "explanation": "Астронавти, зокрема перший китайський космонавт Ян Лівей у 2003 році, заявляли, що стіни не бачили з орбіти неозброєним оком. Стіна дуже вузька, приблизно в десять разів вужча за те, що може розрізнити людське око з низької орбіти, а її колір майже не відрізняється від навколишнього ґрунту. Фото з МКС роблять за допомогою телеоб'єктива. Твердження, що це єдина рукотворна споруда, видна з космосу, також хибне, бо навіть більші споруди без оптики не видно.",
+      "nuance": "Тарас має рацію в тому, що стіну можна знайти на знімках з космосу, тож вона не є суцільною вигадкою. Помилка лише в тому, що її не видно оком, і в тому, що вона єдина така споруда.",
+      "sources": [
+        {
+          "title": "Can you really see the Great Wall of China from space? (Sky at Night Magazine)",
+          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+        },
+        {
+          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
         }
       ]
     }
@@ -124,26 +218,26 @@
     }
   },
   {
-    "id": "great-wall-uk",
+    "id": "hot-dog-uk",
     "lang": "uk",
-    "question": "Чи видно Велику китайську стіну з космосу неозброєним оком?",
-    "nicknameA": "Тарас",
-    "nicknameB": "Соня",
-    "positionA": "Звісно. Це єдина споруда, яку видно з космосу, це всі знають.",
-    "positionB": "Це міф. Стіна вузька і такого ж кольору, як земля навколо.",
+    "question": "Хот-дог це сендвіч?",
+    "nicknameA": "Максим",
+    "nicknameB": "Оля",
+    "positionA": "М'ясо всередині хліба. Це буквально і є сендвіч.",
+    "positionB": "Ніхто не замовляє в ресторані сендвіч, щоб отримати хот-дог.",
     "verdict": {
-      "winner": "B",
-      "short_answer": "Ні, Велику китайську стіну не видно з космосу неозброєним оком, її можна лише сфотографувати з телеоб'єктивом",
-      "explanation": "Астронавти, зокрема перший китайський космонавт Ян Лівей у 2003 році, заявляли, що стіни не бачили з орбіти неозброєним оком. Стіна дуже вузька, приблизно в десять разів вужча за те, що може розрізнити людське око з низької орбіти, а її колір майже не відрізняється від навколишнього ґрунту. Фото з МКС роблять за допомогою телеоб'єктива. Твердження, що це єдина рукотворна споруда, видна з космосу, також хибне, бо навіть більші споруди без оптики не видно.",
-      "nuance": "Тарас має рацію в тому, що стіну можна знайти на знімках з космосу, тож вона не є суцільною вигадкою. Помилка лише в тому, що її не видно оком, і в тому, що вона єдина така споруда.",
+      "winner": "A",
+      "short_answer": "За словником Merriam-Webster хот-дог у розрізаній булочці є сендвічем, тож Максим правий за визначенням.",
+      "explanation": "Merriam-Webster визначає сендвіч як «два або більше скибочок хліба або розрізану булочку з начинкою всередині». Хот-дог, подані в розрізаній булочці, під це визначення підпадають, і сам словник наводить цей приклад. Аргумент Олі про те, як люди замовляють їжу, не є критерієм для визначення слова. Водночас визначення не універсальне: Cambridge описує сендвіч як такий, що завжди складається з двох скибочок хліба, і тоді булочка не підходить. Тому спір стосується умовного визначення, а не фактичного питання.",
+      "nuance": "Оля має рацію в тому, що в побуті хот-дог зазвичай замовляють як окрему страву, а не як сендвіч. Перемога Максима стосується саме словникового визначення, яке не всі вживають однаково.",
       "sources": [
         {
-          "title": "Can you really see the Great Wall of China from space? (Sky at Night Magazine)",
-          "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space"
+          "title": "Sandwich - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/dictionary/sandwich"
         },
         {
-          "title": "Is it Really Possible to See the Great Wall of China from Space with a Naked Eye?",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694"
+          "title": "Sandwich History: 10 Words You Can Chew On - Merriam-Webster",
+          "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
         }
       ]
     }
