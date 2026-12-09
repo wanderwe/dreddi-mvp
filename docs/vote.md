@@ -1,6 +1,7 @@
-# «Хто правий? Тобі вирішувати» (since 2026-12-09)
+# «Хто правий? Твоє слово» (since 2026-12-09)
 
-The title: «Голосуй» sounded like a political call; plain «Хто правий?» was the dispute form's title too.
+The title: «Голосуй» sounded like a political call; plain «Хто правий?» was the dispute form's title too; «Тобі вирішувати» put the decision on the person, while
+Dreddi decides and the person only has a say.
 
 Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and needs no account.
 

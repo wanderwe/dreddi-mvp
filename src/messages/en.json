@@ -1728,7 +1728,7 @@
     }
   },
   "vote": {
-    "title": "Who's right? Your call",
+    "title": "Who's right? Your say",
     "subtitle": "Pick a side and see what Dreddi decided",
     "both": "Both",
     "votes": "Votes: {split}",
