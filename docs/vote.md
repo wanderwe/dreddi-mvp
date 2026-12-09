@@ -15,7 +15,9 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
   N»), then «Ти думаєш, як Дредді» / «Дредді вирішив інакше» (not «Дредді з тобою згоден»: Dreddi is the measure, not the one agreeing), or «Тут Дредді не обрав сторону, вирішують
   голоси» when he picked no side, his short answer, «Повний вердикт →» and «Далі».
 - «Збіг з Дредді: n з m» in the corner counts only disputes where Dreddi took a side (A, B or both).
-- The last card: «Усі суперечки розсуджено» and «Розсудити свою суперечку». Sharing the score was dropped:
+- The last card: «Поки що це всі суперечки» and «Розсудити свою суперечку». It says nothing about what the person
+  did (they may have skipped every card, and with hundreds of disputes skipping is normal); the score is already
+  in the corner. Sharing the score was dropped:
   «1 з 3» says little. Next: «Спитати друга» on a card, a link to that dispute with its own preview image.
 - `/vote/<id>`: the deck starting from that dispute if it is not voted yet, for links from reels.
 - Home: «Твоє слово в чужих суперечках →» (was «Голосувати в інших суперечках», unclear next to «Мої суперечки») in the «Хто правий?» block. A tab in the home card was tried on

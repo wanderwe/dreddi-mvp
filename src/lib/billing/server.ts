@@ -55,12 +55,13 @@ async function casesOpenedSince(userId: string, from: Date) {
   return casesOpenedBy(userId, from, rows ?? [], promises ?? []);
 }
 
-// Whether this browser already took part in a dispute without an account.
+// Whether this browser already took part in a dispute. Also one that has since moved to an account (sign-in
+// keeps the browser's secret_hash on the row): otherwise signing out gave the same browser another free one.
 async function guestTookPart(secretHash: string) {
   const admin = getAdminClient();
   const [{ count: sides }, { count: chats }] = await Promise.all([
-    admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("secret_hash", secretHash).is("user_id", null),
-    admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_secret_hash", secretHash).is("creator_user_id", null),
+    admin.from("quick_dispute_parties").select("id", { count: "exact", head: true }).eq("secret_hash", secretHash),
+    admin.from("quick_chat_disputes").select("id", { count: "exact", head: true }).eq("creator_secret_hash", secretHash),
   ]);
   return (sides ?? 0) + (chats ?? 0) > 0;
 }
