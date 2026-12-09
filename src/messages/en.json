@@ -1618,7 +1618,7 @@
     "format": {
       "duo": "Both of us",
       "solo": "Just me",
-      "label": "Who will Dreddi hear",
+      "label": "Who will Dreddi hear from",
       "chat": "Group chat",
       "chatHint": "Drop the link in a chat, everyone picks a position, Dreddi decides"
     },
