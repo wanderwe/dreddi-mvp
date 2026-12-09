@@ -45,7 +45,6 @@ export type LandingCopy = {
     shortLabel: string;
     overviewLabel: string;
     live: string;
-    signIn: string;
     demoBadge: string;
     cards: {
       confirmed: string;
@@ -143,7 +142,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       shortLabel: "Репутація",
       overviewLabel: "Огляд обіцянок",
       live: "Наживо",
-      signIn: "Увійдіть, щоб бачити оновлення",
       demoBadge: "Приклад профілю",
       cards: {
         confirmed: "Дотримано",
@@ -237,7 +235,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       shortLabel: "Reputation",
       overviewLabel: "Promises overview",
       live: "Live",
-      signIn: "Sign in to see updates",
       demoBadge: "Demo profile",
       cards: {
         confirmed: "Fulfilled",

@@ -146,6 +146,7 @@
       "more": "Get more disputes",
       "change": "Change plan",
       "manage": "Manage subscription",
+      "support": "Billing questions:",
       "next": "Next payment {price} on {date}",
       "ends": "Subscription canceled, {plan} stays active until {date}",
       "pastDue": "We couldn't charge your card. Update it in Manage subscription.",
@@ -1708,7 +1709,7 @@
     "notes": {
       "cancel": "Cancel anytime",
       "refund": "14-day money-back guarantee",
-      "paddle": "Payments are handled by Paddle.com, the official reseller of Dreddi (Merchant of Record). Taxes may apply at checkout depending on your country."
+      "merchant": "Payments are handled by Creem (creem.io), the official reseller of Dreddi (Merchant of Record). Taxes may apply at checkout depending on your country."
     },
     "upgrade": "Upgrade to {plan}",
     "requested": "We're still setting up payments. Your request for {plan} is saved, and we'll email you once you can pay.",

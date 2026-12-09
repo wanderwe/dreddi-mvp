@@ -14,7 +14,7 @@ import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 
 // In profile settings, a section like the ones above it: «Тариф» opens to the plan, disputes used this
 // month and a button to /pricing that closes the panel (it lives in a sheet), and, for a subscriber,
-// also «Керувати підпискою» to Paddle's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
+// also «Керувати підпискою» to the payment provider's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
 
 const planName = (plan: string) => plan.charAt(0).toUpperCase() + plan.slice(1);
 
@@ -110,9 +110,16 @@ export function PlanSummary({
                   {billingLine}
                 </p>
               )}
+              {/* The support address inside the signed-in part of the site, where payment providers look for it. */}
+              <p className="text-xs text-tone-400">
+                {t("profileSettings.plan.support")}{" "}
+                <a href="mailto:support@dreddi.com" className="text-tone-200 underline-offset-4 hover:text-accent-200 hover:underline">
+                  support@dreddi.com
+                </a>
+              </p>
             </div>
             {/* A subscriber changes the plan on /pricing (Plus ↔ Pro, with the charge shown first) and the
-                card, invoices or cancellation in Paddle's portal. */}
+                card, invoices or cancellation in the payment provider's portal. */}
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <SheetClose asChild>
                 <LocalizedLink

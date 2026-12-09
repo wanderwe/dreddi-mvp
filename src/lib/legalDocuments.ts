@@ -13,21 +13,21 @@ const LEGAL_DOCUMENTS: Record<LegalDocumentType, Record<string, { title: string;
   privacy: {
     en: {
       title: "Privacy Policy",
-      updatedAt: "2026-12-03",
+      updatedAt: "2026-12-09",
     },
     uk: {
       title: "Політика конфіденційності",
-      updatedAt: "2026-12-03",
+      updatedAt: "2026-12-09",
     },
   },
   terms: {
     en: {
       title: "Terms of Service",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-09",
     },
     uk: {
       title: "Умови користування",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-09",
     },
   },
 };

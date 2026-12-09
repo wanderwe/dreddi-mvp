@@ -751,7 +751,8 @@ export default function Home() {
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-white/5 px-2.5 py-1 text-[11px] text-tone-300 ring-1 ring-tone-white/10">
                       <span className="h-1.5 w-1.5 rounded-full bg-tone-400/70" />
-                      {copy.score.signIn}
+                      {/* A guest sees made-up numbers: say so, so they never pass for real stats. */}
+                      {copy.score.demoBadge}
                     </span>
                   )}
                 </div>

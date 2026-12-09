@@ -21,7 +21,7 @@ You are responsible for what you post. We may hide or remove content that breaks
 The bot is also subject to Telegram's rules. When you call Dreddi into a group, make sure the members don't mind.
 
 ## Plans and payment
-Promises are free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month, with prices on the Pricing page. Taxes may be added at checkout depending on your country. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+Promises are free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month, with prices on the Pricing page. Taxes may be added at checkout depending on your country. Payments are handled by Creem (creem.io), our official reseller and the Merchant of Record for all our orders. Creem processes orders, charges taxes and handles refunds.
 
 ## What counts as a dispute
 - A dispute you create on the site: for two or for a chat.
@@ -37,7 +37,7 @@ Not counted: joining someone else's dispute, a vote or argument in a chat disput
 - You can cancel anytime, and your plan stays active until the end of the paid month. Then your account moves to Free, and disputes already used this calendar month count toward its limit.
 
 ## Refunds
-If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com or contact us through paddle.net. After a refund, your account moves back to Free.
+If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com. After a refund, your account moves back to Free.
 
 ## Limitations
 The service is provided "as is". The number of disputes a month depends on your plan, and calls to Dreddi are limited per day for everyone.

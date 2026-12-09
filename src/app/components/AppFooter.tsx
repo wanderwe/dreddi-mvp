@@ -59,6 +59,10 @@ export function AppFooter() {
           <LocalizedLink href="/pricing" className="transition hover:text-accent-200">
             {t("nav.pricing")}
           </LocalizedLink>
+          {/* The support address in sight on every page, signed in or not: payment providers check for it. */}
+          <a href="mailto:support@dreddi.com" className="transition hover:text-accent-200">
+            support@dreddi.com
+          </a>
           {shortSha && (
             <span className="text-[10px] uppercase tracking-[0.15em] text-tone-500">
               build {shortSha}

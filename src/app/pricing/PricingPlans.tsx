@@ -244,7 +244,7 @@ export function PricingPlans() {
           ))}
         </p>
         <p className="mx-auto max-w-xl text-xs text-tone-500">
-          {t("pricing.notes.paddle")}
+          {t("pricing.notes.merchant")}
         </p>
       </div>
     </div>
