@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check } from "lucide-react";
 import {
   decideFetch,
@@ -50,6 +51,13 @@ export function PricingPlans() {
   const accountPlan = account?.billing?.plan ?? account?.plan;
   const highlightedPlan: Plan =
     accountPlan && SHOWN.includes(accountPlan) ? accountPlan : "pro";
+  // Moving down from a paid plan: «Перейти на», never «Upgrade to».
+  const isLower = (plan: Plan) =>
+    accountPlan ? RANK[plan] < RANK[accountPlan] : false;
+  const labelFor = (plan: Plan) =>
+    t(isLower(plan) ? "pricing.switchTo" : "pricing.upgrade", {
+      plan: planName(plan),
+    });
 
   // Back from Creem's checkout (/pricing?paid=plus): say the payment went through while the webhook
   // sets the plan. Read once from the address, then removed, so a reload does not say it again.
@@ -134,11 +142,8 @@ export function PricingPlans() {
               : null;
           const highlighted = plan === highlightedPlan;
           const buttonClass = `${best ? primaryButtonClass : secondaryButtonClass} w-full text-center`;
-          // Moving down from a paid plan: «Перейти на», never «Upgrade to».
-          const lower = accountPlan ? RANK[plan] < RANK[accountPlan] : false;
-          const actionLabel = t(lower ? "pricing.switchTo" : "pricing.upgrade", {
-            plan: planName(plan),
-          });
+          const lower = isLower(plan);
+          const actionLabel = labelFor(plan);
           return (
             <section
               key={plan}
@@ -187,37 +192,6 @@ export function PricingPlans() {
                     <p className="text-sm text-tone-300">
                       {t(lower ? "pricing.switched" : "pricing.paid")}
                     </p>
-                  ) : pending?.plan === plan ? (
-                    <div className="space-y-3">
-                      <p className="text-sm text-tone-200">
-                        {pending.charge > 0
-                          ? t("pricing.confirmUp", {
-                              amount: money(pending.charge, pending.currency),
-                              price: usd(price),
-                            })
-                          : t("pricing.confirmDown", { price: usd(price) })}
-                      </p>
-                      <div className="flex flex-col gap-3">
-                        <button
-                          type="button"
-                          className={`${primaryButtonClass} w-full text-center`}
-                          disabled={sending !== null}
-                          onClick={() => void switchPlan(plan)}
-                        >
-                          {pending.charge > 0
-                            ? t("pricing.confirm")
-                            : t("pricing.switchTo", { plan: planName(plan) })}
-                        </button>
-                        <button
-                          type="button"
-                          className={`${secondaryButtonClass} w-full text-center`}
-                          disabled={sending !== null}
-                          onClick={() => setPending(null)}
-                        >
-                          {t("pricing.cancel")}
-                        </button>
-                      </div>
-                    </div>
                   ) : requestedPlan === plan && !account?.checkout ? (
                     // Once asked for, the plan's button gives way to the note, so the card keeps its height.
                     <p className="text-sm text-tone-300">
@@ -231,7 +205,7 @@ export function PricingPlans() {
                     <button
                       type="button"
                       className={buttonClass}
-                      disabled={sending !== null || signedIn === null}
+                      disabled={sending !== null || pending !== null || signedIn === null}
                       onClick={() => void upgrade(plan)}
                     >
                       {actionLabel}
@@ -243,6 +217,71 @@ export function PricingPlans() {
           );
         })}
       </div>
+
+      {pending &&
+        createPortal(
+          // The switch is confirmed in a window over the page: the cards keep their height and no
+          // other plan's button can be pressed meanwhile. Esc or a click outside closes it.
+          <div
+            className="fixed inset-0 z-[10020] flex items-center justify-center p-4"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && sending === null) setPending(null);
+            }}
+          >
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden
+              className="absolute inset-0 cursor-default bg-tone-950/80 backdrop-blur-sm"
+              onClick={() => sending === null && setPending(null)}
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="plan-switch-title"
+              className="relative z-10 w-full max-w-sm space-y-4 rounded-2xl border border-tone-white/10 bg-[var(--surface-popover)] p-5 shadow-2xl shadow-tone-black/60"
+            >
+              <h3
+                id="plan-switch-title"
+                className="text-base font-semibold text-tone-white"
+              >
+                {`${labelFor(pending.plan)}?`}
+              </h3>
+              <p className="text-sm text-tone-200">
+                {pending.charge > 0
+                  ? t("pricing.confirmUp", {
+                      amount: money(pending.charge, pending.currency),
+                      price: usd(PLAN_PRICES_USD[pending.plan] ?? 0),
+                    })
+                  : t("pricing.confirmDown", {
+                      price: usd(PLAN_PRICES_USD[pending.plan] ?? 0),
+                    })}
+              </p>
+              <div className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  autoFocus
+                  className={`${primaryButtonClass} w-full text-center`}
+                  disabled={sending !== null}
+                  onClick={() => void switchPlan(pending.plan)}
+                >
+                  {pending.charge > 0
+                    ? t("pricing.confirm")
+                    : t("pricing.switchTo", { plan: planName(pending.plan) })}
+                </button>
+                <button
+                  type="button"
+                  className={`${secondaryButtonClass} w-full text-center`}
+                  disabled={sending !== null}
+                  onClick={() => setPending(null)}
+                >
+                  {t("pricing.cancel")}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
 
       <div className="space-y-4 text-center">
         <p className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-tone-200">
