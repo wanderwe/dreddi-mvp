@@ -24,7 +24,7 @@ The bot is also subject to Telegram's rules. When you call Dreddi into a group, 
 Promises are free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month, with prices on the Pricing page. Taxes may be added at checkout depending on your country. Payments are handled by Creem (creem.io), our official reseller and the Merchant of Record for all our orders. Creem processes orders, charges taxes and handles refunds.
 
 ## What counts as a dispute
-- A dispute you create on the site, one-on-one or in a group chat.
+- A dispute you create on the site: one-on-one, just you (you describe both sides), or in a group chat.
 - Contacting Dreddi in Promise arbitration when there is another side. It counts once per promise, for whoever contacted Dreddi first.
 
 Not counted: joining someone else's dispute, a vote or argument in a chat dispute, the other side's replies in arbitration, approving a ruling, and the “Dreddi check” on a promise to yourself.
