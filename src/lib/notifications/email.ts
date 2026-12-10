@@ -142,19 +142,19 @@ const resolveEmailCopy = (payload: EmailPayload) => {
   switch (payload.type) {
     case "invite": {
       const content = renderTemplate({
-        heading: "You have a new deal invite",
+        heading: "You've been invited to a promise",
         message: payload.body || "Open the invite to accept or decline.",
         ctaLabel: "Review invite",
         ctaUrl,
         manageUrl,
       });
-      return { subject: "New Dreddi invite", ...content };
+      return { subject: "You've been invited to a promise", ...content };
     }
     case "accepted": {
       const content = renderTemplate({
         heading: "Your invite was accepted",
-        message: payload.body || "Your counterparty accepted the invite.",
-        ctaLabel: "Open deal",
+        message: payload.body || "The other person accepted your invite.",
+        ctaLabel: "Open promise",
         ctaUrl,
         manageUrl,
       });
@@ -163,7 +163,7 @@ const resolveEmailCopy = (payload: EmailPayload) => {
     case "invite_declined": {
       const content = renderTemplate({
         heading: "Your invite was declined",
-        message: payload.body || "Your counterparty declined the invite.",
+        message: payload.body || "The other person declined your invite.",
         ctaLabel: "View details",
         ctaUrl,
         manageUrl,
@@ -194,7 +194,7 @@ const resolveEmailCopy = (payload: EmailPayload) => {
       const content = renderTemplate({
         heading: "Final reminder: confirm or dispute",
         message: payload.body || "The promise will soon be counted as kept without your answer.",
-        ctaLabel: "Review outcome",
+        ctaLabel: "Review",
         ctaUrl,
         manageUrl,
       });
@@ -214,46 +214,46 @@ const resolveEmailCopy = (payload: EmailPayload) => {
     case "completion_waiting": {
       const content = renderTemplate({
         heading: "Action needed: confirm or dispute",
-        message: payload.body || "The other side asked you to review completion.",
-        ctaLabel: "Review outcome",
+        message: payload.body || "The other side marked the promise as done. Confirm or dispute it.",
+        ctaLabel: "Review",
         ctaUrl,
         manageUrl,
       });
-      return { subject: "Completion review reminder", ...content };
+      return { subject: "Confirm or dispute", ...content };
     }
     case "reminder_due_24h":
     case "due_soon": {
       const content = renderTemplate({
-        heading: "Deadline in 24 hours",
-        message: payload.body || "This deal is due soon.",
-        ctaLabel: "Review deadline",
+        heading: "Due in less than a day",
+        message: payload.body || "Your promise is due soon.",
+        ctaLabel: "Open promise",
         ctaUrl,
         manageUrl,
       });
-      return { subject: "Deal due soon", ...content };
+      return { subject: "Due in less than a day", ...content };
     }
     case "reminder_manual": {
       const content = renderTemplate({
-        heading: "Reminder from your counterparty",
-        message: payload.body || "The other side sent a reminder for this deal.",
-        ctaLabel: "Open deal",
+        heading: "A reminder from the other side",
+        message: payload.body || "The other side sent you a reminder about your promise.",
+        ctaLabel: "Open promise",
         ctaUrl,
         manageUrl,
       });
-      return { subject: "Deal reminder", ...content };
+      return { subject: "Promise reminder", ...content };
     }
     case "reminder_overdue":
     case "deadline_passed":
     case "reminder_deadline":
     case "overdue": {
       const content = renderTemplate({
-        heading: "Deal is overdue",
-        message: payload.body || "This deal is overdue and needs your action.",
-        ctaLabel: "Take action",
+        heading: "Promise overdue",
+        message: payload.body || "The deadline has passed. Open the promise to see what's next.",
+        ctaLabel: "Open promise",
         ctaUrl,
         manageUrl,
       });
-      return { subject: "Deal overdue", ...content };
+      return { subject: "Promise overdue", ...content };
     }
     case "admin_new_feedback": {
       const content = renderTemplate({

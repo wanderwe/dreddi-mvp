@@ -176,7 +176,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
   },
   en: {
     hero: {
-      eyebrow: "A lightweight deal tracker",
+      eyebrow: "A lightweight promise tracker",
       headline: "Promised? Dreddi knows",
       description: "The witness and referee you never had.\nDreddi remembers every promise, sends reminders on time and\u00a0fairly\u00a0decides who's right.",
       socialLabel: "More real-life stories",
@@ -189,7 +189,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         "You agree on deadlines, but nothing is signed yet",
         "Money, time, or reputation is at stake",
         "You hear “let’s just agree for now”",
-        "You don’t want lawyers yet — but don’t want chaos either"
+        "You don’t want lawyers yet, but you don’t want chaos either"
       ],
       scenariosTitle: "Typical scenarios",
       scenarios: [
@@ -211,7 +211,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         "Confirmations build the reputation score"
       ],
       outcomeTitle: "Public profile",
-      outcomeDescription: "Shows fulfilled and disputed deals",
+      outcomeDescription: "Shows kept and disputed promises",
       cta: "View example profile"
     },
     cta: {
@@ -227,7 +227,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     errors: {
       userSession: "We couldn’t load your user session",
-      notAuthenticated: "Not authenticated",
+      notAuthenticated: "You're not signed in",
       reputation: "We couldn’t load reputation"
     },
     score: {
@@ -237,12 +237,12 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       live: "Live",
       demoBadge: "Demo profile",
       cards: {
-        confirmed: "Fulfilled",
+        confirmed: "Kept",
         disputed: "Disputed"
       },
       onTime: {
-        label: "On-time outcomes",
-        helper: "Only fulfilled deals with a due date count here",
+        label: "Kept on time",
+        helper: "Only kept promises with a deadline count here",
         empty: "No data yet"
       }
     },
@@ -261,7 +261,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       status: {
         active: "Active",
         completedByPromisor: "Awaiting review",
-        confirmed: "Fulfilled",
+        confirmed: "Kept",
         disputed: "Disputed",
         declined: "Declined"
       }

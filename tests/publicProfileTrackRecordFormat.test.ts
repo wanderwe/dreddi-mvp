@@ -32,5 +32,5 @@ test("public profile track record card renders pace value with secondary per-mon
   assert.equal(ukMessages.publicProfile.reputationDetails.trackRecord.perMonthUnit, "/ місяць");
   assert.equal(ukMessages.publicProfile.reputationDetails.trackRecord.activeDays, "активність {count} {label}");
   assert.equal(enMessages.publicProfile.reputationDetails.trackRecord.perMonthUnit, "/ month");
-  assert.equal(enMessages.publicProfile.reputationDetails.trackRecord.activeDays, "active {count} {label}");
+  assert.equal(enMessages.publicProfile.reputationDetails.trackRecord.activeDays, "active for {count} {label}");
 });

@@ -19,12 +19,12 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     invite: {
       title: "New agreement invitation",
-      body: "Confirm only if you’re ready to take responsibility",
+      body: "Accept only if you're ready to commit",
       ctaLabel: "Review",
     },
     invite_followup: {
       title: "Agreement confirmed",
-      body: "Responsibility is now active",
+      body: "The promise is now active",
       ctaLabel: "Open",
     },
     invite_declined: {
@@ -39,42 +39,42 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     due_soon: {
       title: "Deadline approaching",
-      body: "The due date is within 24 hours. Check the agreement details and plan completion.",
+      body: "It's due within 24 hours. Check the details and plan to finish it.",
       ctaLabel: "View",
     },
     overdue: {
       title: "Agreement is overdue",
-      body: "The due date has passed. Review the agreement and mark it completed if it’s done",
+      body: "The due date has passed. If it's done, mark it as done.",
       ctaLabel: "Open",
     },
     marked_completed: {
       title: "Action needed",
-      body: "Agreement marked completed. Confirm or dispute.",
+      body: "Marked as done. Confirm or dispute it.",
       ctaLabel: "Review",
     },
     confirmed: {
-      title: "Outcome confirmed",
-      body: "The other party confirmed completion. Review the outcome details.",
+      title: "Promise kept",
+      body: "The other side confirmed the promise was kept.",
       ctaLabel: "View",
     },
     disputed: {
-      title: "Outcome disputed",
-      body: "The deal was marked as not delivered",
+      title: "Promise disputed",
+      body: "The promise was marked as not kept",
       ctaLabel: "View",
     },
     public_agreement_accepted: {
       title: "Public agreement accepted",
-      body: "The public agreement was accepted by the responsible side",
+      body: "The person making the promise accepted it",
       ctaLabel: "Open",
     },
     public_agreement_completed: {
-      title: "Agreement marked as completed",
-      body: "The responsible side marked the agreement as completed",
+      title: "Marked as done",
+      body: "The person who promised marked it as done",
       ctaLabel: "Open",
     },
     public_agreement_fulfilled: {
-      title: "Agreement fulfilled",
-      body: "The agreement was fulfilled",
+      title: "Promise kept",
+      body: "The promise was kept",
       ctaLabel: "Open",
     },
     public_agreement_disputed: {
@@ -141,17 +141,17 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     reminder_deadline: {
       title: "Deadline passed",
-      body: "The deadline has passed. Review the agreement and complete the needed actions",
+      body: "The deadline has passed. Open the promise to see what's next.",
       ctaLabel: "Open",
     },
     manual_reminder: {
       title: "Agreement reminder",
-      body: "Review the agreement and mark it completed if it’s done",
+      body: "If it's done, mark it as done.",
       ctaLabel: "Open",
     },
     reminder_overdue: {
       title: "Agreement is overdue",
-      body: "The due date has passed. Review the agreement and mark it completed if it’s done",
+      body: "The due date has passed. If it's done, mark it as done.",
       ctaLabel: "Open",
     },
     reminder_manual: {
@@ -161,37 +161,37 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     completion_waiting: {
       title: "Action needed",
-      body: "Agreement marked completed. Confirm or dispute.",
+      body: "Marked as done. Confirm or dispute it.",
       ctaLabel: "Review",
     },
     completion_followup: {
-      title: "Outcome confirmed",
-      body: "The other party confirmed completion. Review the outcome details.",
+      title: "Promise kept",
+      body: "The other side confirmed the promise was kept.",
       ctaLabel: "View",
     },
     dispute: {
-      title: "Outcome disputed",
-      body: "The deal was marked as not delivered",
+      title: "Promise disputed",
+      body: "The promise was marked as not kept",
       ctaLabel: "View",
     },
     invite_withdrawn: {
       title: "Agreement withdrawn",
-      body: "The agreement was withdrawn by the creator before acceptance.",
+      body: "The promise was withdrawn before anyone accepted it.",
       ctaLabel: "View",
     },
     counter_condition_proposed: {
-      title: "Counter-obligation proposed",
+      title: "Condition proposed",
       body: "Review and confirm or cancel the agreement.",
       ctaLabel: "Review",
     },
     counter_condition_confirmed: {
-      title: "Counter-obligation confirmed",
+      title: "Condition accepted",
       body: "The agreement is now active.",
       ctaLabel: "Open",
     },
     counter_condition_rejected: {
       title: "Agreement cancelled",
-      body: "The creator did not accept your obligation.",
+      body: "Your condition wasn't accepted.",
       ctaLabel: "Open",
     },
     completion_final_notice: {
@@ -238,12 +238,12 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     invite: {
       title: "Запрошення до домовленості",
-      body: "Підтверджуйте лише якщо готові взяти відповідальність",
+      body: "Приймайте, лише якщо готові взятися",
       ctaLabel: "Переглянути",
     },
     invite_followup: {
       title: "Домовленість підтверджено",
-      body: "Відповідальність активна",
+      body: "Обіцянка активна",
       ctaLabel: "Відкрити",
     },
     invite_declined: {
@@ -258,7 +258,7 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
     },
     due_soon: {
       title: "Наближається дедлайн",
-      body: "Дедлайн уже в межах 24 годин. Перегляньте деталі угоди та сплануйте завершення.",
+      body: "До дедлайну менше доби. Перегляньте деталі й сплануйте, коли завершите.",
       ctaLabel: "Переглянути",
     },
     overdue: {
@@ -272,23 +272,23 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
       ctaLabel: "Перевірити",
     },
     confirmed: {
-      title: "Результат підтверджено",
-      body: "Інша сторона підтвердила виконання. Перегляньте деталі результату.",
+      title: "Обіцянку дотримано",
+      body: "Інша сторона підтвердила, що обіцянку дотримано.",
       ctaLabel: "Переглянути",
     },
     disputed: {
-      title: "Результат оскаржено",
-      body: "Угоду позначено як не виконану",
+      title: "Обіцянку оскаржено",
+      body: "Обіцянку позначено як не дотриману",
       ctaLabel: "Переглянути",
     },
     public_agreement_accepted: {
       title: "Публічну угоду прийнято",
-      body: "Публічну угоду прийнято відповідальною стороною",
+      body: "Той, хто обіцяє, прийняв обіцянку",
       ctaLabel: "Відкрити",
     },
     public_agreement_completed: {
       title: "Угоду позначено як виконану",
-      body: "Відповідальна сторона позначила угоду як виконану",
+      body: "Той, хто обіцяв, позначив обіцянку виконаною",
       ctaLabel: "Відкрити",
     },
     public_agreement_fulfilled: {
@@ -382,33 +382,33 @@ const copyByLocale: Record<NotificationLocale, Record<NotificationType, Notifica
       ctaLabel: "Перевірити",
     },
     completion_followup: {
-      title: "Результат підтверджено",
-      body: "Інша сторона підтвердила виконання. Перегляньте деталі результату.",
+      title: "Обіцянку дотримано",
+      body: "Інша сторона підтвердила, що обіцянку дотримано.",
       ctaLabel: "Переглянути",
     },
     dispute: {
-      title: "Результат оскаржено",
-      body: "Угоду позначено як не виконану",
+      title: "Обіцянку оскаржено",
+      body: "Обіцянку позначено як не дотриману",
       ctaLabel: "Переглянути",
     },
     invite_withdrawn: {
       title: "Угоду відкликано",
-      body: "Угоду відкликав ініціатор до прийняття.",
+      body: "Обіцянку відкликали до того, як її прийняли.",
       ctaLabel: "Переглянути",
     },
     counter_condition_proposed: {
-      title: "Запропоновано зустрічне зобов'язання",
+      title: "Запропоновано умову",
       body: "Перегляньте та підтвердіть або скасуйте угоду.",
       ctaLabel: "Переглянути",
     },
     counter_condition_confirmed: {
-      title: "Зустрічне зобов'язання підтверджено",
+      title: "Умову прийнято",
       body: "Угода тепер активна.",
       ctaLabel: "Відкрити",
     },
     counter_condition_rejected: {
       title: "Домовленість скасовано",
-      body: "Автор не прийняв ваше зобов'язання.",
+      body: "Вашу умову не прийняли.",
       ctaLabel: "Відкрити",
     },
     completion_final_notice: {

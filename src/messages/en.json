@@ -1,6 +1,6 @@
 {
   "status": {
-    "fulfilled": "Fulfilled"
+    "fulfilled": "Kept"
   },
   "nav": {
     "myPromises": "Promises",
@@ -13,7 +13,7 @@
     "notifications": "Notifications",
     "switchLanguage": "Switch language",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
+    "terms": "Terms of Service",
     "actionQueueBadge": "Action required",
     "sendFeedback": "Send feedback",
     "groups": "Groups",
@@ -86,7 +86,7 @@
     "copyLink": "Copy link",
     "copySuccess": "Copied",
     "identityLabel": "How others see you",
-    "domainsLabel": "Fields of activity",
+    "domainsLabel": "What you do",
     "displayNameLabel": "Display name",
     "displayNamePlaceholder": "Enter a name or brand",
     "displayNameHelper": "This name is shown in public profiles and promises.\nIf left blank, @handle will be shown.",
@@ -107,7 +107,7 @@
     "loading": "Loading profile…",
     "errors": {
       "unavailable": "Authentication is unavailable in this preview",
-      "notAuthenticated": "Not authenticated",
+      "notAuthenticated": "You're not signed in",
       "copyFailed": "Failed to copy link",
       "saveFailed": "Failed to update profile",
       "displayNameLength": "Display name must be 2–40 characters",
@@ -132,9 +132,9 @@
     "pushDenied": "Notifications are blocked in this browser. Allow them in the site settings for dreddi.com.",
     "pushUnsupported": "This browser doesn't support notifications",
     "emailLabel": "Email notifications",
-    "emailDescription": "Transactional emails for invites and deadline reminders",
+    "emailDescription": "Emails about invites and deadline reminders",
     "deadlineLabel": "Deadline reminders",
-    "deadlineDescription": "When enabled, you receive reminders before a promise with a deadline ends",
+    "deadlineDescription": "Get reminders before a promise is due",
     "save": "Save",
     "plan": {
       "title": "Plan",
@@ -148,7 +148,7 @@
       "manage": "Manage subscription",
       "support": "Billing questions:",
       "next": "Next payment {price} on {date}",
-      "ends": "Subscription canceled, {plan} stays active until {date}",
+      "ends": "Your subscription is canceled. {plan} stays active until {date}.",
       "pastDue": "We couldn't charge your card. Update it in Manage subscription.",
       "view": "View plans"
     }
@@ -161,7 +161,7 @@
       "deal": "promise"
     },
     "entityPublic": {
-      "deal": "Public Promise"
+      "deal": "Public promise"
     },
     "entityNew": {
       "deal": "New promise"
@@ -171,9 +171,9 @@
     },
     "roles": {
       "deal": {
-        "creator": "Creator",
+        "creator": "Created by",
         "creatorLabel": "Created by",
-        "executor": "Executor"
+        "executor": "Promised by"
       }
     },
     "overview": {
@@ -205,12 +205,12 @@
       "active": "Active",
       "pendingConfirmation": "Awaiting confirmation",
       "waitingConfirmation": "Awaiting confirmation",
-      "confirmed": "Fulfilled",
+      "confirmed": "Kept",
       "disputed": "Disputed",
       "pendingCompletion": "Pending completion",
       "needsReview": "Needs your review",
       "awaitingInviteAcceptance": "Pending acceptance",
-      "awaitingCreatorConfirmation": "Pending condition confirmation"
+      "awaitingCreatorConfirmation": "Waiting for the condition to be accepted"
     },
     "important": {
       "blockTitle": "Reputation stake",
@@ -221,15 +221,15 @@
     "confirmModal": {
       "title": "Confirm completion?",
       "body": "You’re asking the other side to confirm you delivered this {entityLower}",
-      "counterpartyBody": "Confirm if this {entityLower} is fulfilled, even if the executor hasn’t marked it as completed yet",
+      "counterpartyBody": "Confirm the {entityLower} was kept, even if it isn't marked as done yet",
       "cancel": "Not yet",
       "confirm": "Yes, confirm completion"
     },
     "list": {
       "tabs": {
         "all": "All ({count})",
-        "executorMe": "I'm the executor ({count})",
-        "executorOther": "Other executor ({count})"
+        "executorMe": "I promised ({count})",
+        "executorOther": "Promised to me ({count})"
       },
       "statusFilter": {
         "label": "Filter by status",
@@ -239,7 +239,7 @@
           "overdue": "Overdue",
           "awaitingAcceptance": "Awaiting acceptance",
           "needsReview": "Needs review",
-          "confirmed": "Fulfilled",
+          "confirmed": "Kept",
           "disputed": "Disputed",
           "withdrawn": "Withdrawn",
           "closed": "Closed invites"
@@ -249,7 +249,7 @@
       "dueLabel": "Due",
       "noDeadline": "No deadline",
       "waitingNotePromisor": "You marked this complete. Waiting for the other side.",
-      "waitingNoteCounterparty": "Creator marked this complete. Please confirm or dispute.",
+      "waitingNoteCounterparty": "The other side marked this done. Confirm or dispute it.",
       "actionRequired": "Action required",
       "scoreImpact": "Score impact: {impact}",
       "markCompleted": "Mark as completed",
@@ -263,7 +263,7 @@
         "aria": "Send reminder",
         "sending": "Sending…",
         "sent": "Reminder sent",
-        "count": "Reminded {count} time(s)",
+        "count": "Reminders sent: {count}",
         "sendFailed": "Could not send reminder",
         "rateLimited": "A reminder was already sent in the last 24 hours",
         "forbidden": "Only the side waiting for action can send a reminder",
@@ -305,7 +305,7 @@
       "backToDashboard": "← Back to dashboard",
       "backToGroup": "← Back to group",
       "you": "You",
-      "acceptedBySecondSide": "Accepted by second side",
+      "acceptedBySecondSide": "Accepted by the other side",
       "inviteLabel": "Invite",
       "inviteStatusLabel": "Invite status",
       "inviteAcceptedByInline": "Accepted by {name}",
@@ -316,14 +316,14 @@
       "counterpartyFallback": "other side",
       "unknownUser": "Unknown user",
       "noDetails": "No details provided",
-      "conditionLabel": "Counter-obligation",
-      "conditionWaiting": "Waiting for the other side to fulfill the counter-obligation",
-      "conditionMet": "Obligation fulfilled",
-      "conditionMark": "Mark obligation fulfilled",
-      "conditionRejected": "Counter-obligation was rejected",
+      "conditionLabel": "Condition",
+      "conditionWaiting": "Waiting for the other side to meet the condition",
+      "conditionMet": "Condition met",
+      "conditionMark": "Mark the condition as met",
+      "conditionRejected": "The condition was rejected",
       "conditionProposedBanner": {
-        "title": "Invitee proposed a counter-obligation",
-        "body": "Review the proposed counter-obligation and confirm to activate the promise, or cancel",
+        "title": "The other side added a condition",
+        "body": "Review the condition and accept it to activate the promise, or cancel",
         "confirm": "Confirm & activate",
         "cancel": "Cancel promise",
         "confirming": "Confirming...",
@@ -344,9 +344,9 @@
       "confirmCompletion": "Confirm completion",
       "shareInvite": "Share the invite and wait for acceptance before confirming",
       "reviewConfirm": "Review & confirm",
-      "awaitingExecutor": "Waiting for the {executorRole} to mark this complete",
+      "awaitingExecutor": "Waiting for it to be marked as done",
       "waitingReview": "Waiting for the other side to review",
-      "confirmed": "{entity} fulfilled ✅",
+      "confirmed": "{entity} kept ✅",
       "disputed": "{entity} disputed",
       "awaitingAcceptanceHint": "The {entityLower} hasn’t been accepted by the other side yet",
       "rewardLabel": "Reward",
@@ -357,7 +357,7 @@
       "inviteLinkTitle": "Invite link",
       "inviteAccepted": "Invite accepted",
       "inviteAcceptedBy": "Invitation accepted by: {name}",
-      "noInviteToken": "No invite token yet. Press “Generate” to create one.",
+      "noInviteToken": "No invite link yet. Tap Generate to create one.",
       "generate": "Generate",
       "copyLink": "Copy link",
       "copySuccess": "Copied",
@@ -370,16 +370,16 @@
       "publicStatus": {
         "label": "Visibility",
         "public": "Public",
-        "waitingOtherSide": "Public proposed, waiting for the other side",
-        "waitingConfirmation": "Public proposed, waiting for confirmation",
+        "waitingOtherSide": "Proposed as public, waiting for the other side",
+        "waitingConfirmation": "Proposed as public, waiting for confirmation",
         "privateAfterProposal": "Private (public was proposed)"
       },
       "publicVisibility": {
-        "title": "Public visibility (fulfilled only)",
+        "title": "Public visibility (kept promises only)",
         "helper": "This {entityLower} will appear on your public profile only if both sides agree",
-        "creatorConsent": "I agree to show this fulfilled {entityLower} publicly",
-        "counterpartyConsent": "I agree to show this fulfilled {entityLower} publicly",
-        "confirmedOnly": "Only fulfilled responsibilities can be shown publicly",
+        "creatorConsent": "I agree to show this kept {entityLower} publicly",
+        "counterpartyConsent": "I agree to show this kept {entityLower} publicly",
+        "confirmedOnly": "Only kept promises can be made public",
         "awaitingAcceptance": "The other side must accept the {entityLower} before it can be made public"
       },
       "errors": {
@@ -392,12 +392,12 @@
       "declineAction": "Decline",
       "acceptedToast": "{entity} accepted",
       "declinedToast": "{entity} declined",
-      "notDelivered": "Not delivered",
-      "notDeliveredHint": "Not delivered after deadline",
+      "notDelivered": "Not kept",
+      "notDeliveredHint": "Not done by the deadline",
       "disputeExplanationLabel": "Dispute explanation",
       "reminderCopy": {
         "label": "Copy reminder text",
-        "tooltip": "Copy messenger reminder text (includes promise link)",
+        "tooltip": "Copy a reminder to send in a messenger (with the link)",
         "copied": "Reminder copied",
         "copyFailed": "Failed to copy"
       },
@@ -414,10 +414,10 @@
       "roles": {
         "title": "Promise roles",
         "createdBy": "Created by",
-        "responsible": "Responsible side",
+        "responsible": "Promised by",
         "madeTo": "Promise made to",
         "summary": {
-          "invitedSideExecutes": "{responsible} is expected to complete this promise for {recipient}",
+          "invitedSideExecutes": "{responsible} promised this to {recipient}",
           "invitedSideReceives": "{responsible} makes this promise to {recipient}"
         },
         "selfValue": "Yourself",
@@ -425,7 +425,7 @@
       },
       "publicAgreementLink": {
         "title": "Public page",
-        "helper": "A page for monitoring this promise",
+        "helper": "A page where anyone can follow this promise",
         "copy": "Copy public link",
         "open": "Open public page",
         "copied": "Public promise link copied",
@@ -439,13 +439,13 @@
       "activateWithoutCounterpartyConfirmTitle": "Activate without confirmation?",
       "activateWithoutCounterpartyConfirmBody": "The promise will become active without the other party's confirmation. They can still join later via the invite link. Continue?",
       "activateWithoutCounterpartyHint": "For a public promise to a group of people, where no one accepts the invite individually",
-      "activatedWithoutCounterpartyNote": "Activated without counterparty confirmation",
-      "closedWithoutCounterparty": "Closed, counterparty unconfirmed",
+      "activatedWithoutCounterpartyNote": "Activated without the other side's confirmation",
+      "closedWithoutCounterparty": "Closed without the other side's confirmation",
       "conditionStatusLabel": "Status",
       "disputeReasonLabel": "Dispute reason",
       "silenceExecutor": "If {name} doesn't answer by {date}, the promise will be counted as kept",
       "silenceReviewer": "If you don't answer by {date}, the promise will be counted as kept",
-      "fromDispute": "Created from the dispute «{question}»",
+      "fromDispute": "Created from the dispute “{question}”",
       "selfDoneHint": "Tell Dreddi below how you did it, and Dreddi will close the promise"
     },
     "inviteStatus": {
@@ -475,27 +475,27 @@
       "notFound": "{entity} not found",
       "disputeBadge": "Dispute",
       "disputeTitle": "Tell us what went wrong",
-      "disputeSubtitle": "Choose the issue and explain what was not fulfilled",
-      "disputeExplanationLabel": "What was not fulfilled?",
-      "disputePlaceholder": "Explain what was not fulfilled",
+      "disputeSubtitle": "Choose the issue and explain what wasn't done",
+      "disputeExplanationLabel": "What wasn't done?",
+      "disputePlaceholder": "Explain what wasn't done",
       "submitDispute": "Submit dispute",
       "submitting": "Submitting…",
       "cancel": "Cancel",
       "noDeadline": "No deadline",
       "statusNote": {
-        "confirmed": "Already fulfilled ✅",
+        "confirmed": "Already kept ✅",
         "disputed": "Already disputed",
-        "active": "Not marked as completed yet. You can still confirm if it was fulfilled."
+        "active": "Not marked as done yet. You can still confirm it was kept."
       },
       "success": {
-        "confirmed": "{entity} fulfilled. Redirecting…",
+        "confirmed": "Marked as kept. Redirecting…",
         "disputed": "Dispute submitted. Redirecting…"
       },
       "errors": {
         "loadFailed": "Failed to load {entityLower}",
         "unsupportedStatus": "{entity} has unsupported status",
         "actionFailed": "Action failed",
-        "conditionNotMet": "You can’t confirm/dispute until the counter-obligation is met",
+        "conditionNotMet": "You can confirm or dispute once the condition is met",
         "confirmFailed": "Failed to confirm",
         "disputeFailed": "Failed to dispute"
       },
@@ -508,29 +508,29 @@
       "not_completed": "It wasn’t completed",
       "partial": "Partially completed",
       "late": "Completed late",
-      "not_delivered": "Not delivered after deadline",
+      "not_delivered": "Not done by the deadline",
       "other": "Other"
     },
     "notDeliveredModal": {
-      "title": "Mark as not delivered?",
-      "body": "The executor has not marked the promise as completed after the deadline. Are you sure it was not fulfilled?",
-      "confirm": "Yes, not delivered",
+      "title": "Mark as not kept?",
+      "body": "The deadline has passed and the promise isn't marked as done. Are you sure it wasn't kept?",
+      "confirm": "Yes, not kept",
       "cancel": "Cancel"
     },
     "new": {
       "title": "Record the {entityLower}",
       "prefill": {
-        "loading": "Prefilled from expired promise",
-        "fromExpiredDeal": "Prefilled from expired promise"
+        "loading": "Filled in from an expired promise",
+        "fromExpiredDeal": "Filled in from an expired promise"
       },
       "back": "Back",
       "fields": {
         "title": "Title",
         "details": "Details",
-        "condition": "Counter-obligation",
-        "conditionHint": "What is required in return",
+        "condition": "Condition",
+        "conditionHint": "What you get in return",
         "executor": "{executorRole}",
-        "executorHelper": "Choose who is responsible for execution",
+        "executorHelper": "Choose who's making the promise",
         "counterparty": "Other side",
         "counterpartyHelper": "Start typing @handle or name. If the person is not on Dreddi, invite them with a link: you will see it right after creating the promise.",
         "dueDate": "Due date",
@@ -553,7 +553,7 @@
       "placeholders": {
         "title": "Short {entityLower} description, for example: “Shoot a video by Friday”",
         "details": "Clarify what is included in this promise (optional)",
-        "condition": "What is required in return (optional)",
+        "condition": "What you get in return (optional)",
         "counterpartyMe": "@username or name",
         "counterpartyOther": "@username or name",
         "dueDate": "Select date (optional)",
@@ -565,9 +565,9 @@
         "title_other": "For example: “Pay back the loan by the end of the month”"
       },
       "actions": {
-        "addCondition": "+ Add counter-obligation",
+        "addCondition": "+ Add a condition",
         "removeCounterparty": "Remove selected user",
-        "removeCondition": "Remove counter-obligation",
+        "removeCondition": "Remove the condition",
         "clearDate": "Clear date",
         "changeTime": "Change time",
         "selectTime": "Select time",
@@ -583,7 +583,7 @@
         },
         "public": {
           "label": "Public promise",
-          "helper": "Visible on your public profile, demonstrating transparency and reliability"
+          "helper": "Shown on your public profile, so others can see you keep your word"
         }
       },
       "settings": {
@@ -619,22 +619,22 @@
       "creating": "Creating {entityLower}…",
       "prediction": {
         "title": "Dreddi prediction",
-        "chance": "Chance of fulfillment: {score}%",
+        "chance": "Chance it's kept: {score}%",
         "why": "Why",
         "actions": {
           "expand": "Show details",
           "collapse": "Hide details"
         },
         "bands": {
-          "strong": "Strong chance of fulfillment",
-          "good": "Good chance of fulfillment",
+          "strong": "Very likely to be kept",
+          "good": "Likely to be kept",
           "moderate": "Moderate risk",
           "high_risk": "High risk",
           "very_high_risk": "Very high risk"
         },
         "reasons": {
-          "strongFulfillmentHistory": "you have a strong fulfillment history",
-          "lowFulfillmentHistory": "your low fulfillment history increases risk",
+          "strongFulfillmentHistory": "you usually keep your promises",
+          "lowFulfillmentHistory": "you often don't keep promises, which raises the risk",
           "strongCompletionHistory": "you complete promises often, which lowers risk",
           "lowCompletionHistory": "you rarely complete promises, which increases risk",
           "highDisputeRate": "many disputed promises increase risk",
@@ -642,21 +642,21 @@
           "limitedHistory": "your history is limited, so the prediction is less certain",
           "positiveButLimitedHistory": "you have positive history, but there is still limited data",
           "deepSharedHistory": "you have a successful shared history with this person",
-          "someSharedHistory": "you have fulfilled promises together",
+          "someSharedHistory": "you've kept promises with this person before",
           "newCounterparty": "first promise with this person: no shared history yet",
-          "counterpartyHighFulfillment": "the other party has a good fulfillment rate",
-          "counterpartyLowFulfillment": "the other party has a low fulfillment rate, which increases risk",
-          "hasDeadline": "a clear deadline improves clarity",
-          "noDeadline": "no deadline makes outcome less clear",
+          "counterpartyHighFulfillment": "the other side usually keeps promises",
+          "counterpartyLowFulfillment": "the other side often doesn't keep promises, which raises the risk",
+          "hasDeadline": "a clear deadline helps",
+          "noDeadline": "without a deadline it's harder to tell if it was kept",
           "shortDeadlineRisk": "short deadline increases risk",
-          "clearDetails": "clear promise details improve clarity",
-          "unclearDetails": "unclear promise details increase ambiguity",
+          "clearDetails": "clear details help",
+          "unclearDetails": "vague details make it harder to judge",
           "publicCommitment": "public commitment adds accountability"
         }
       },
       "group": {
         "none": "No group",
-        "helper": "Optional: attach this promise to a group to view related context together",
+        "helper": "Optional: add it to a group to keep related promises together",
         "manage": "Manage groups"
       },
       "selfPromise": {
@@ -704,14 +704,14 @@
     "badge": "{entity} invite",
     "createdBy": "{creatorLabel}: {name}",
     "createdByLabel": "Created by",
-    "invitedSideLabel": "Invited side",
+    "invitedSideLabel": "Invited person",
     "invitedSidePending": "Not assigned yet",
     "dealDetailsLabel": "Promise details",
     "deadline": "Deadline",
     "publicTag": "Public",
     "publicTooltip": "Shown on public profile",
     "reputationStakeTooltip": "Has a stronger impact on reputation",
-    "counterCondition": "Counter-obligation",
+    "counterCondition": "Condition",
     "rewardLabel": "Reward",
     "rewardUnset": "Not specified",
     "paymentTermsLabel": "Payment terms",
@@ -731,13 +731,13 @@
       "cancelled_by_creator": "Withdrawn"
     },
     "condition": {
-      "sectionTitle": "Counter-obligation",
-      "proposedByCreator": "Proposed counter-obligation",
-      "acceptAsIs": "Accept as-is",
+      "sectionTitle": "Condition",
+      "proposedByCreator": "Proposed condition",
+      "acceptAsIs": "Accept as is",
       "suggestEdit": "Suggest changes",
-      "editPlaceholder": "Your version of the counter-obligation...",
-      "addPlaceholder": "Enter your counter-obligation...",
-      "awaitingConfirmation": "Your proposed counter-obligation is awaiting the creator's confirmation"
+      "editPlaceholder": "Your version of the condition…",
+      "addPlaceholder": "What you want in return…",
+      "awaitingConfirmation": "Your condition is waiting to be accepted"
     },
     "nextStep": "Next step",
     "nextStepHint": "By accepting, you confirm you understand this {entityLower}",
@@ -746,10 +746,10 @@
     "decline": "Decline",
     "declinedMessage": "You declined this invite",
     "ignoredMessage": "This invite expired without a response",
-    "withdrawnMessage": "This promise was withdrawn by the creator",
+    "withdrawnMessage": "This promise was withdrawn before anyone accepted it",
     "awaitingCounterparty": "Waiting for the other side to respond",
     "publicProposal": {
-      "title": "This {entityLower} is PUBLIC",
+      "title": "This {entityLower} is public",
       "body": "If you accept, the {entityLower} details will be visible on public profiles"
     },
     "publicModal": {
@@ -773,10 +773,10 @@
     },
     "roleLine": {
       "label": "Your role",
-      "executor": "You are expected to complete this promise",
+      "executor": "You're the one making this promise",
       "receiver": "This promise is made to you"
     },
-    "acceptCta": "Accept and take responsibility",
+    "acceptCta": "Accept the promise",
     "acceptDeal": "Accept promise",
     "proposeCondition": "Send proposal",
     "goToDeal": "Open promise",
@@ -803,9 +803,9 @@
       "sendLink": "Email me",
       "sending": "Sending...",
       "sentTitle": "Email sent",
-      "sentBody": "Enter the code from the email or open its link",
-      "back": "Back to landing",
-      "secure": "Secure, zero-password access",
+      "sentBody": "Enter the code from the email or tap the link in it",
+      "back": "Back to home",
+      "secure": "Secure sign-in, no password needed",
       "codeLabel": "Code from the email",
       "verify": "Sign in",
       "verifying": "Checking...",
@@ -815,7 +815,7 @@
       "rateLimited": "You can request a new email in {seconds}s",
       "sendError": "Couldn't send the email. Try again.",
       "consentBefore": "By continuing, you agree to the",
-      "consentTerms": "Terms of Use",
+      "consentTerms": "Terms of Service",
       "consentBetween": " and ",
       "consentPrivacy": "Privacy Policy",
       "eyebrow": "Sign in"
@@ -832,7 +832,7 @@
   },
   "publicProfile": {
     "backToDirectory": "← Back to public profiles",
-    "confirmed": "Fulfilled promises",
+    "confirmed": "Kept promises",
     "disputed": "Disputed promises",
     "loading": "Loading profile…",
     "copyLink": "Copy link",
@@ -843,7 +843,7 @@
       "title": "Metrics"
     },
     "summary": {
-      "metrics": "{fulfilled} fulfilled · {disputed} disputed",
+      "metrics": "{fulfilled} kept · {disputed} disputed",
       "lastActivity": "Last activity: {time}",
       "lastActivityEmpty": "No activity yet"
     },
@@ -857,7 +857,7 @@
       "empty": "No completed promises yet",
       "sections": {
         "workedWith": "Worked with",
-        "commitments": "Commitments",
+        "commitments": "Deadlines",
         "disputes": "Disputed",
         "trackRecord": "Promise pace",
         "completionRate": "Completion rate",
@@ -876,10 +876,10 @@
       "trackRecord": {
         "perMonthValue": "{count} / month",
         "perMonthUnit": "/ month",
-        "activeDays": "active {count} {label}"
+        "activeDays": "active for {count} {label}"
       },
       "completionRate": {
-        "breakdown": "{completed} of {total} {label} marked completed"
+        "breakdown": "{completed} of {total} {label} marked as done"
       },
       "completionReview": {
         "breakdown": "{responded} of {total} promises confirmed or disputed"
@@ -902,8 +902,8 @@
           "other": "accepted promises"
         },
         "fulfilledDeals": {
-          "one": "confirmed promise",
-          "other": "confirmed promises"
+          "one": "kept promise",
+          "other": "kept promises"
         },
         "dealsPace": {
           "one": "promise",
@@ -920,21 +920,21 @@
       }
     },
     "sections": {
-      "responsibilityStatus": "Responsibility status",
+      "responsibilityStatus": "Current promises",
       "trackRecord": "Track record",
       "publicDeals": "Public promises",
       "network": "Public promise network"
     },
     "graph": {
       "legend": {
-        "fulfilled": "Fulfilled promises",
+        "fulfilled": "Kept promises",
         "disputed": "Disputed",
         "nodeSize": "Node size = promise count"
       },
       "tooltip": {
         "dealsTotal": "promises total",
         "active": "active",
-        "fulfilled": "fulfilled",
+        "fulfilled": "kept",
         "disputed": "disputed",
         "dispute": "Disputed",
         "disputedBy": "{name} challenged the outcome",
@@ -954,16 +954,16 @@
       "overdue": "Overdue since {date}",
       "noDue": "No due date"
     },
-    "emptyStatus": "No active responsibilities",
-    "emptyInProgress": "No in-progress responsibilities",
+    "emptyStatus": "No active promises",
+    "emptyInProgress": "No ongoing promises",
     "emptyAwaitingAcceptance": "Nothing is awaiting acceptance",
-    "emptyOverdue": "No overdue responsibilities",
+    "emptyOverdue": "No overdue promises",
     "emptyHistory": "No history yet",
     "emptyPublicDeals": "No public promises yet",
     "emptyPublicDealsByRole": "No public promises in this role",
     "publicDealsTabs": {
-      "execution": "I deliver ({count})",
-      "reaction": "For me ({count})"
+      "execution": "They promised ({count})",
+      "reaction": "Promised to them ({count})"
     },
     "errors": {
       "supabase": "Supabase is not configured",
@@ -974,8 +974,8 @@
     },
     "streak": {
       "title": "Streak: {count}",
-      "zero": "Start fulfilling promises in a row as responsible side to launch your streak",
-      "nonZero": "{count} promises fulfilled in a row as responsible side"
+      "zero": "Keep promises in a row to start a streak",
+      "nonZero": "{count} promises kept in a row"
     },
     "copyEmbedCode": "Copy embed code",
     "embed": {
@@ -1028,32 +1028,32 @@
       },
       "invite": {
         "title": "New promise invitation",
-        "description": "Confirm only if you’re ready to take responsibility",
+        "description": "Accept only if you're ready to commit",
         "cta": "Review"
       },
       "invite_followup": {
         "title": "Promise confirmed",
-        "description": "Responsibility is now active",
+        "description": "The promise is now active",
         "cta": "Open"
       },
       "invite_withdrawn": {
         "title": "Promise withdrawn",
-        "description": "The promise was withdrawn by the creator before acceptance",
+        "description": "The promise was withdrawn before anyone accepted it",
         "cta": "View"
       },
       "marked_completed": {
         "title": "Action needed",
-        "description": "Promise marked completed, confirm or dispute",
+        "description": "Marked as done. Confirm or dispute it.",
         "cta": "Review"
       },
       "confirmed": {
-        "title": "Outcome fulfilled",
-        "description": "The other party marked the promise as fulfilled. Review the outcome details.",
+        "title": "Promise kept",
+        "description": "The other side confirmed the promise was kept",
         "cta": "View"
       },
       "disputed": {
         "title": "Outcome disputed",
-        "description": "The promise was disputed, check details",
+        "description": "The promise was disputed. Check the details.",
         "cta": "View"
       },
       "reminder_deadline": {
@@ -1073,7 +1073,7 @@
       },
       "due_soon": {
         "title": "Deadline approaching",
-        "description": "The due date is within 24 hours. Check the promise details and plan completion.",
+        "description": "It's due within 24 hours. Check the details and plan to finish it.",
         "cta": "View"
       },
       "overdue": {
@@ -1083,32 +1083,32 @@
       },
       "completion_waiting": {
         "title": "Action needed",
-        "description": "Promise marked completed, confirm or dispute",
+        "description": "Marked as done. Confirm or dispute it.",
         "cta": "Review"
       },
       "completion_followup": {
-        "title": "Outcome fulfilled",
-        "description": "The other party marked the promise as fulfilled. Review the outcome details.",
+        "title": "Promise kept",
+        "description": "The other side confirmed the promise was kept",
         "cta": "View"
       },
       "dispute": {
         "title": "Outcome disputed",
-        "description": "The promise was disputed, check details",
+        "description": "The promise was disputed. Check the details.",
         "cta": "View"
       },
       "public_agreement_accepted": {
         "title": "Public promise accepted",
-        "description": "The public promise was accepted by the responsible side",
+        "description": "The person making the promise accepted it",
         "cta": "Open"
       },
       "public_agreement_completed": {
         "title": "Completion reported",
-        "description": "The responsible side marked the promise as completed",
+        "description": "The person who promised marked it as done",
         "cta": "Review"
       },
       "public_agreement_fulfilled": {
-        "title": "Promise fulfilled",
-        "description": "The promise was fulfilled",
+        "title": "Promise kept",
+        "description": "The promise was kept",
         "cta": "Open"
       },
       "public_agreement_disputed": {
@@ -1132,18 +1132,18 @@
         "cta": "Open"
       },
       "counter_condition_proposed": {
-        "title": "Counter-obligation proposed",
+        "title": "Condition proposed",
         "description": "Review and confirm or cancel the promise",
         "cta": "Review"
       },
       "counter_condition_confirmed": {
-        "title": "Counter-obligation confirmed",
+        "title": "Condition accepted",
         "description": "The promise is now active",
         "cta": "Open"
       },
       "counter_condition_rejected": {
         "title": "Promise cancelled",
-        "description": "The creator did not accept your obligation",
+        "description": "Your condition wasn't accepted",
         "cta": "Open"
       }
     }
@@ -1183,7 +1183,7 @@
     "categories": {
       "bug": "Bug",
       "suggestion": "Suggestion",
-      "confusingUx": "Confusing UX",
+      "confusingUx": "Something's confusing",
       "other": "Other"
     },
     "validation": {
@@ -1206,8 +1206,8 @@
     "dealsEmpty": "No promises in this group yet",
     "deals": {
       "menu": "Promise actions",
-      "unlink": "Unlink",
-      "unlinking": "Unlinking…"
+      "unlink": "Remove from group",
+      "unlinking": "Removing…"
     },
     "actions": {
       "menu": "Group actions"
@@ -1248,12 +1248,12 @@
       "awaitingAcceptance": "Awaiting acceptance: {count}",
       "active": "Active: {count}",
       "awaitingReview": "Awaiting review: {count}",
-      "confirmed": "Fulfilled: {count}",
+      "confirmed": "Kept: {count}",
       "disputed": "Disputed: {count}"
     },
     "dealLine": {
-      "iAmResponsible": "You are the responsible side",
-      "otherResponsible": "The other side is responsible"
+      "iAmResponsible": "You made this promise",
+      "otherResponsible": "Promised to you"
     },
     "errors": {
       "createFailed": "Could not create group",
@@ -1273,15 +1273,15 @@
     "embedCodeCopied": "Embed code copied",
     "copyFailed": "Copy failed",
     "whatAgreed": "What was promised",
-    "noDetails": "The promise text is captured in the title",
-    "flowTitle": "Status flow",
+    "noDetails": "No details beyond the title",
+    "flowTitle": "Progress",
     "status": {
       "active": "Active",
       "completed_by_promisor": "Marked completed",
-      "confirmed": "Fulfilled",
+      "confirmed": "Kept",
       "disputed": "Disputed",
       "awaiting_acceptance": "Awaiting acceptance",
-      "awaiting_creator_confirmation": "Awaiting condition confirmation",
+      "awaiting_creator_confirmation": "Waiting for the condition to be accepted",
       "declined": "Declined",
       "expired": "Expired",
       "cancelled_by_creator": "Cancelled"
@@ -1289,9 +1289,9 @@
     "participants": {
       "title": "Participants",
       "createdBy": "Created by",
-      "acceptedBy": "Responsible side",
-      "creatorFallback": "Promise creator",
-      "counterpartyFallback": "Responsible side",
+      "acceptedBy": "Promised by",
+      "creatorFallback": "No name",
+      "counterpartyFallback": "The other side",
       "promisedTo": "Promised to",
       "self": "Themselves"
     },
@@ -1300,7 +1300,7 @@
       "accepted": "Accepted",
       "active": "Active",
       "completed": "Completed",
-      "confirmed": "Fulfilled",
+      "confirmed": "Kept",
       "disputed": "Disputed"
     },
     "timeline": {
@@ -1312,26 +1312,26 @@
       "accepted": "Promise accepted",
       "acceptedDescription": "Invite accepted, the promise is in progress",
       "completed": "Marked as completed",
-      "completedDescription": "The responsible side reported that the commitment was fulfilled",
-      "confirmed": "Promise fulfilled",
-      "confirmedDescription": "The outcome was recorded as a fulfilled promise",
+      "completedDescription": "The person who promised said it's done",
+      "confirmed": "Promise kept",
+      "confirmedDescription": "The promise was confirmed as kept",
       "disputed": "Promise disputed",
       "disputedDescription": "The outcome was marked as disputed",
       "declined": "Promise declined",
       "cancelled": "Promise cancelled",
-      "counterConditionProposed": "Counter-obligation proposed",
-      "counterConditionConfirmed": "Counter-obligation confirmed",
-      "counterConditionConfirmedDescription": "The promise creator confirmed the counter-obligation",
-      "counterConditionRejected": "Counter-obligation declined",
-      "counterConditionRejectedDescription": "The promise creator declined the proposed counter-obligation",
-      "counterConditionMet": "Counter-obligation fulfilled",
-      "counterConditionMetDescription": "The counter-obligation was marked as fulfilled",
+      "counterConditionProposed": "Condition proposed",
+      "counterConditionConfirmed": "Condition accepted",
+      "counterConditionConfirmedDescription": "The condition was accepted",
+      "counterConditionRejected": "Condition declined",
+      "counterConditionRejectedDescription": "The condition was declined",
+      "counterConditionMet": "Condition met",
+      "counterConditionMetDescription": "The condition was marked as met",
       "expired": "Invitation expired",
-      "activatedWithoutCounterparty": "Activated without other party",
+      "activatedWithoutCounterparty": "Activated without the other side",
       "activatedWithoutCounterpartyDescription": "The promise was activated without the other party's confirmation. They can still join later via the invite link.",
       "update": "Update",
       "updateAuthorFallback": "Promise participant",
-      "confirmedBySilence": "Counted without an answer",
+      "confirmedBySilence": "Counted as kept (no reply)",
       "confirmedBySilenceDescription": "The other side neither confirmed nor disputed in 14 days"
     },
     "errors": {
@@ -1387,11 +1387,11 @@
     "watching": "watching",
     "deadline": "Deadline",
     "noDeadline": "No deadline",
-    "party": "Responsible",
+    "party": "Promised by",
     "partyUnknown": "Not yet determined",
     "status": "Status",
     "updated": "Updated",
-    "liveNote": "Public status updates in Dreddi"
+    "liveNote": "Live status on Dreddi"
   },
   "dealsTabs": {
     "label": "Promise sections",
@@ -1402,7 +1402,7 @@
     "titleSelf": "Dreddi check",
     "beta": "beta",
     "roles": {
-      "promisor": "Promisor",
+      "promisor": "Who promised",
       "counterparty": "Other side",
       "judge": "Dreddi"
     },
@@ -1411,10 +1411,10 @@
     "copySummons": "Share the case with the other side",
     "summonCopied": "Copied, send it to the other side",
     "summonFailed": "Could not copy the message",
-    "summon": "Case No. {number}. Dreddi is deciding whether «{title}» was kept. Without your answer the ruling won’t take effect: {link}",
-    "summonCriteria": "Case No. {number}. Dreddi has proposed criteria for «{title}». Take a look and approve them or write what to change: {link}",
-    "summonCase": "Case No. {number} «{title}» in Dreddi arbitration: {link}",
-    "empty": "The other side closes the promise with «Confirm completion». Dreddi helps if you can't agree, or settles what counts as done.",
+    "summon": "Case No. {number}. Dreddi is deciding whether “{title}” was kept. Without your answer the ruling won't take effect: {link}",
+    "summonCriteria": "Case No. {number}. Dreddi has proposed criteria for “{title}”. Take a look and approve them or say what to change: {link}",
+    "summonCase": "Case No. {number} “{title}” in Dreddi arbitration: {link}",
+    "empty": "The other side closes the promise with “Confirm completion”. Dreddi helps if you can't agree, or settles what counts as done.",
     "showEarlier": "Show earlier messages ({count})",
     "hideEarlier": "Hide earlier messages",
     "evidence": "Evidence: {note}",
@@ -1444,11 +1444,11 @@
       "changedAfterApproval": "The criteria changed after you approved them: approve the new version or write what is wrong"
     },
     "ruling": {
-      "pending": "The ruling «{verdict}» takes effect when both sides accept it. Then the promise status changes.",
+      "pending": "The ruling “{verdict}” takes effect once both sides accept it. Then the promise status changes.",
       "hint": "Disagree? Write to Dreddi below why, with evidence. A new message is an appeal, and Dreddi will review the case.",
       "accepted": "accepted ✓",
       "accept": "I accept the ruling",
-      "binding": "The ruling has taken effect.{how} Promise status: «{status}».",
+      "binding": "The ruling has taken effect.{how} Promise status: “{status}”.",
       "bindingAccepted": " Both sides accepted it.",
       "bindingSilence": " Nobody appealed."
     },
@@ -1459,7 +1459,7 @@
       "ruling": "Disagree with the ruling? Write why and add evidence",
       "criteria": "Disagree with the criteria? Write what to change",
       "start": "Write what was done or what went wrong",
-      "check": "Tell what was done or what went wrong, and add evidence"
+      "check": "Tell Dreddi what was done or what went wrong, and add evidence"
     },
     "attachPhoto": "+ Photo or screenshot",
     "attached": "Attached: {count} (remove)",
@@ -1472,11 +1472,11 @@
       "dailyLimit": "You have used up today's messages to Dreddi. Try again tomorrow."
     },
     "messagesLeft": "Messages left: {count}",
-    "limitReached": "In the beta a case holds a limited number of messages, and they are used up. The «I approve the criteria» and «I accept the ruling» buttons still work.",
+    "limitReached": "In the beta a case holds a limited number of messages, and they're used up. The “I approve the criteria” and “I accept the ruling” buttons still work.",
     "betaLimit": "Beta: up to {limit} messages per case, {count} left",
     "caseNumber": "Case No. {number}",
     "emptySelf": "Dreddi checks it's done and closes the promise",
-    "countsAsDispute": "Contacting Dreddi counts as 1 dispute. Replies in the case are free.",
+    "countsAsDispute": "Asking Dreddi counts as one dispute. Replies in the case are free.",
     "removePhoto": "Remove photo"
   },
   "decide": {
@@ -1506,7 +1506,7 @@
       "own": "This is your dispute. Send the link to the other side.",
       "expired": "The dispute is closed: the other side didn't answer within 7 days",
       "startOwn": "Start your own",
-      "previewFallback": "You're called to Dreddi to settle a dispute"
+      "previewFallback": "Someone wants Dreddi to settle a dispute with you"
     },
     "chat": {
       "proposedWording": "{nickname} suggests a different wording",
@@ -1555,7 +1555,7 @@
       "newButton": "New dispute"
     },
     "outsider": {
-      "ongoing": "The dispute is still going, the verdict will appear here",
+      "ongoing": "This dispute is still going. The verdict will appear here.",
       "yours": "Is this your dispute?"
     },
     "errors": {
@@ -1577,8 +1577,8 @@
     "anotherNickname": "Another nickname",
     "profileName": "Profile name",
     "opponent": "Opponent",
-    "opponentEmpty": "The reply of whoever you send the link to will show here",
-    "identityAsk": "Sign in or continue without?",
+    "opponentEmpty": "Whoever you send the link to will reply here",
+    "identityAsk": "Sign in, or continue without an account?",
     "anonAs": "Continue as {nickname}",
     "readyTitle": "Your challenge is ready. Send it to your opponent.",
     "shareText": "Let's settle it in Dreddi: {question}",
@@ -1631,31 +1631,31 @@
       "position1Placeholder": "For example: the friend pays",
       "position2Placeholder": "For example: the owner pays",
       "closeLabel": "Close the dispute",
-      "closeHint": "In an hour or a day it closes by itself. Manually, you close it whenever you like. Dreddi gives a verdict if at least three people picked a position.",
+      "closeHint": "It closes by itself in an hour or a day, or you can close it whenever you like. Dreddi gives a verdict if at least three people picked a side.",
       "close": {
         "hour": "In an hour",
         "day": "In a day",
         "manual": "Manually"
       },
-      "create": "Call the chat",
+      "create": "Get a link",
       "shareText": "Who's right? {question}",
       "whyLabel": "Why? Dreddi shows everyone the strongest argument.",
       "tooFew": "Too few people for a verdict: at least 3 needed",
       "majorityRight": "The majority is right",
       "majorityWrong": "The majority is wrong",
-      "winner": "Those for «{position}» are right",
-      "best": "The strongest argument for «{position}»",
+      "winner": "Those for “{position}” are right",
+      "best": "The strongest argument for “{position}”",
       "allArguments": "What people said",
       "tag": "Chat",
       "rules": "Pick a side. Dreddi says who's right once it closes.",
-      "pick": "I'm with this",
+      "pick": "I'm on this side",
       "or": "or",
       "mySide": "Your side",
       "switch": "Switch to this side",
       "addArgument": "Add an argument",
       "editArgument": "Edit",
       "created": "The dispute is ready. Send the link to the chat.",
-      "invite": "Call someone else: the more people, the better",
+      "invite": "Invite more people: the more, the better",
       "closes": "closes {time}",
       "closesManual": "the creator closes it",
       "participants": {
@@ -1724,7 +1724,7 @@
   "common": {
     "errors": {
       "generic": "Something went wrong. Please try again.",
-      "sessionExpired": "Your session ended. Please sign in again."
+      "sessionExpired": "Your session has expired. Please sign in again."
     }
   },
   "vote": {

@@ -124,8 +124,8 @@ export const whyCopy: Record<Locale, WhyCopy> = {
   },
   en: {
     seo: {
-      title: "Why Dreddi Exists — Dreddi",
-      description: "Promised? Dreddi knows. Keep your word to others and to yourself. Record your promises and dispute stakes. Every one you keep adds to a reputation people trust."
+      title: "Why Dreddi exists · Dreddi",
+      description: "Promised? Dreddi knows. Keep your word to others and to yourself. Record promises and settle disputes. Every one you keep adds to a reputation people trust."
     },
     title: "Why Dreddi exists",
     subtitle: "",
@@ -193,7 +193,7 @@ export const whyCopy: Record<Locale, WhyCopy> = {
       {
         kind: "turn",
         paragraphs: [
-          "Promising yourself is the easiest"
+          "Promises to yourself are the easiest to make"
         ]
       },
       {
@@ -206,7 +206,7 @@ export const whyCopy: Record<Locale, WhyCopy> = {
       {
         kind: "turn",
         paragraphs: [
-          "An open profile shows how you keep your word"
+          "A public profile shows how you keep your word"
         ]
       },
       {
@@ -220,7 +220,7 @@ export const whyCopy: Record<Locale, WhyCopy> = {
       {
         kind: "body",
         paragraphs: [
-          "Dreddi exists so a word means something again"
+          "Dreddi exists so that giving your word means something again"
         ]
       }
     ],

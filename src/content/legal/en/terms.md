@@ -24,23 +24,23 @@ The bot is also subject to Telegram's rules. When you call Dreddi into a group, 
 Promises are free, and so is joining someone else's dispute. Your plan sets how many disputes you can create each month, with prices on the Pricing page. Taxes may be added at checkout depending on your country. Payments are handled by Creem (creem.io), our official reseller and the Merchant of Record for all our orders. Creem processes orders, charges taxes and handles refunds.
 
 ## What counts as a dispute
-- A dispute you create on the site: for two or for a chat.
+- A dispute you create on the site, one-on-one or in a group chat.
 - Contacting Dreddi in Promise arbitration when there is another side. It counts once per promise, for whoever contacted Dreddi first.
 
-Not counted: joining someone else's dispute, a vote or argument in a chat dispute, the other side's replies in arbitration, approving a ruling, and the "Dreddi check" on a promise to yourself.
+Not counted: joining someone else's dispute, a vote or argument in a chat dispute, the other side's replies in arbitration, approving a ruling, and the “Dreddi check” on a promise to yourself.
 
 ## Limit and subscription
 - On Free, the dispute limit resets on the 1st of each month (UTC).
 - On a paid plan, the limit covers the paid month: from the day of payment to the next payment. The subscription renews monthly on that day until you cancel.
 - Unused disputes don't carry over.
-- Moving from Plus to Pro takes effect at once, and the difference for the rest of the paid month is charged. When moving from Pro to Plus, the difference is credited to your next payment. The paid month stays the same.
+- Moving from Plus to Pro takes effect at once, and you pay the difference for the rest of the paid month. When moving from Pro to Plus, the difference is credited to your next payment. The paid month stays the same.
 - You can cancel anytime, and your plan stays active until the end of the paid month. Then your account moves to Free, and disputes already used this calendar month count toward its limit.
 
 ## Refunds
 If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com. After a refund, your account moves back to Free.
 
 ## Limitations
-The service is provided "as is". The number of disputes a month depends on your plan, and calls to Dreddi are limited per day for everyone.
+The service is provided “as is”. The number of disputes a month depends on your plan, and calls to Dreddi are limited per day for everyone.
 
 ## Account
 You can delete your account at any time. How it works is described in the Privacy Policy.

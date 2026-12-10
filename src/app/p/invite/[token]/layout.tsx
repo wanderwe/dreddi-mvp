@@ -10,7 +10,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dreddi.com";
 const INVITE_METADATA_COPY = {
   en: {
     fallbackTitle: "Invite",
-    description: "You’ve been invited to an agreement. Confirm your participation.",
+    description: "You’ve been invited to a promise. Take a look and accept it.",
     locale: "en_US",
   },
   uk: {

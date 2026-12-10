@@ -2,12 +2,13 @@ We respect your privacy. This page explains what data Dreddi collects, why, who 
 
 ## What we collect
 - **Account:** email, profile name and handle, sign-in method (email, Google or Apple). For Apple sign-in we keep a token so we can revoke access when you delete your account.
-- **Profile:** fields of activity and social links, if you added them
+- **Profile:** what you do and social links, if you added them
 - **Promises:** text, deadlines, participants, statuses and confirmations
 - **Disputes:** description, the sides' positions, arguments and Dreddi's verdict
 - **Telegram:** when @dreddi_bot is called in a group, we process only the messages addressed to it: the call and replies to the bot. We store the Telegram name of those who picked a position. Telegram IDs are stored only as a hash.
 - **Plan:** your plan and payment history, without card details
-- **Visits:** which pages were opened, where you came from, country and device type. No cookies and not linked to your account.
+- **Visits:** which pages were opened, where you came from, country and device type. Counted without cookies and not linked to your account.
+- **On this device:** a random number stored in your browser, so we count visitors and votes without counting the same person twice, and a cookie that lets you return to a dispute you started without an account. We don't use them for advertising.
 - **Where you came from:** for example, TikTok, if the link said so
 - **Technical data:** notification settings and usage data for stable operation
 
@@ -18,7 +19,7 @@ We respect your privacy. This page explains what data Dreddi collects, why, who 
 - For security and abuse prevention, including daily limits on calling Dreddi
 
 ## What others see
-- **Public profile:** name, handle, fields of activity, promise stats and reputation. It is on by default and can be turned off in settings.
+- **Public profile:** name, handle, what you do, promise stats and reputation. It is on by default and can be turned off in settings.
 - A public promise page is visible to anyone with the link
 - **A dispute verdict** is visible to anyone with the link. Telegram names are hidden on the site.
 
@@ -35,7 +36,7 @@ We don't sell data. We share it only with the services Dreddi can't run without:
 
 ## Retention and deletion
 - **Deleting your account:** you can delete it in settings. For 30 days you can restore it just by signing in again. After that the data is deleted for good.
-- **Shared promises:** promises with other people stay with them, and «Deleted account» is shown in your place.
+- **Shared promises:** promises with other people stay with them, and “Deleted account” is shown in your place.
 
 ## Your rights
 - Change your profile data and turn off your public profile and notifications in settings
