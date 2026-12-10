@@ -52,7 +52,9 @@ export function PlanSummary({
   }
   if (!allowance.limited || allowance.signInRequired) return null;
   const { plan, used, limit, billing } = allowance;
-  const price = PLAN_PRICES_USD[plan];
+  // The billing lines name the plan the subscription pays for (the profile may say admin).
+  const paidPlan = billing?.plan ?? plan;
+  const price = PLAN_PRICES_USD[paidPlan];
   const day = (iso: string) =>
     new Intl.DateTimeFormat(locale === "en" ? "en-US" : "uk-UA", {
       day: "numeric",
@@ -64,7 +66,7 @@ export function PlanSummary({
     : billing.pastDue
       ? t("profileSettings.plan.pastDue")
       : billing.endsAt
-        ? t("profileSettings.plan.ends", { plan: planName(plan), date: day(billing.endsAt) })
+        ? t("profileSettings.plan.ends", { plan: planName(paidPlan), date: day(billing.endsAt) })
         : billing.nextAt && price
           ? t("profileSettings.plan.next", { price: `$${price.toFixed(2)}`, date: day(billing.nextAt) })
           : null;
