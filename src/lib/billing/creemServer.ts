@@ -196,9 +196,16 @@ export async function changePlan(userId: string | null, plan: unknown, preview =
     const charge = difference > 0 ? Math.round(difference * left * 100) / 100 : 0;
     return { charge, currency: "USD" };
   }
+  // Up: the difference for the rest of the month is charged now. Down: no credit back, so Pro can't be
+  // used for a month and then mostly refunded by moving down; the next renewal bills the lower price.
+  const from = Object.entries(creemProductIds()).find(([, id]) => id === sub.product_id)?.[0] as Plan | undefined;
+  const down = (PLAN_PRICES_USD[plan as Plan] ?? 0) < (from ? (PLAN_PRICES_USD[from] ?? 0) : 0);
   await creemFetch(`/subscriptions/${sub.subscription_id}/upgrade`, {
     method: "POST",
-    body: JSON.stringify({ product_id: productId, update_behavior: "proration-charge-immediately" }),
+    body: JSON.stringify({
+      product_id: productId,
+      update_behavior: down ? "proration-none" : "proration-charge-immediately",
+    }),
   });
   return { changed: true };
 }

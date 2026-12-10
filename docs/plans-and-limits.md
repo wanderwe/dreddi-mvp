@@ -93,8 +93,10 @@ Texts are the first version, to be adjusted after testing.
   `creem_subscriptions` and set `profiles.plan` (paid: active, trialing, past_due, scheduled_cancel; the
   admin's plan is never touched). `refund.created` cancels a subscription still running, so a refund
   moves the account to Free as the terms say.
-- Plus ⇄ Pro: `POST /api/creem/change-plan` moves the same subscription to the other product with
-  `proration-charge-immediately`. Creem has no preview, so the amount on the confirmation is our estimate.
+- Plus ⇄ Pro: `POST /api/creem/change-plan` moves the same subscription to the other product. Up uses
+  `proration-charge-immediately` (the difference for the rest of the month now); down uses `proration-none`
+  (no credit back, the next renewal bills the lower price), so Pro can't be used for a month and then
+  refunded by moving down. Creem has no preview, so the amount on the confirmation is our estimate.
 - «Керувати підпискою» in «Тариф» → `POST /api/creem/portal` → Creem's customer portal (cancel, resume,
   card, invoices). Creem requires that people can cancel from inside the product.
 - Who can pay: `CREEM_CHECKOUT_ALL=true` (everyone) or the account ids in `CREEM_TESTER_IDS`; others keep
