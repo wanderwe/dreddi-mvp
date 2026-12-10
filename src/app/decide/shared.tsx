@@ -112,15 +112,19 @@ export function useErrorText() {
 
 // What this person may do next (see /api/decide/allowance); null until known. Asked once signed-in
 // state is known, so a guest and an account get their own answer.
-export function useAllowance(signedIn: boolean | null) {
+// reload: a changed value asks again (/pricing, while a new plan waits for Creem's webhook).
+export function useAllowance(signedIn: boolean | null, reload = 0) {
   const [allowance, setAllowance] = useState<Allowance | null>(null);
   useEffect(() => {
     if (signedIn === null) return;
     void decideFetch("/api/decide/allowance")
       .then((res) => (res.ok ? (res.json() as Promise<Allowance>) : null))
-      .then(setAllowance)
+      .then((next) => {
+        // A failed re-ask keeps what is shown.
+        if (next || reload === 0) setAllowance(next);
+      })
       .catch(() => undefined);
-  }, [signedIn]);
+  }, [signedIn, reload]);
   return allowance;
 }
 

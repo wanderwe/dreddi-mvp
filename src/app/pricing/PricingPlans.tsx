@@ -30,7 +30,9 @@ export function PricingPlans() {
   const t = useT();
   const locale = useLocale();
   const signedIn = useSignedIn();
-  const allowance = useAllowance(signedIn);
+  const [reload, setReload] = useState(0);
+  const [tries, setTries] = useState(0);
+  const allowance = useAllowance(signedIn, reload);
   const loginHref = useLoginHref();
   const [requested, setRequested] = useState<Plan | null>(null);
   const [sending, setSending] = useState<Plan | null>(null);
@@ -58,6 +60,17 @@ export function PricingPlans() {
     t(isLower(plan) ? "pricing.switchTo" : "pricing.upgrade", {
       plan: planName(plan),
     });
+
+  // After a payment or a switch, ask again every 3 s until the webhook has set the new plan: then the
+  // card shows «Ваш тариф» and the note goes. A minute at most; after that the note stays.
+  useEffect(() => {
+    if (!paid || accountPlan === paid || tries >= 20) return;
+    const timer = window.setTimeout(() => {
+      setTries((n) => n + 1);
+      setReload((n) => n + 1);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [paid, accountPlan, tries]);
 
   // Back from Creem's checkout (/pricing?paid=plus): say the payment went through while the webhook
   // sets the plan. Read once from the address, then removed, so a reload does not say it again.
@@ -113,6 +126,7 @@ export function PricingPlans() {
       body: JSON.stringify({ plan }),
     }).catch(() => null);
     if (res?.ok) {
+      setTries(0);
       setPaid(plan);
       setPending(null);
     }
