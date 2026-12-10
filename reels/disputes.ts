@@ -13,7 +13,8 @@ export type ReelDispute = {
   femaleB?: boolean;
   // «vote» (from 2026-12-09): no verdict in the video, it ends on «А ти як думаєш? dreddi.com/vote», where the
   // verdict is, so the viewer has a reason to go. Default: the verdict is shown.
-  ending?: "verdict" | "vote";
+  // «full» (from 2026-12-10): the verdict is shown, then the end card sends to dreddi.com/vote for the full one.
+  ending?: "verdict" | "vote" | "full";
 };
 
 export const DISPUTES: ReelDispute[] = [
@@ -130,5 +131,46 @@ export const DISPUTES: ReelDispute[] = [
     positionA: "Після шостої все йде в жир. Увечері організм уже не витрачає енергію.",
     positionB: "Важить, скільки ти з'їв за день, а не о котрій годині.",
     ending: "vote",
+  },
+  {
+    id: "new-year",
+    question: "Last New Year's was at Jake's parents'. Where this year?",
+    nicknameA: "Emma",
+    nicknameB: "Jake",
+    femaleA: true,
+    positionA: "We spent last New Year's with your parents. This year it's my parents' turn.",
+    positionB: "My whole family gets together at my parents'. Yours are four hours away.",
+    ending: "vote",
+  },
+  {
+    id: "new-year-uk",
+    lang: "uk",
+    question: "Де зустрічати Новий рік, якщо минулого разу були в батьків Макса?",
+    nicknameA: "Оля",
+    nicknameB: "Макс",
+    femaleA: true,
+    positionA: "Минулого року ми були в твоїх. Цього року черга моїх, це чесно.",
+    positionB: "У моїх збирається вся родина. А до твоїх чотири години їхати.",
+    ending: "vote",
+  },
+  {
+    id: "christmas-tree",
+    question: "Real Christmas tree or fake: which is greener?",
+    nicknameA: "Emma",
+    nicknameB: "Jake",
+    femaleA: true,
+    positionA: "Real trees are grown on farms, and new ones are planted to replace the ones cut down.",
+    positionB: "You buy a fake tree once and it lasts for years.",
+    ending: "full",
+  },
+  {
+    id: "christmas-tree-uk",
+    lang: "uk",
+    question: "Жива ялинка чи штучна: що екологічніше?",
+    nicknameA: "Оля",
+    nicknameB: "Макс",
+    femaleA: true,
+    positionA: "Живі ялинки вирощують на фермах, і замість зрізаних садять нові.",
+    positionB: "Штучну купуєш один раз, і вона служить роками.",
   },
 ];

@@ -1,5 +1,34 @@
 [
   {
+    "id": "christmas-tree",
+    "lang": "en",
+    "question": "Real Christmas tree or fake: which is greener?",
+    "nicknameA": "Emma",
+    "nicknameB": "Jake",
+    "positionA": "Real trees are grown on farms, and new ones are planted to replace the ones cut down.",
+    "positionB": "You buy a fake tree once and it lasts for years.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "A real tree that is composted or chipped usually has the smaller footprint, unless a fake tree is kept for well over five years.",
+      "explanation": "Life-cycle studies compare yearly footprints. A real tree chipped or composted after Christmas is roughly 3 to 3.5 kg CO2 per tree. A 2 m artificial tree is roughly 40 kg (Carbon Trust) or 48 kg (Ecochain). The break-even point depends on how long the fake is kept: estimates range from about 5 years (industry-commissioned 2018 study) to 7 to 10 years (Virginia Tech) to about 20 years (2009 Montreal study). Real-tree results also depend on disposal, since landfill raises the footprint sharply, and on driving distance. Emma's point about farms replanting is accurate, but it is not the whole picture.",
+      "nuance": "Jake is right that a fake tree kept for many years can be the greener choice, and most people keep theirs for about 6 years, which is near the break-even range. The result depends on how long the tree is kept and how the real tree is disposed of.",
+      "sources": [
+        {
+          "title": "What is more sustainable; a natural or artificial Christmas tree? (Hedgehog, based on Ecochain LCA)",
+          "url": "https://www.hhc.earth/knowledge-base/articles/what-is-more-sustainable-a-natural-or-artificial-christmas-tree"
+        },
+        {
+          "title": "How long you use your Christmas tree determines what you should buy (Virginia Tech)",
+          "url": "https://news.vt.edu/articles/2025/11/christmas-tree-real-artificial-fake-decision-expert.html"
+        },
+        {
+          "title": "Real vs Fake: The sustainable Christmas tree debate (University of Sheffield)",
+          "url": "https://sheffield.ac.uk/news/real-vs-fake-sustainable-christmas-tree-debate"
+        }
+      ]
+    }
+  },
+  {
     "id": "dishes",
     "lang": "en",
     "question": "Ben cooked dinner. Who does the dishes?",

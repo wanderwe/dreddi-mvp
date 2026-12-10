@@ -57,6 +57,7 @@ const TEXT = {
     voteAsk: "What do you think?",
     voteHint: "See Dreddi's verdict and everyone's votes",
     sealed: "The verdict is in",
+    fullHint: "Full verdict and everyone's votes",
   },
   uk: {
     whosRight: "Хто правий?",
@@ -70,6 +71,7 @@ const TEXT = {
     voteAsk: "А ти як гадаєш?",
     voteHint: "Дивись вердикт Дредді та голоси інших",
     sealed: "Вердикт готовий",
+    fullHint: "Повний вердикт і голоси інших",
   },
 };
 
@@ -98,6 +100,8 @@ export const Reel = (raw: ReelProps) => {
   const pop = (at: number) => spring({ frame: frame - at, fps, config: { damping: 14, mass: 0.6 } });
 
   const voteEnd = p.ending === "vote";
+  // «full»: the verdict as usual, then the end card sends to dreddi.com/vote for the whole of it.
+  const fullEnd = p.ending === "full";
   const debate = fade(frame, -12, T.check + 10);
   const checking = fade(frame, T.check, T.verdict + 6);
   const verdict = voteEnd ? 0 : fade(frame, T.verdict, T.cta + 6);
@@ -179,8 +183,8 @@ export const Reel = (raw: ReelProps) => {
       {/* The call to action */}
       <AbsoluteFill style={{ opacity: cta, alignItems: "center", justifyContent: "center", gap: 56, padding: "0 140px 300px 80px", textAlign: "center" }}>
         <Scales tilt={0} size={260} />
-        <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.1 }}>{t.cta}</div>
-        <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>{t.ctaText}</div>
+        <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.1 }}>{fullEnd ? t.voteAsk : t.cta}</div>
+        {!fullEnd && <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>{t.ctaText}</div>}
         <div
           style={{
             fontSize: 64,
@@ -192,8 +196,9 @@ export const Reel = (raw: ReelProps) => {
             transform: `scale(${pop(T.cta + 15)})`,
           }}
         >
-          dreddi.com
+          {fullEnd ? "dreddi.com/vote" : "dreddi.com"}
         </div>
+        {fullEnd && <div style={{ fontSize: 52, color: C.muted, lineHeight: 1.3 }}>{t.fullHint}</div>}
       </AbsoluteFill>
 
       {/* The «vote» ending: the verdict card lands with the gavel, its text hidden */}

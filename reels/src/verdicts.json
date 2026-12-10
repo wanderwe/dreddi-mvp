@@ -295,5 +295,116 @@
       "suggest_mediation": false,
       "injection_attempt": false
     }
+  },
+  "new-year": {
+    "id": "new-year",
+    "question": "Last New Year's was at Jake's parents'. Where this year?",
+    "nicknameA": "Emma",
+    "nicknameB": "Jake",
+    "femaleA": true,
+    "positionA": "We spent last New Year's with your parents. This year it's my parents' turn.",
+    "positionB": "My whole family gets together at my parents'. Yours are four hours away.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "interpersonal",
+      "winner": "undecidable",
+      "short_answer": "This is a shared decision about your relationship, so Dreddi cannot pick a winner; a plan that fits both families is the way forward.",
+      "explanation": "The question is about how two people divide holidays between their families, which is a matter of the relationship itself rather than a fact. Emma's point is that last year went to Jake's parents, so this year's turn falls to hers. Jake's point is that his whole family gathers at his parents' home and her parents live four hours away. Both points are reasonable, and neither is a verifiable claim that settles the matter. Dreddi does not decide who gives way.",
+      "nuance": "Emma's sense of fairness in alternating years is a sound starting point, and Jake's concern about travel and family gatherings is also valid. A compromise, such as alternating years with a shared or split celebration, may suit both.",
+      "sources": [],
+      "share_text": "Where to spend New Year's is a shared call. Dreddi suggests talking it through together, perhaps with a mediator, to find a plan that works for both.",
+      "suggest_mediation": true,
+      "injection_attempt": false
+    }
+  },
+  "new-year-uk": {
+    "id": "new-year-uk",
+    "lang": "uk",
+    "question": "Де зустрічати Новий рік, якщо минулого разу були в батьків Макса?",
+    "nicknameA": "Оля",
+    "nicknameB": "Макс",
+    "femaleA": true,
+    "positionA": "Минулого року ми були в твоїх. Цього року черга моїх, це чесно.",
+    "positionB": "У моїх збирається вся родина. А до твоїх чотири години їхати.",
+    "ending": "vote",
+    "verdict": {
+      "question_type": "interpersonal",
+      "winner": "undecidable",
+      "short_answer": "Це питання про домовленості між вами двома, тож рішення має бути спільним",
+      "explanation": "Питання стосується того, як ви ділите сімейні свята, а не фактів, тож перевірити тут нічого. Оля вважає справедливим чергування: минулого року святкували у батьків Макса, тепер черга її батьків. Для Макса важать збір усієї його родини і чотиригодинна дорога до батьків Олі. Обидві позиції мають логіку, і жодна не є помилковою.",
+      "nuance": "Оля права, що чергування є чесним принципом. Макс також правий, що місце збору родини і відстань важливі, особливо коли йдеться про свято. Можна погодити чергування на довший строк або розділити свята між родинами.",
+      "sources": [],
+      "share_text": "Де зустрічати Новий рік: у батьків Олі чи Макса. Суддя радить домовитися разом, бо тут немає одного правильного рішення.",
+      "suggest_mediation": true,
+      "injection_attempt": false
+    }
+  },
+  "christmas-tree": {
+    "id": "christmas-tree",
+    "question": "Real Christmas tree or fake: which is greener?",
+    "nicknameA": "Emma",
+    "nicknameB": "Jake",
+    "femaleA": true,
+    "positionA": "Real trees are grown on farms, and new ones are planted to replace the ones cut down.",
+    "positionB": "You buy a fake tree once and it lasts for years.",
+    "ending": "full",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "A",
+      "short_answer": "A real tree that is composted or chipped usually has the smaller footprint, unless a fake tree is kept for well over five years.",
+      "explanation": "Life-cycle studies compare yearly footprints. A real tree chipped or composted after Christmas is roughly 3 to 3.5 kg CO2 per tree. A 2 m artificial tree is roughly 40 kg (Carbon Trust) or 48 kg (Ecochain). The break-even point depends on how long the fake is kept: estimates range from about 5 years (industry-commissioned 2018 study) to 7 to 10 years (Virginia Tech) to about 20 years (2009 Montreal study). Real-tree results also depend on disposal, since landfill raises the footprint sharply, and on driving distance. Emma's point about farms replanting is accurate, but it is not the whole picture.",
+      "nuance": "Jake is right that a fake tree kept for many years can be the greener choice, and most people keep theirs for about 6 years, which is near the break-even range. The result depends on how long the tree is kept and how the real tree is disposed of.",
+      "sources": [
+        {
+          "title": "What is more sustainable; a natural or artificial Christmas tree? (Hedgehog, based on Ecochain LCA)",
+          "url": "https://www.hhc.earth/knowledge-base/articles/what-is-more-sustainable-a-natural-or-artificial-christmas-tree"
+        },
+        {
+          "title": "How long you use your Christmas tree determines what you should buy (Virginia Tech)",
+          "url": "https://news.vt.edu/articles/2025/11/christmas-tree-real-artificial-fake-decision-expert.html"
+        },
+        {
+          "title": "Real vs Fake: The sustainable Christmas tree debate (University of Sheffield)",
+          "url": "https://sheffield.ac.uk/news/real-vs-fake-sustainable-christmas-tree-debate"
+        }
+      ],
+      "share_text": "Real tree, composted after the holidays, usually wins. A fake only beats it if kept for many years. The answer depends on how long you keep it.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
+  },
+  "christmas-tree-uk": {
+    "id": "christmas-tree-uk",
+    "lang": "uk",
+    "question": "Жива ялинка чи штучна: що екологічніше?",
+    "nicknameA": "Оля",
+    "nicknameB": "Макс",
+    "femaleA": true,
+    "positionA": "Живі ялинки вирощують на фермах, і замість зрізаних садять нові.",
+    "positionB": "Штучну купуєш один раз, і вона служить роками.",
+    "verdict": {
+      "question_type": "fact",
+      "winner": "both",
+      "short_answer": "Перевагу має той варіант, яким довго користуються: штучна ялинка стає екологічнішою лише після кількох років використання, а жива потребує правильної утилізації й короткої дороги.",
+      "explanation": "Оцінки точки беззбитковості різняться: за галузевим дослідженням 2018 року вона становить близько 4,7 року, за дослідженням Ellipsos 2009 року приблизно 20 років, а за оцінкою Університету Шеффілда штучну ялинку треба використовувати понад п'ять разів. Жива ялинка, яку подрібнюють або компостують, дає чистіший результат, ніж спалена чи звалена на сміття. Оля права, що живі ялинки з ферм не знищують ліси, але транспорт і пестициди теж враховуються. Макс правий, що штучна ялинка служить роками, але її виробництво з ПВХ має великий вуглецевий слід.",
+      "nuance": "Оля має рацію щодо ферм, але не враховує відстань до місця продажу та утилізацію, а Макс має рацію щодо тривалого використання, але не враховує вуглецевий слід виробництва штучної ялинки.",
+      "sources": [
+        {
+          "title": "Towards a Greener Christmas: Reducing the Carbon Footprint of Christmas Trees (EGU26-13263)",
+          "url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-13263.html"
+        },
+        {
+          "title": "Your Christmas Tree's Carbon Footprint",
+          "url": "https://www.sightline.org/2015/12/21/your-christmas-trees-carbon-footprint/"
+        },
+        {
+          "title": "Recycling your fir tree is the key to a sustainable Christmas",
+          "url": "https://weforum.org/stories/2018/12/don-t-stress-about-what-kind-of-christmas-tree-to-buy-but-reuse-artificial-trees-and-compost-natural-ones"
+        }
+      ],
+      "share_text": "Жива чи штучна ялинка: обидві мають рацію частково. Усе залежить від того, скільки років користуватися штучною і як утилізувати живу.",
+      "suggest_mediation": false,
+      "injection_attempt": false
+    }
   }
 }
