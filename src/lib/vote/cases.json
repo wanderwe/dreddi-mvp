@@ -144,6 +144,35 @@
     }
   },
   {
+    "id": "christmas-tree-uk",
+    "lang": "uk",
+    "question": "Жива ялинка чи штучна: що екологічніше?",
+    "nicknameA": "Оля",
+    "nicknameB": "Макс",
+    "positionA": "Живі ялинки вирощують на фермах, і замість зрізаних садять нові.",
+    "positionB": "Штучну купуєш один раз, і вона служить роками.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "Оля ближча до істини: за типового сценарію жива ялинка з ферми має менший слід, ніж штучна, якщо її правильно утилізувати.",
+      "explanation": "Дослідження дають різні цифри, але сходяться в головному. Штучна ялинка за весь життєвий цикл дає приблизно 19–48 кг CO₂e, а жива з ферми після подрібнення або компостування близько 3–5 кг. Точка беззбитковості, коли штучна ялинка стає не гіршою, зазвичай настає після 5–12 років використання. Найраніший результат, 4,7 року, отримано в дослідженні, профінансованому асоціацією виробників штучних ялинок. Старіше канадське дослідження дає близько 20 років. Тож Максів аргумент справджується лише за довгого використання штучної ялинки.",
+      "nuance": "Макс має рацію, що штучна ялинка, яку тримають роками, стає екологічнішою, і це стосується багатьох родин. Перевага Олі залежить від утилізації: якщо живу ялинку спалюють або везуть на смітник, її слід зростає у кілька разів. Швейцарське дослідження 2026 року не знайшло єдиного найкращого варіанту за всіх умов, бо багато що залежить від транспорту.",
+      "sources": [
+        {
+          "title": "Recycling your fir tree is the key to a sustainable Christmas",
+          "url": "https://www.weforum.org/stories/climate-action-and-waste-reduction/don-t-stress-about-what-kind-of-christmas-tree-to-buy-but-reuse-artificial-trees-and-compost-natural-ones"
+        },
+        {
+          "title": "Real vs Fake: The sustainable Christmas tree debate",
+          "url": "https://sheffield.ac.uk/news/real-vs-fake-sustainable-christmas-tree-debate"
+        },
+        {
+          "title": "Which Christmas tree is greenest? An expert assesses cut, rented and plastic trees",
+          "url": "https://phys.org/news/2026-12-christmas-tree-greenest-expert-rented.html"
+        }
+      ]
+    }
+  },
+  {
     "id": "dishes-uk",
     "lang": "uk",
     "question": "Хто миє посуд, якщо вечерю готував Сашко?",

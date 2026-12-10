@@ -172,5 +172,6 @@ export const DISPUTES: ReelDispute[] = [
     femaleA: true,
     positionA: "Живі ялинки вирощують на фермах, і замість зрізаних садять нові.",
     positionB: "Штучну купуєш один раз, і вона служить роками.",
+    ending: "full",
   },
 ];
