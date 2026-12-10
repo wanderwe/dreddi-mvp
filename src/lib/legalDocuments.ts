@@ -27,7 +27,7 @@ const LEGAL_DOCUMENTS: Record<LegalDocumentType, Record<string, { title: string;
     },
     uk: {
       title: "Умови користування",
-      updatedAt: "2026-12-09",
+      updatedAt: "2026-12-10",
     },
   },
 };
