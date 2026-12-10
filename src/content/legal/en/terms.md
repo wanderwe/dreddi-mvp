@@ -37,7 +37,7 @@ Not counted: joining someone else's dispute, a vote or argument in a chat disput
 - You can cancel anytime, and your plan stays active until the end of the paid month. Then your account moves to Free, and disputes already used this calendar month count toward its limit.
 
 ## Refunds
-If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com. After a refund, your account moves back to Free.
+If Dreddi isn't right for you, we'll give you a full refund within 14 days of payment. Email support@dreddi.com from your account's email, and we'll reply within 3 business days. Creem refunds the money to your original payment method. After a refund, your account moves back to Free.
 
 ## Limitations
 The service is provided “as is”. The number of disputes a month depends on your plan, and calls to Dreddi are limited per day for everyone.
