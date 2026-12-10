@@ -14,7 +14,7 @@ import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 
 // In profile settings, a section like the ones above it: «Тариф» opens to the plan, disputes used this
 // month and a button to /pricing that closes the panel (it lives in a sheet), and, for a subscriber,
-// also «Керувати підпискою» to the payment provider's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false).
+// also «Керувати підпискою» to the payment provider's portal. The admin has nothing to change, so only «Переглянути тарифи». Hidden while limits are off (PLAN_LIMITS_ENABLED=false); while loading, shown with a spinner and closed.
 
 const planName = (plan: string) => plan.charAt(0).toUpperCase() + plan.slice(1);
 
@@ -29,7 +29,28 @@ export function PlanSummary({
   const locale = useLocale();
   const allowance = useAllowance(true);
   const [opening, setOpening] = useState(false);
-  if (!allowance?.limited || allowance.signInRequired) return null;
+  // Until the plan has loaded, «Тариф» is already in its place with a spinner, but does not open.
+  if (allowance === null) {
+    return (
+      <div className="border-t border-tone-white/10 bg-transparent sm:rounded-2xl sm:border sm:bg-tone-white/5">
+        <button
+          type="button"
+          disabled
+          aria-busy="true"
+          className="flex w-full cursor-wait items-center justify-between gap-4 py-3 text-left sm:px-4"
+        >
+          <div className="text-sm font-semibold text-tone-white">
+            {t("profileSettings.plan.title")}
+          </div>
+          <span
+            className="h-4 w-4 animate-spin rounded-full border-2 border-tone-white/20 border-t-tone-white"
+            aria-hidden
+          />
+        </button>
+      </div>
+    );
+  }
+  if (!allowance.limited || allowance.signInRequired) return null;
   const { plan, used, limit, billing } = allowance;
   const price = PLAN_PRICES_USD[plan];
   const day = (iso: string) =>
