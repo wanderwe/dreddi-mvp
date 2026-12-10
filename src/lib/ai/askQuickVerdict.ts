@@ -26,11 +26,14 @@ export type QuickVerdictAnswer = {
   verdict: QuickVerdict;
   model: string;
   usage: { inputTokens: number; outputTokens: number; webSearches: number; costUsd: number };
+  // What the judge searched for, for checks like scripts/quick-verdict-lang-check.ts.
+  searchQueries?: string[];
 };
 
 const tidy = (text: string) => noLongDashes(text).trim();
 
-export async function askQuickVerdict(input: QuickDisputeInput): Promise<QuickVerdictAnswer> {
+// options.model: only for checks that compare models (scripts/quick-verdict-lang-check.ts).
+export async function askQuickVerdict(input: QuickDisputeInput, options: { model?: string } = {}): Promise<QuickVerdictAnswer> {
   if (!process.env.ANTHROPIC_API_KEY) {
     throw new JudgeError("Add ANTHROPIC_API_KEY to .env.local and restart", 500);
   }
@@ -40,11 +43,12 @@ export async function askQuickVerdict(input: QuickDisputeInput): Promise<QuickVe
   let inputTokens = 0;
   let outputTokens = 0;
   let webSearches = 0;
+  const searchQueries: string[] = [];
 
   try {
     for (let attempt = 0; ; attempt++) {
       const response = await client.messages.parse({
-        model: JUDGE_MODEL,
+        model: options.model ?? JUDGE_MODEL,
         max_tokens: 4000,
         system: review ? `${buildQuickVerdictSystem(input.lang)}\n\n${buildQuickReviewRules()}` : buildQuickVerdictSystem(input.lang),
         messages,
@@ -60,6 +64,12 @@ export async function askQuickVerdict(input: QuickDisputeInput): Promise<QuickVe
       inputTokens += response.usage.input_tokens;
       outputTokens += response.usage.output_tokens;
       webSearches += response.usage.server_tool_use?.web_search_requests ?? 0;
+      for (const block of response.content) {
+        if (block.type === "server_tool_use" && block.name === "web_search") {
+          const query = (block.input as { query?: unknown }).query;
+          if (typeof query === "string") searchQueries.push(query);
+        }
+      }
 
       if (response.stop_reason === "pause_turn" && attempt < MAX_CONTINUATIONS) {
         messages.push({ role: "assistant", content: response.content });
@@ -89,6 +99,7 @@ export async function askQuickVerdict(input: QuickDisputeInput): Promise<QuickVe
           webSearches,
           costUsd: estimateCostUsd(inputTokens, outputTokens) + webSearches * SEARCH_PRICE,
         },
+        searchQueries,
       };
     }
   } catch (error) {
