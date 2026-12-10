@@ -48,10 +48,10 @@ export function PlanSummary({
           ? t("profileSettings.plan.next", { price: `$${price.toFixed(2)}`, date: day(billing.nextAt) })
           : null;
 
-  // Paddle's customer portal (cancel, card, invoices): a one-off link, opened in this tab.
+  // Creem's customer portal (cancel, card, invoices): a one-off link, opened in this tab.
   const manage = async () => {
     setOpening(true);
-    const res = await decideFetch("/api/paddle/portal", {
+    const res = await decideFetch("/api/creem/portal", {
       method: "POST",
     }).catch(() => null);
     const body = res?.ok ? ((await res.json()) as { url?: string }) : null;

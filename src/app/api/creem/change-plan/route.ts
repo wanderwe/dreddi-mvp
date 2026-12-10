@@ -1,4 +1,4 @@
-import { changePlan } from "@/lib/billing/paddleServer";
+import { changePlan } from "@/lib/billing/creemServer";
 import { withIdentity } from "@/lib/quickDisputes/http";
 
 // Plus ⇄ Pro for someone already subscribed: { plan: "plus" | "pro", preview?: true }.

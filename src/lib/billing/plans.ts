@@ -14,7 +14,7 @@ export const PLANS: Record<Plan, { disputesPerMonth: number | null }> = {
   admin: { disputesPerMonth: null },
 };
 
-// Monthly price in US dollars, shown on the pricing page; paid through Paddle once it is live.
+// Monthly price in US dollars, shown on the pricing page; paid through Creem (Merchant of Record).
 export const PLAN_PRICES_USD: Partial<Record<Plan, number>> = { plus: 4.99, pro: 9.99 };
 
 // A paid subscription as profile settings show it: the next payment, or the end of a cancelled one.
@@ -37,7 +37,7 @@ export const monthStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(),
 
 // From when disputes count. Free: from the 1st of the month. A paid subscription: from the start of the paid
 // period (the day of payment, monthly), so each payment gives exactly its plan's number (decided 2026-12-02).
-// If the period has ended and Paddle's news of the renewal is late, the new period starts where the old ended.
+// If the period has ended and Creem's news of the renewal is late, the new period starts where the old ended.
 export type PaidPeriod = { start: string | null; end: string | null };
 export const countFrom = (now: Date, period: PaidPeriod | null) => {
   // No period, or one starting in the future (clock skew): the calendar month, never hiding disputes made.

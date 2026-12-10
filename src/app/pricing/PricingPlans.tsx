@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import {
   decideFetch,
@@ -10,13 +10,10 @@ import {
   useLoginHref,
   useSignedIn,
 } from "@/app/decide/shared";
-import { paddlePriceIds } from "@/lib/billing/paddle";
-import { openPaddleCheckout } from "@/lib/billing/paddleClient";
 import { PLAN_PRICES_USD, PLANS, type Plan } from "@/lib/billing/plans";
-import { supabaseOptional } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 
-// The three plans as cards. «Перейти на Plus / Pro» opens Paddle's checkout for those it is open to
+// The three plans as cards. «Перейти на Plus / Pro» sends to Creem's checkout page those it is open to
 // (allowance.checkout: testers until the live account is approved, then everyone); someone already paying
 // switches price on the same subscription, after confirming what is charged now (or credited, moving down).
 // For everyone else it saves a request (plan_requests).
@@ -37,7 +34,7 @@ export function PricingPlans() {
   const [requested, setRequested] = useState<Plan | null>(null);
   const [sending, setSending] = useState<Plan | null>(null);
   const [paid, setPaid] = useState<Plan | null>(null);
-  // A subscriber's switch waits here for «Підтвердити»: what Paddle would charge now.
+  // A subscriber's switch waits here for «Підтвердити»: about what Creem will charge now.
   const [pending, setPending] = useState<{
     plan: Plan;
     charge: number;
@@ -52,6 +49,17 @@ export function PricingPlans() {
   const highlightedPlan: Plan =
     account && SHOWN.includes(account.plan) ? account.plan : "pro";
 
+  // Back from Creem's checkout (/pricing?paid=plus): say the payment went through while the webhook
+  // sets the plan. Read once from the address, then removed, so a reload does not say it again.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const back = url.searchParams.get("paid");
+    if (back !== "plus" && back !== "pro") return;
+    setPaid(back);
+    url.searchParams.delete("paid");
+    window.history.replaceState(null, "", url.toString());
+  }, []);
+
   const request = async (plan: Plan) => {
     const res = await decideFetch("/api/decide/plan-request", {
       method: "POST",
@@ -62,7 +70,7 @@ export function PricingPlans() {
 
   const pay = async (plan: Plan) => {
     if (account?.subscribed) {
-      const res = await decideFetch("/api/paddle/change-plan", {
+      const res = await decideFetch("/api/creem/change-plan", {
         method: "POST",
         body: JSON.stringify({ plan, preview: true }),
       }).catch(() => null);
@@ -74,23 +82,21 @@ export function PricingPlans() {
       setPending({ plan, charge, currency });
       return;
     }
-    const priceId = paddlePriceIds()[plan];
-    const { data } = (await supabaseOptional?.auth.getSession()) ?? {
-      data: { session: null },
-    };
-    const user = data.session?.user;
-    if (!priceId || !user) return;
-    await openPaddleCheckout({
-      priceId,
-      email: user.email ?? null,
-      userId: user.id,
-      completed: () => setPaid(plan),
-    });
+    const res = await decideFetch("/api/creem/checkout", {
+      method: "POST",
+      body: JSON.stringify({ plan }),
+    }).catch(() => null);
+    const body = res?.ok ? ((await res.json()) as { url?: string }) : null;
+    // Stays «sending» while the browser leaves for Creem, so the button is not pressed twice.
+    if (body?.url) {
+      window.location.assign(body.url);
+      await new Promise(() => undefined);
+    }
   };
 
   const switchPlan = async (plan: Plan) => {
     setSending(plan);
-    const res = await decideFetch("/api/paddle/change-plan", {
+    const res = await decideFetch("/api/creem/change-plan", {
       method: "POST",
       body: JSON.stringify({ plan }),
     }).catch(() => null);

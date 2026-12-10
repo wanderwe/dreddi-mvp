@@ -1,7 +1,7 @@
 # Plans and limits
 
 What a person may do on Dreddi for free, what a bigger plan gives, and where it lives in the code.
-Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There is no payment yet: bigger plans are asked for and set by hand.
+Decided 2026-11-27/28; numbers and prices changed 2026-11-30. Payment: Creem (Merchant of Record) since 2026-12-10, in place of Paddle, which rejected Dreddi. Until Creem approves the store, bigger plans are asked for and set by hand on production.
 
 ## Principles
 
@@ -22,7 +22,7 @@ Decided 2026-11-27/28; numbers and prices changed 2026-11-30 for Paddle. There i
 
 - Free: a month starts on the 1st (UTC).
 - Paid (decided 2026-12-02): disputes count per paid period, from the day of payment to the next one
-  (`paddle_subscriptions.current_period_start` / `current_period_end`), so each payment gives exactly its
+  (`creem_subscriptions.current_period_start` / `current_period_end`), so each payment gives exactly its
   plan's number. The first version counted from the purchase to the 1st and then from the 1st again, which
   gave a mid-month buyer two limits for one payment. Plus ↔ Pro keeps the period. After a cancelled plan
   ends the person is Free, counted from the 1st, disputes of the paid period in this month included.
@@ -66,7 +66,7 @@ limit is soft, and the account is where the real limit lives.
 - Known cosmetic quirk, left as is: on arbitration an Admin (unlimited, `left: null`) still sees
   «рахується як 1 суперечка», because the check is `left !== 0`.
 - `/pricing` (footer «Тарифи»): Free, Plus and Pro with price, disputes a month and price per dispute;
-  the person's own plan is marked «Ваш тариф». Until Paddle is live, «Перейти на Plus / Pro» saves a
+  the person's own plan is marked «Ваш тариф». Where checkout is not open (see Payment), «Перейти на Plus / Pro» saves a
   request with the plan (`plan_requests.plan`, the latest click wins) and says payments are being set up.
 - Profile settings, last section before feedback and sign-out: «Тариф» opens to the plan, disputes
   used this month and a button to /pricing that closes the panel (`PlanSummary.tsx`).
@@ -83,16 +83,35 @@ Texts are the first version, to be adjusted after testing.
 - Requests for more: `select r.created_at, r.plan, p.handle, p.display_name from plan_requests r join profiles p on p.id = r.user_id order by r.created_at desc;`
   (the email is in `auth.users`).
 
+## Payment (Creem)
+
+- «Перейти на Plus / Pro» → `POST /api/creem/checkout` creates a Creem checkout (`metadata.user_id`) and
+  the browser goes to Creem's page. Creem sends the person back to `/pricing?paid=<plan>`, which only says
+  the payment went through; the plan changes by webhook.
+- `POST /api/creem/webhook` (signature: `creem-signature`, hex HMAC-SHA256 of the raw body with
+  `CREEM_WEBHOOK_SECRET`). `checkout.completed` and `subscription.*` store the subscription in
+  `creem_subscriptions` and set `profiles.plan` (paid: active, trialing, past_due, scheduled_cancel; the
+  admin's plan is never touched). `refund.created` cancels a subscription still running, so a refund
+  moves the account to Free as the terms say.
+- Plus ⇄ Pro: `POST /api/creem/change-plan` moves the same subscription to the other product with
+  `proration-charge-immediately`. Creem has no preview, so the amount on the confirmation is our estimate.
+- «Керувати підпискою» in «Тариф» → `POST /api/creem/portal` → Creem's customer portal (cancel, resume,
+  card, invoices). Creem requires that people can cancel from inside the product.
+- Who can pay: `CREEM_CHECKOUT_ALL=true` (everyone) or the account ids in `CREEM_TESTER_IDS`; others keep
+  the request flow. Vercel env: `CREEM_API_KEY` (a `creem_test_` key goes to Creem's test API),
+  `CREEM_WEBHOOK_SECRET`, `CREEM_PRODUCT_PLUS`, `CREEM_PRODUCT_PRO`, plus one of the two above.
+
 ## Code
 
 - `src/lib/billing/plans.ts` — plans, numbers, the flag (no database access; shared with the client).
+- `src/lib/billing/creem.ts`, `creemServer.ts` — Creem: statuses, signature, checkout, webhook, portal.
 - `src/lib/billing/server.ts` — plan of a person, disputes this month, guest check,
   `checkDisputeAllowance` (called when a dispute is created or joined), plan requests.
 - `src/app/api/decide/allowance` and `src/app/api/decide/plan-request` — what the pages ask.
 - `src/app/decide/shared.tsx` — `useAllowance`, `AllowanceNote`, `SignInPrompt`, `limitReached`,
   `MoreDisputesLink`.
 - Migrations: `20261127090000_profiles_plan.sql`, `20261128090000_plan_tiers_and_requests.sql`,
-  `20261201090000_plan_requests_plan.sql`.
+  `20261201090000_plan_requests_plan.sql`, `20261210120000_creem_subscriptions.sql`.
 
 ## Next phases
 

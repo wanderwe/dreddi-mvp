@@ -1,6 +1,6 @@
 import { getAdminClient } from "@/app/api/promises/[id]/common";
 import { JudgeError } from "@/lib/ai/askJudge";
-import { checkoutEnabledFor, paidSubscription } from "./paddleServer";
+import { checkoutEnabledFor, paidSubscription } from "./creemServer";
 import { casesOpenedBy, countFrom, disputesLeft, limitResetsAt, parsePlan, planLimitsEnabled, PLANS, type Allowance, type Plan } from "./plans";
 
 // Server only: who may start or join a dispute. A guest takes part in one dispute without an account;
