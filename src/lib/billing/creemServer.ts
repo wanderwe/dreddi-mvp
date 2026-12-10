@@ -40,7 +40,12 @@ async function creemFetch(path: string, init: RequestInit = {}) {
 // A subscription.* event, or the subscription inside checkout.completed (whose metadata names the person):
 // keep the subscription and give its owner the plan it pays for. Events can arrive late or twice, so one
 // older than what is stored changes nothing.
-export async function applySubscription(sub: CreemSubscription, eventCreatedAt: string, metadata?: Record<string, unknown> | null) {
+export async function applySubscription(
+  sub: CreemSubscription,
+  eventCreatedAt: string,
+  metadata?: Record<string, unknown> | null,
+  retried = false
+): Promise<{ skipped: string } | { plan: string }> {
   const admin = getAdminClient();
   const row = subscriptionRow(sub);
 
@@ -77,6 +82,9 @@ export async function applySubscription(sub: CreemSubscription, eventCreatedAt: 
     },
     { onConflict: "user_id" }
   );
+  // checkout.completed and subscription.active arrive together: when both insert the first row at once,
+  // the loser hits the subscription_id key. Run it again, now as an update of the row the other one wrote.
+  if (error?.code === "23505" && !retried) return applySubscription(sub, eventCreatedAt, metadata, true);
   if (error) throw new Error(`Could not save the subscription: ${error.message}`);
 
   // The admin's own plan is never touched by a test purchase.
