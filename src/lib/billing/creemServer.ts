@@ -9,6 +9,7 @@ import {
   firstPaidStart,
   idOf,
   PAID_STATUSES,
+  planForProduct,
   planForSubscription,
   subscriptionRow,
   type CreemSubscription,
@@ -128,6 +129,7 @@ export async function paidSubscription(userId: string): Promise<{ billing: Billi
       nextAt: sub.scheduled_cancel_at ? null : sub.current_period_end,
       endsAt: sub.scheduled_cancel_at,
       pastDue: sub.status === "past_due",
+      plan: planForProduct(sub.product_id),
     },
     period: { start: sub.current_period_start, end: sub.current_period_end },
   };

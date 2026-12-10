@@ -18,7 +18,8 @@ export const PLANS: Record<Plan, { disputesPerMonth: number | null }> = {
 export const PLAN_PRICES_USD: Partial<Record<Plan, number>> = { plus: 4.99, pro: 9.99 };
 
 // A paid subscription as profile settings show it: the next payment, or the end of a cancelled one.
-export type Billing = { nextAt: string | null; endsAt: string | null; pastDue: boolean };
+// plan: the plan the Creem subscription pays for, which /pricing shows as current (the profile may say admin).
+export type Billing = { nextAt: string | null; endsAt: string | null; pastDue: boolean; plan?: Plan | null };
 
 // What a person may do next, as /api/decide/allowance returns it.
 export type Allowance =

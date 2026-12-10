@@ -45,9 +45,11 @@ export function PricingPlans() {
     allowance?.limited && !allowance.signInRequired ? allowance : null;
   const requestedPlan = requested ?? account?.requested ?? null;
   const plural = new Intl.PluralRules(locale === "en" ? "en" : "uk");
+  // A paid subscription decides the current plan (the profile may say admin).
   // One card stands out: the person's own plan, or Pro for a guest (and the admin, who has none of these).
+  const accountPlan = account?.billing?.plan ?? account?.plan;
   const highlightedPlan: Plan =
-    account && SHOWN.includes(account.plan) ? account.plan : "pro";
+    accountPlan && SHOWN.includes(accountPlan) ? accountPlan : "pro";
 
   // Back from Creem's checkout (/pricing?paid=plus): say the payment went through while the webhook
   // sets the plan. Read once from the address, then removed, so a reload does not say it again.
@@ -76,9 +78,11 @@ export function PricingPlans() {
       }).catch(() => null);
       if (!res?.ok) return;
       const { charge, currency } = (await res.json()) as {
-        charge: number;
-        currency: string;
+        charge?: number;
+        currency?: string;
       };
+      // No charge in the reply: the subscription is already on this plan, nothing to confirm.
+      if (typeof charge !== "number" || !currency) return;
       setPending({ plan, charge, currency });
       return;
     }
@@ -121,7 +125,7 @@ export function PricingPlans() {
         {SHOWN.map((plan) => {
           const count = PLANS[plan].disputesPerMonth ?? 0;
           const price = PLAN_PRICES_USD[plan];
-          const current = account?.plan === plan;
+          const current = accountPlan === plan;
           const best = plan === "pro";
           const badge = current
             ? t("pricing.current")
@@ -131,7 +135,7 @@ export function PricingPlans() {
           const highlighted = plan === highlightedPlan;
           const buttonClass = `${best ? primaryButtonClass : secondaryButtonClass} w-full text-center`;
           // Moving down from a paid plan: «Перейти на», never «Upgrade to».
-          const lower = account ? RANK[plan] < RANK[account.plan] : false;
+          const lower = accountPlan ? RANK[plan] < RANK[accountPlan] : false;
           const actionLabel = t(lower ? "pricing.switchTo" : "pricing.upgrade", {
             plan: planName(plan),
           });
