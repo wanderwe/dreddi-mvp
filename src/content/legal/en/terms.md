@@ -33,7 +33,7 @@ Not counted: joining someone else's dispute, a vote or argument in a chat disput
 - On Free, the dispute limit resets on the 1st of each month (UTC).
 - On a paid plan, the limit covers the paid month: from the day of payment to the next payment. The subscription renews monthly on that day until you cancel.
 - Unused disputes don't carry over.
-- Moving from Plus to Pro takes effect at once, and you pay the difference for the rest of the paid month. When moving from Pro to Plus, the difference is credited to your next payment. The paid month stays the same.
+- Moving from Plus to Pro takes effect at once, and you pay the difference for the rest of the paid month. Moving from Pro to Plus also takes effect at once, but the difference for the rest of the month isn't refunded. Your next payment is at the Plus price. The paid month stays the same.
 - You can cancel anytime, and your plan stays active until the end of the paid month. Then your account moves to Free, and disputes already used this calendar month count toward its limit.
 
 ## Refunds

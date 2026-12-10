@@ -254,6 +254,7 @@ export function PricingPlans() {
                       price: usd(PLAN_PRICES_USD[pending.plan] ?? 0),
                     })
                   : t("pricing.confirmDown", {
+                      plan: planName(pending.plan),
                       price: usd(PLAN_PRICES_USD[pending.plan] ?? 0),
                     })}
               </p>

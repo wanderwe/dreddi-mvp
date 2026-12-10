@@ -1715,7 +1715,7 @@
     "requested": "We're still setting up payments. Your request for {plan} is saved, and we'll email you once you can pay.",
     "paid": "Payment received. Your plan will update in a minute.",
     "confirmUp": "{amount} will be charged now for the rest of the month, then {price} a month",
-    "confirmDown": "We'll credit the difference to your next payment. Then {price} a month.",
+    "confirmDown": "{plan} starts right away. Your next payment will be {price} a month.",
     "confirm": "Confirm",
     "cancel": "Cancel",
     "switchTo": "Switch to {plan}",
