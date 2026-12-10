@@ -33,7 +33,12 @@ export function PricingPlans() {
   const [reload, setReload] = useState(0);
   const [tries, setTries] = useState(0);
   const allowance = useAllowance(signedIn, reload);
-  const loginHref = useLoginHref();
+  // A guest's «Перейти на Plus» signs in first and comes back with ?buy=plus, which then goes on to pay.
+  const loginHrefs: Record<string, string> = {
+    plus: useLoginHref("?buy=plus"),
+    pro: useLoginHref("?buy=pro"),
+  };
+  const [buy, setBuy] = useState<Plan | null>(null);
   const [requested, setRequested] = useState<Plan | null>(null);
   const [sending, setSending] = useState<Plan | null>(null);
   const [paid, setPaid] = useState<Plan | null>(null);
@@ -141,6 +146,23 @@ export function PricingPlans() {
     setSending(null);
   };
 
+  // Back from sign-in with ?buy=plus: read once and removed from the address, then, once the account
+  // has loaded, the same as pressing «Перейти на Plus». Nothing happens if that is already the plan.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const wanted = url.searchParams.get("buy");
+    if (wanted !== "plus" && wanted !== "pro") return;
+    setBuy(wanted);
+    url.searchParams.delete("buy");
+    window.history.replaceState(null, "", url.toString());
+  }, []);
+  useEffect(() => {
+    if (!buy || signedIn !== true || !allowance) return;
+    setBuy(null);
+    if (account && accountPlan !== buy) void upgrade(buy);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buy, signedIn, allowance]);
+
   return (
     <div className="space-y-6">
       <div className="grid gap-5 md:grid-cols-3">
@@ -212,7 +234,7 @@ export function PricingPlans() {
                       {t("pricing.requested", { plan: planName(plan) })}
                     </p>
                   ) : signedIn === false ? (
-                    <a href={loginHref} className={buttonClass}>
+                    <a href={loginHrefs[plan]} className={buttonClass}>
                       {actionLabel}
                     </a>
                   ) : (
