@@ -22,6 +22,7 @@ import {
   useErrorText,
   useSignedIn,
   ShortHint,
+  ButtonSpinner,
   tooShort,
 } from "../shared";
 
@@ -145,8 +146,8 @@ export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit
           {limitReached(allowance) ? (
             <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
           ) : (
-            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
-              <Link2 className="h-4 w-4" aria-hidden />
+            <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit} aria-busy={busy}>
+              {busy ? <ButtonSpinner /> : <Link2 className="h-4 w-4" aria-hidden />}
               {t("decide.group.create")}
             </button>
           )}

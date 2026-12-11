@@ -30,6 +30,7 @@ import {
   MoreDisputesLink,
   useAllowance,
   ShortHint,
+  ButtonSpinner,
   tooShort,
 } from "../shared";
 
@@ -68,11 +69,6 @@ export default function NewQuickDisputePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // An example from the home page or a rematch arrives as ?q=.
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) update({ question: q.slice(0, LIMITS.question) });
-  }, [update]);
 
   // Funnel events: a tab opened, something was typed, the button pressed. Each once per visit and tab;
   // the ref is «<tab>-<who>», e.g. «solo-instagram» or «chat-signed_in» (tabs: duo, solo, chat).
@@ -314,8 +310,8 @@ export default function NewQuickDisputePage() {
             {limitReached(allowance) ? (
               <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
             ) : (
-              <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit}>
-                {solo ? <Scale className="h-4 w-4" aria-hidden /> : <Swords className="h-4 w-4" aria-hidden />}
+              <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || overLimit} aria-busy={busy}>
+                {busy ? <ButtonSpinner /> : solo ? <Scale className="h-4 w-4" aria-hidden /> : <Swords className="h-4 w-4" aria-hidden />}
                 {solo ? t("decide.solo.create") : t("decide.create")}
               </button>
             )}

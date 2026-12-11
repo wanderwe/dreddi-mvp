@@ -9,8 +9,9 @@ import { primaryButtonClass } from "@/app/decide/shared";
 import { track } from "@/lib/events/client";
 
 // Under a public verdict. Whoever opens the card is mostly someone new, so starting their own dispute is
-// the main action; sharing is the same icon as on the dispute page. Under a verdict told by one side the
-// action is that the other side tells theirs: a new two-person dispute on the same question.
+// the main action; sharing is the same icon as on the dispute page. Under a verdict told by one side it
+// reads «Не згоден?», but opens an empty form too: the other side may well want a different dispute, and
+// the author pressing it got their own question back.
 export function ShareVerdict({
   slug,
   question,
@@ -47,7 +48,7 @@ export function ShareVerdict({
   return (
     <div className="flex items-center gap-2 sm:justify-end">
       <a
-        href={localizePath(oneSided ? `/decide/new?q=${encodeURIComponent(question)}` : "/decide/new", locale)}
+        href={localizePath("/decide/new", locale)}
         onClick={() => track("dispute_card_start_own", slug)}
         className={`${primaryButtonClass} h-[42px] flex-1 whitespace-nowrap py-0 sm:flex-none`}
       >

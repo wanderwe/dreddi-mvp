@@ -6,6 +6,7 @@ import { getMessages } from "@/lib/i18n/getMessages";
 import { createTranslator } from "@/lib/i18n/t";
 import { normalizeLocale } from "@/lib/i18n/locales";
 import { loadFont } from "@/lib/ogFont";
+import { OG_PAGE, OG_TEXT, OG_TONE } from "@/lib/ogTheme";
 
 // The picture a chat dispute link shows in messengers: the situation and the two positions while it is
 // open; the split and Dreddi's answer once decided.
@@ -47,8 +48,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
           borderRadius: 14,
           fontSize: 28,
           fontWeight: right ? 600 : 400,
-          background: right ? "#fdf1c7" : "#ffffffaa",
-          border: right ? "2px solid #f2cf63" : "2px solid #e2e8f0",
+          background: right ? OG_TONE.gold.bg : OG_TONE.neutral.bg,
+          color: right ? OG_TONE.gold.fg : OG_TONE.neutral.fg,
+          border: `2px solid ${right ? OG_TONE.gold.border : OG_TONE.neutral.border}`,
         }}
       >
         <span style={{ display: "flex" }}>{`${right ? "✓  " : ""}${clip(card.positions[position], 60)}`}</span>
@@ -68,8 +70,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
           justifyContent: "space-between",
           padding: "56px 72px",
           fontFamily: "Inter",
-          color: "#0b1220",
-          background: "linear-gradient(135deg, #f6f8fb 0%, #eaf6f0 55%, #f1eefb 100%)",
+          ...OG_PAGE,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -92,13 +93,13 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
               padding: "16px 22px",
               borderRadius: 14,
               // Gold and green belong to the right side; a majority that got it wrong stays neutral, as on the page.
-              background: card.majorityRight === false ? "#ffffffaa" : "#e7f8ef",
-              border: card.majorityRight === false ? "2px solid #e2e8f0" : "2px solid #9fdcbf",
+              background: card.majorityRight === false ? OG_TONE.neutral.bg : OG_TONE.green.bg,
+              border: `2px solid ${card.majorityRight === false ? OG_TONE.neutral.border : OG_TONE.green.border}`,
             }}
           >
             {/* The right side is already marked in its row: the box says whether the majority got it, or,
                 with no single right side, what Dreddi found. Nothing is cut in the middle. */}
-            <span style={{ display: "flex", fontSize: 28, fontWeight: 600, color: card.majorityRight === false ? "#0b1220" : "#0f7a4a" }}>
+            <span style={{ display: "flex", fontSize: 28, fontWeight: 600, color: card.majorityRight === false ? OG_TONE.neutral.fg : OG_TONE.green.fg }}>
               {winner
                 ? card.majorityRight !== null
                   ? card.majorityRight
@@ -107,7 +108,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
                   : clip(t("decide.group.winner", { position: card.positions[winner] }), 90)
                 : t(`decide.verdict.${card.verdict.winner}`)}
             </span>
-            <span style={{ display: "flex", fontSize: 24, color: card.majorityRight === false ? "#334155" : "#1d3b2f", lineHeight: 1.3 }}>{clip(card.verdict.short_answer, 150)}</span>
+            <span style={{ display: "flex", fontSize: 24, color: OG_TEXT.body, lineHeight: 1.3 }}>{clip(card.verdict.short_answer, 150)}</span>
           </div>
         ) : (
           <div style={{ display: "flex" }}>
@@ -118,9 +119,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
                 borderRadius: 14,
                 fontSize: 26,
                 fontWeight: 600,
-                background: "#e7f8ef",
-                color: "#0f7a4a",
-                border: "2px solid #9fdcbf",
+                background: OG_TONE.green.bg,
+                color: OG_TONE.green.fg,
+                border: `2px solid ${OG_TONE.green.border}`,
               }}
             >
               {t("decide.format.chatHint")}

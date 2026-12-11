@@ -6,6 +6,7 @@ import { getMessages } from "@/lib/i18n/getMessages";
 import { createTranslator } from "@/lib/i18n/t";
 import { normalizeLocale } from "@/lib/i18n/locales";
 import { loadFont } from "@/lib/ogFont";
+import { OG_PAGE, OG_TONE } from "@/lib/ogTheme";
 
 // The picture an invite link shows in messengers: the question and who is calling, never the position.
 export const runtime = "nodejs";
@@ -42,8 +43,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
           justifyContent: "space-between",
           padding: "60px 72px",
           fontFamily: "Inter",
-          color: "#0b1220",
-          background: "linear-gradient(135deg, #f6f8fb 0%, #eaf6f0 55%, #f1eefb 100%)",
+          ...OG_PAGE,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -64,9 +64,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ token: string }
               borderRadius: 14,
               fontSize: 26,
               fontWeight: 600,
-              background: "#e7f8ef",
-              color: "#0f7a4a",
-              border: "2px solid #9fdcbf",
+              background: OG_TONE.green.bg,
+              color: OG_TONE.green.fg,
+              border: `2px solid ${OG_TONE.green.border}`,
             }}
           >
             {headline}

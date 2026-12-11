@@ -6,6 +6,7 @@ import { getMessages } from "@/lib/i18n/getMessages";
 import { createTranslator } from "@/lib/i18n/t";
 import { normalizeLocale } from "@/lib/i18n/locales";
 import { loadFont } from "@/lib/ogFont";
+import { OG_PAGE, OG_TEXT, OG_TONE } from "@/lib/ogTheme";
 import { verdictHeadline } from "@/app/decide/VerdictCard";
 
 // The picture a shared «Дредді розсуди» verdict shows in messengers: the question and Dreddi's short answer.
@@ -52,8 +53,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
           justifyContent: "space-between",
           padding: "60px 72px",
           fontFamily: "Inter",
-          color: "#0b1220",
-          background: "linear-gradient(135deg, #f6f8fb 0%, #eaf6f0 55%, #f1eefb 100%)",
+          ...OG_PAGE,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -62,14 +62,14 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
             <img src={logoSrc} width={60} height={60} alt="" />
             <span style={{ fontSize: 30, fontWeight: 600 }}>{t("decide.title")}</span>
           </div>
-          <span style={{ fontSize: 24, color: "#475569" }}>
+          <span style={{ fontSize: 24, color: OG_TEXT.muted }}>
             {card.nicknameA} · {card.nicknameB}
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <span style={{ fontSize: question.length > 60 ? 44 : 54, fontWeight: 600, lineHeight: 1.15 }}>{question}</span>
-          <span style={{ fontSize: 32, lineHeight: 1.3, color: "#1e293b" }}>{answer}</span>
-          {stakeLine && <span style={{ fontSize: 28, fontWeight: 600, color: "#6d28d9" }}>{stakeLine}</span>}
+          <span style={{ fontSize: 32, lineHeight: 1.3, color: OG_TEXT.body }}>{answer}</span>
+          {stakeLine && <span style={{ fontSize: 28, fontWeight: 600, color: OG_TONE.violet.fg }}>{stakeLine}</span>}
         </div>
         <div style={{ display: "flex" }}>
           <span
@@ -79,9 +79,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
               borderRadius: 14,
               fontSize: 26,
               fontWeight: 600,
-              background: "#e7f8ef",
-              color: "#0f7a4a",
-              border: "2px solid #9fdcbf",
+              background: OG_TONE.green.bg,
+              color: OG_TONE.green.fg,
+              border: `2px solid ${OG_TONE.green.border}`,
             }}
           >
             {headline}

@@ -8,20 +8,21 @@ import { getMessages } from "@/lib/i18n/getMessages";
 import { createTranslator } from "@/lib/i18n/t";
 import { normalizeLocale } from "@/lib/i18n/locales";
 import { loadFont } from "@/lib/ogFont";
+import { OG_PAGE, OG_TEXT, OG_TONE, type OgTone } from "@/lib/ogTheme";
 
 // The picture a shared link to a public promise shows in Telegram, Facebook, X and the like.
 export const runtime = "nodejs";
 
 const SIZE = { width: 1200, height: 630 };
 
-const STATUS_TONE: Record<string, { bg: string; fg: string; border: string }> = {
-  confirmed: { bg: "#e7f8ef", fg: "#0f7a4a", border: "#9fdcbf" },
-  completed_by_promisor: { bg: "#e7f8ef", fg: "#0f7a4a", border: "#9fdcbf" },
-  disputed: { bg: "#fdecee", fg: "#b42339", border: "#f3b3bd" },
-  declined: { bg: "#fdecee", fg: "#b42339", border: "#f3b3bd" },
-  expired: { bg: "#fdecee", fg: "#b42339", border: "#f3b3bd" },
+const STATUS_TONE: Record<string, OgTone> = {
+  confirmed: OG_TONE.green,
+  completed_by_promisor: OG_TONE.green,
+  disputed: OG_TONE.red,
+  declined: OG_TONE.red,
+  expired: OG_TONE.red,
 };
-const NEUTRAL_TONE = { bg: "#eef1f6", fg: "#334155", border: "#d5dbe5" };
+const NEUTRAL_TONE = OG_TONE.neutral;
 
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -61,8 +62,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
           justifyContent: "space-between",
           padding: "64px 72px",
           fontFamily: "Inter",
-          color: "#0b1220",
-          background: "linear-gradient(135deg, #f6f8fb 0%, #eaf6f0 55%, #f1eefb 100%)",
+          ...OG_PAGE,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -70,7 +70,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoSrc} width={64} height={64} alt="" />
             <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.05 }}>
-              <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: 4, color: "#0f7a4a" }}>DREDDI</span>
+              <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: 4, color: OG_TEXT.accent }}>DREDDI</span>
               <span style={{ fontSize: 30, fontWeight: 600 }}>knows</span>
             </div>
           </div>
@@ -92,24 +92,24 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {preview.executorName ? (
-            <span style={{ fontSize: 32, color: "#475569" }}>{preview.executorName}</span>
+            <span style={{ fontSize: 32, color: OG_TEXT.muted }}>{preview.executorName}</span>
           ) : null}
           <span style={{ fontSize: title.length > 60 ? 54 : 66, fontWeight: 600, lineHeight: 1.12 }}>{title}</span>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 28 }}>
-          <span style={{ color: "#475569" }}>{due ?? ""}</span>
+          <span style={{ color: OG_TEXT.muted }}>{due ?? ""}</span>
           {ruling ? (
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              {caseLabel ? <span style={{ color: "#64748b" }}>{caseLabel}</span> : null}
+              {caseLabel ? <span style={{ color: OG_TEXT.faint }}>{caseLabel}</span> : null}
               <span
                 style={{
                   display: "flex",
                   padding: "8px 20px",
                   borderRadius: 14,
                   fontWeight: 600,
-                  background: preview.verdict === "kept" ? "#ede9fe" : "#fdecee",
-                  color: preview.verdict === "kept" ? "#5b21b6" : "#b42339",
+                  background: preview.verdict === "kept" ? OG_TONE.violet.bg : OG_TONE.red.bg,
+                  color: preview.verdict === "kept" ? OG_TONE.violet.fg : OG_TONE.red.fg,
                 }}
               >
                 {ruling}

@@ -18,8 +18,9 @@ import { PLANS, type Allowance } from "@/lib/billing/plans";
 
 export const inputClass =
   "w-full rounded-xl border border-tone-white/10 bg-tone-white/5 px-3 py-2 text-sm text-tone-white outline-none placeholder:text-tone-500 focus:border-accent-300/60";
+// While sending (aria-busy) the button stays bright with a spinner: dimmed, it read as frozen.
 export const primaryButtonClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/20 transition hover:-translate-y-0.5 hover:shadow-accent-400/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/20 transition hover:-translate-y-0.5 hover:shadow-accent-400/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100";
 export const secondaryButtonClass =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-tone-white/15 px-4 py-2.5 text-sm font-semibold text-tone-200 transition hover:border-accent-300/50 hover:text-accent-200 disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -326,13 +327,20 @@ export function IdentityChoice({
         <a href={loginHref} className={secondaryButtonClass} onClick={onSignIn}>
           {t("decide.signIn")}
         </a>
-        <button type="button" className={primaryButtonClass} disabled={busy} onClick={onAnonymous}>
+        <button type="button" className={primaryButtonClass} disabled={busy} aria-busy={busy} onClick={onAnonymous}>
+          {busy && <ButtonSpinner />}
           {t("decide.anonAs", { nickname })}
         </button>
       </div>
       <p className="text-xs text-tone-400">{t("decide.anonHint", { nickname })}</p>
     </div>
   );
+}
+
+// In place of a button's icon while it sends: the request and the next page take a few seconds, and a
+// button that only dims looks stuck.
+export function ButtonSpinner() {
+  return <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />;
 }
 
 export function SignInPrompt({ text, onSignIn }: { text: string; onSignIn: () => void }) {

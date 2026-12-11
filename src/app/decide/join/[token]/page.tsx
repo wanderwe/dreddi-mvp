@@ -26,6 +26,7 @@ import {
   tooLong,
   useAllowance,
   ShortHint,
+  ButtonSpinner,
   tooShort,
 } from "../../shared";
 
@@ -281,8 +282,8 @@ export default function JoinQuickDisputePage() {
               />
             ) : (
               <div className="flex justify-end">
-                <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy}>
-                  <Send className="h-4 w-4" aria-hidden />
+                <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy} aria-busy={busy}>
+                  {busy ? <ButtonSpinner /> : <Send className="h-4 w-4" aria-hidden />}
                   {t("decide.join.reply")}
                 </button>
               </div>
