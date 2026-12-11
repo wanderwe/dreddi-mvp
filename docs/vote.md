@@ -11,7 +11,7 @@ Stage 1 of `growth-plan-2026-12.md`: a first action that takes a second and need
   the first dispute this browser has not voted on.
 - The two positions are the buttons: a tap on one is the vote; «Обидва» / «Both» sits under them. Names, not
   «правий/права»: a name does not tell the gender.
-- After a vote: a bar of the split (from 10 votes, `MIN_VOTES_SHOWN`; before that «Ти серед перших, голосів:
+- After a vote: a bar of the split (from 3 votes, `MIN_VOTES_SHOWN`, both languages counted together; before that «Ти серед перших, голосів:
   N»), then «Ти думаєш, як Дредді» / «Дредді вирішив інакше» (not «Дредді з тобою згоден»: Dreddi is the measure, not the one agreeing), or «Тут Дредді не обрав сторону, вирішують
   голоси» when he picked no side, his short answer, «Повний вердикт →» and «Далі».
 - «Збіг з Дредді: n з m» in the corner counts only disputes where Dreddi took a side (A, B or both).
