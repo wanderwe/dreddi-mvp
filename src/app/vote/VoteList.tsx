@@ -280,8 +280,14 @@ function Card({
                   <div key={side} className={`${SIDE_COLOR[side]} vote-grow h-full`} style={{ width: `${tally.split?.[side] ?? 0}%` }} />
                 ))}
               </div>
-              <p className="text-xs text-tone-300">
-                {(["A", "B", "both"] as const).map((side) => `${label(side)} ${tally.split?.[side] ?? 0}%`).join(" · ")}
+              {/* Each name has the dot of its color in the bar, so the parts read without matching by eye. */}
+              <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-tone-300">
+                {(["A", "B", "both"] as const).map((side) => (
+                  <span key={side} className="flex items-center gap-1.5">
+                    <span className={`${SIDE_COLOR[side]} h-2 w-2 shrink-0 rounded-full`} aria-hidden />
+                    {`${label(side)} ${tally.split?.[side] ?? 0}%`}
+                  </span>
+                ))}
               </p>
             </div>
           ) : (
