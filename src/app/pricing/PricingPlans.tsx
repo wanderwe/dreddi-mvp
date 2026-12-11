@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check } from "lucide-react";
+import { Check, Crown, Sprout, Star } from "lucide-react";
 import {
   decideFetch,
   primaryButtonClass,
@@ -194,7 +194,11 @@ export function PricingPlans() {
                   {badge}
                 </span>
               )}
-              <h2 className="text-lg font-semibold text-tone-white">
+              {/* Plus and Pro get the same star and crown as the badge on a subscriber's profile; the sprout for Free is only shown here. */}
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-tone-white">
+                {plan === "free" && <Sprout className="h-5 w-5 text-tone-400" aria-hidden />}
+                {plan === "pro" && <Crown className="h-5 w-5 text-amber-300" aria-hidden />}
+                {plan === "plus" && <Star className="h-5 w-5 text-violet-300" aria-hidden />}
                 {planName(plan)}
               </h2>
               <p className="mt-3 text-3xl font-semibold text-tone-white">
