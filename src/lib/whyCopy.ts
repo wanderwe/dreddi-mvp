@@ -14,6 +14,7 @@ export type WhyCopy = {
     paragraphs: string[];
   }[];
   cta: string;
+  disputeCta: string;
 };
 
 // The «Чому Dreddi» page. The earlier «Угоди» version's texts are in docs/obsolete-copy.md.
@@ -120,7 +121,8 @@ export const whyCopy: Record<Locale, WhyCopy> = {
         ]
       }
     ],
-    cta: "Зафіксувати першу обіцянку"
+    cta: "Зафіксувати першу обіцянку",
+    disputeCta: "Розсудити суперечку"
   },
   en: {
     seo: {
@@ -224,7 +226,8 @@ export const whyCopy: Record<Locale, WhyCopy> = {
         ]
       }
     ],
-    cta: "Record your first promise"
+    cta: "Record your first promise",
+    disputeCta: "Settle a dispute"
   }
 };
 
