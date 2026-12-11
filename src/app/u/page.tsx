@@ -9,6 +9,8 @@ import { supabaseOptional as supabase } from "@/lib/supabaseClient";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { publicProfileDirectorySelect } from "@/lib/publicProfileQueries";
 import { getPublicProfileIdentity } from "@/lib/publicProfileIdentity";
+import { usePlanBadges } from "@/lib/planBadges";
+import { PlanBadge, planRingClass } from "@/app/components/PlanBadge";
 
 type PublicProfileDirectoryRow = {
   handle: string;
@@ -163,6 +165,7 @@ export default function PublicProfilesDirectoryPage() {
     setLoadingMore(false);
   };
 
+  const badges = usePlanBadges(profiles.map((profile) => profile.handle));
   const cards = useMemo(
     () =>
       profiles.map((profile) => {
@@ -182,7 +185,7 @@ export default function PublicProfilesDirectoryPage() {
             href={`/u/${encodeURIComponent(profile.handle)}?from=profiles`}
             className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-tone-white/10 bg-tone-white/5 p-3.5 transition hover:border-accent-300/40 hover:bg-emerald-500/5"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10">
+            <div className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10 ${planRingClass(badges[profile.handle])}`}>
               {profile.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={profile.avatar_url} alt={title} className="h-full w-full object-cover" />
@@ -193,7 +196,10 @@ export default function PublicProfilesDirectoryPage() {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate font-semibold text-tone-white">{title}</div>
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="truncate font-semibold text-tone-white">{title}</span>
+                {badges[profile.handle] && <PlanBadge plan={badges[profile.handle]} />}
+              </div>
               {subtitle && <div className="truncate text-xs text-tone-white/55">{subtitle}</div>}
               <div className="mt-1.5 flex items-center gap-1.5 text-xs">
                 <Tooltip label={t("publicProfile.confirmed")} placement="top">
@@ -230,7 +236,7 @@ export default function PublicProfilesDirectoryPage() {
           </LocalizedLink>
         );
       }),
-    [profiles, t]
+    [profiles, badges, t]
   );
 
   const showLoadMoreButton = hasMore;

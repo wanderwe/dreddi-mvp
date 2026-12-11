@@ -15,6 +15,8 @@ import { formatDealMeta } from "@/lib/formatDealMeta";
 import { StatusPill, StatusPillTone } from "@/app/components/ui/StatusPill";
 import { publicProfileDetailSelect } from "@/lib/publicProfileQueries";
 import { getPublicProfileIdentity, toPublicDisplayName } from "@/lib/publicProfileIdentity";
+import { usePlanBadges } from "@/lib/planBadges";
+import { PlanBadge, planRingClass } from "@/app/components/PlanBadge";
 import { formatStreakLine } from "@/lib/formatStreakLine";
 import { getLifetimePaceMetrics, getMonthlyPace } from "@/lib/paceMetrics";
 import { resolveExecutorId } from "@/lib/promiseParticipants";
@@ -559,6 +561,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
     [profile?.display_name, profile?.handle]
   );
   const primaryLabel = identity.title || profile?.handle || "";
+  const badgePlan = usePlanBadges(profile?.handle ? [profile.handle] : [])[profile?.handle ?? ""];
   const avatarLabel = primaryLabel.replace(/^@/, "");
   const profileTags = profile?.profile_tags ?? [];
   const confirmedCount = profile?.confirmed_count ?? 0;
@@ -910,7 +913,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10">
+                  <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10 ${planRingClass(badgePlan)}`}>
                     {profile?.avatar_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -928,6 +931,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                     {/* Centred on a phone like the avatar and the handle under it; left-aligned from sm. */}
                     <div className="flex items-center justify-center gap-2 sm:justify-start">
                       <h1 className="truncate text-2xl font-semibold">{primaryLabel}</h1>
+                      {badgePlan && <PlanBadge plan={badgePlan} />}
                       {socialLinks.length > 0 && (
                         <div className="flex shrink-0 items-center gap-1.5">
                           {socialLinks.map((link) => (

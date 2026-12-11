@@ -1,5 +1,6 @@
 "use client";
 
+import { PlanBadge } from "@/app/components/PlanBadge";
 import { ChevronDown } from "lucide-react";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { SheetClose } from "@/app/components/ui/sheet";
@@ -90,8 +91,9 @@ export function PlanSummary({
         aria-expanded={open}
         className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left transition hover:bg-tone-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-popover)] active:bg-tone-white/10 sm:px-4"
       >
-        <div className="text-sm font-semibold text-tone-white">
+        <div className="flex items-center gap-2 text-sm font-semibold text-tone-white">
           {t("profileSettings.plan.title")}
+          {(paidPlan === "plus" || paidPlan === "pro") && <PlanBadge plan={paidPlan} />}
         </div>
         <ChevronDown
           className={`h-4 w-4 text-tone-200 transition ${open ? "rotate-180" : ""}`}
