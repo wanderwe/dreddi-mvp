@@ -21,6 +21,8 @@ import {
   useDraft,
   useErrorText,
   useSignedIn,
+  ShortHint,
+  tooShort,
 } from "../shared";
 
 // «Хто правий?» for a chat: the creator states the situation and the two positions, picks when it closes,
@@ -44,15 +46,19 @@ export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit
     tooLong(draft.question, CHAT_LIMITS.question) ||
     tooLong(draft.position1, CHAT_LIMITS.position) ||
     tooLong(draft.position2, CHAT_LIMITS.position);
-  const ready = Boolean(draft.question.trim() && draft.position1.trim() && draft.position2.trim()) && !overLimit;
+  const ready =
+    !tooShort(draft.question, CHAT_LIMITS.minQuestion) && Boolean(draft.position1.trim() && draft.position2.trim()) && !overLimit;
+  // Set by the first try to send: from then on a question with too little text says so under it.
+  const [tried, setTried] = useState(false);
   useEffect(() => {
     if (draft.question.trim() || draft.position1.trim() || draft.position2.trim()) onStart?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft.question, draft.position1, draft.position2]);
 
   const create = async () => {
-    // An empty field sends nothing: the cursor goes to the first one left to fill.
-    if (!draft.question.trim()) return questionRef.current?.focus();
+    // An empty (or, for the question, too short) field sends nothing: the cursor goes to the first one left to fill.
+    setTried(true);
+    if (tooShort(draft.question, CHAT_LIMITS.minQuestion)) return questionRef.current?.focus();
     if (!draft.position1.trim()) return positionRefs[1].current?.focus();
     if (!draft.position2.trim()) return positionRefs[2].current?.focus();
     if (!ready) return;
@@ -104,6 +110,7 @@ export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit
           onChange={(e) => update({ question: e.target.value })}
         />
         <CharCount value={draft.question} max={CHAT_LIMITS.question} />
+        <ShortHint value={draft.question} min={CHAT_LIMITS.minQuestion} shown={tried} />
       </label>
 
       <div className="grid gap-3 sm:grid-cols-2">

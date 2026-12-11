@@ -29,6 +29,8 @@ import {
   limitReached,
   MoreDisputesLink,
   useAllowance,
+  ShortHint,
+  tooShort,
 } from "../shared";
 
 // «Хто правий?»: side A writes the question and their position as the first message of a chat, then
@@ -99,7 +101,12 @@ export default function NewQuickDisputePage() {
     tooLong(draft.position, LIMITS.position) ||
     (solo && tooLong(draft.opponentPosition, LIMITS.position));
   const ready =
-    Boolean(draft.question.trim() && draft.position.trim() && (!solo || draft.opponentPosition.trim())) && !overLimit;
+    !tooShort(draft.question, LIMITS.minQuestion) &&
+    !tooShort(draft.position, LIMITS.minPosition) &&
+    (!solo || !tooShort(draft.opponentPosition, LIMITS.minPosition)) &&
+    !overLimit;
+  // Set by the first try to send: from then on a field with too little text says so under it.
+  const [tried, setTried] = useState(false);
 
   const create = async (asNickname: string | null) => {
     setBusy(true);
@@ -132,10 +139,11 @@ export default function NewQuickDisputePage() {
   };
 
   const submit = () => {
-    // Like the reply under a verdict: an empty field sends nothing, the cursor goes to it instead.
-    if (!draft.question.trim()) return questionRef.current?.focus();
-    if (!draft.position.trim()) return positionRef.current?.focus();
-    if (solo && !draft.opponentPosition.trim()) return opponentPositionRef.current?.focus();
+    // Like the reply under a verdict: an empty or too short field sends nothing, the cursor goes to it instead.
+    setTried(true);
+    if (tooShort(draft.question, LIMITS.minQuestion)) return questionRef.current?.focus();
+    if (tooShort(draft.position, LIMITS.minPosition)) return positionRef.current?.focus();
+    if (solo && tooShort(draft.opponentPosition, LIMITS.minPosition)) return opponentPositionRef.current?.focus();
     if (!ready || signedIn === null) return;
     funnel("dispute_form_submit");
     // «Лише мене»: the name is already in the form, so nothing to ask; a guest past the free one signs in.
@@ -182,6 +190,7 @@ export default function NewQuickDisputePage() {
             onChange={(e) => update({ question: e.target.value })}
           />
           <CharCount value={draft.question} max={LIMITS.question} />
+          <ShortHint value={draft.question} min={LIMITS.minQuestion} shown={tried} />
         </label>
 
         {/* Optional, so hidden behind a link and removable, as the counter-condition on a new promise. Not
@@ -256,6 +265,7 @@ export default function NewQuickDisputePage() {
               onChange={(e) => update({ position: e.target.value })}
             />
             <CharCount value={draft.position} max={LIMITS.position} />
+            <ShortHint value={draft.position} min={LIMITS.minPosition} shown={tried} />
           </Bubble>
           {solo ? (
             <Bubble
@@ -282,6 +292,7 @@ export default function NewQuickDisputePage() {
                 onChange={(e) => update({ opponentPosition: e.target.value })}
               />
               <CharCount value={draft.opponentPosition} max={LIMITS.position} />
+              <ShortHint value={draft.opponentPosition} min={LIMITS.minPosition} shown={tried} />
             </Bubble>
           ) : (
             <Bubble side="other" name="?" label={t("decide.opponent")} ghost delayMs={120}>

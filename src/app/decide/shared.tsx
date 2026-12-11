@@ -29,6 +29,16 @@ export const actionRowClass = "flex flex-col-reverse gap-2 sm:flex-row sm:items-
 // Fields keep the whole text, even pasted past the limit: the counter turns red and sending waits until it fits.
 export const tooLong = (value: string, max: number) => value.length > max;
 
+// Too little to judge: the button stays active, and sending puts the cursor in this field with ShortHint.
+export const tooShort = (value: string, min: number) => value.trim().length < min;
+
+// Under a field that has text but too little, once sending was tried. An empty field gets only the cursor.
+export function ShortHint({ value, min, shown }: { value: string; min: number; shown: boolean }) {
+  const t = useT();
+  if (!shown || !value.trim() || !tooShort(value, min)) return null;
+  return <p className="text-xs text-tone-300">{t("decide.tooShort")}</p>;
+}
+
 export function CharCount({ value, max, className = "" }: { value: string; max: number; className?: string }) {
   if (value.length < max * 0.8) return null;
   return (
@@ -102,7 +112,7 @@ export function useErrorText() {
         return t("decide.errors.plan_limit", { count: PLANS.free.disputesPerMonth ?? 0, date: nextMonthLabel(locale) });
       }
       if (key === "sign_in_required") return t("decide.signInRequired.create");
-      return ["daily_limit", "service_limit", "not_a_side", "stale"].includes(key)
+      return ["daily_limit", "service_limit", "not_a_side", "stale", "too_short"].includes(key)
         ? t(`decide.errors.${key}`)
         : t("decide.errors.generic");
     },

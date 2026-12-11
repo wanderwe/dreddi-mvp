@@ -61,9 +61,10 @@ const DISPUTE_COLUMNS =
   "id,created_at,lang,question,question_proposed,question_confirmed_at,status,invite_token,share_slug,positions_done_at,verdict,decided_at,first_verdict,verdict_reviewed_at,stake,stake_promise_id,one_sided";
 const PARTY_COLUMNS = "id,dispute_id,role,user_id,nickname,secret_hash,position,rebuttal,rebuttal_skipped";
 
-const clean = (value: unknown, max: number) => {
+const clean = (value: unknown, max: number, min = 1) => {
   const text = typeof value === "string" ? value.trim() : "";
   if (!text) throw new JudgeError("empty", 400);
+  if (text.length < min) throw new JudgeError("too_short", 400);
   if (text.length > max) throw new JudgeError("too_long", 400);
   return text;
 };
@@ -173,10 +174,10 @@ export async function createDispute(
   }
 ) {
   const lang = textLang([body.question, body.position, body.opponentPosition], body.lang === "en" ? "en" : "uk");
-  const question = clean(body.question, LIMITS.question);
-  const position = clean(body.position, LIMITS.position);
+  const question = clean(body.question, LIMITS.question, LIMITS.minQuestion);
+  const position = clean(body.position, LIMITS.position, LIMITS.minPosition);
   const solo = body.solo === true;
-  const opponentPosition = solo ? clean(body.opponentPosition, LIMITS.position) : null;
+  const opponentPosition = solo ? clean(body.opponentPosition, LIMITS.position, LIMITS.minPosition) : null;
   // The stake is optional: what the loser does for the winner. Nobody to owe it in a dispute with oneself.
   const stake = !solo && typeof body.stake === "string" && body.stake.trim() ? clean(body.stake, LIMITS.stake) : null;
   const admin = getAdminClient();
@@ -301,9 +302,9 @@ export async function joinDispute(
   if (sideA && isMine(sideA, identity)) throw new JudgeError("own_dispute", 409);
   if (dispute.status !== "awaiting_b" || parties.some((party) => party.role === "B")) throw new JudgeError("taken", 409);
 
-  const position = clean(body.position, LIMITS.position);
+  const position = clean(body.position, LIMITS.position, LIMITS.minPosition);
   await checkDisputeAllowance(identity, "join");
-  const proposed = typeof body.question === "string" && body.question.trim() ? clean(body.question, LIMITS.question) : null;
+  const proposed = typeof body.question === "string" && body.question.trim() ? clean(body.question, LIMITS.question, LIMITS.minQuestion) : null;
   const changed = proposed !== null && proposed !== dispute.question;
   const now = new Date().toISOString();
 

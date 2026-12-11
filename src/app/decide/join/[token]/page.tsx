@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Handshake, Scale, Send, Swords } from "lucide-react";
 import { track } from "@/lib/events/client";
@@ -25,6 +25,8 @@ import {
   CharCount,
   tooLong,
   useAllowance,
+  ShortHint,
+  tooShort,
 } from "../../shared";
 
 type Preview = {
@@ -79,7 +81,8 @@ export default function JoinQuickDisputePage() {
 
   const question = draft.question || preview?.question || "";
   const ready =
-    Boolean(draft.position.trim() && (!reword || question.trim())) &&
+    !tooShort(draft.position, LIMITS.minPosition) &&
+    !(reword && tooShort(question, LIMITS.minQuestion)) &&
     !tooLong(draft.position, LIMITS.position) &&
     !(reword && tooLong(question, LIMITS.question));
 
@@ -117,7 +120,15 @@ export default function JoinQuickDisputePage() {
     }
   };
 
+  // As on the new dispute form: the button stays active, and an empty or too short field gets the cursor
+  // and, once sending was tried, a hint under it.
+  const [tried, setTried] = useState(false);
+  const positionRef = useRef<HTMLTextAreaElement>(null);
+  const questionRef = useRef<HTMLInputElement>(null);
   const submit = () => {
+    setTried(true);
+    if (tooShort(draft.position, LIMITS.minPosition)) return positionRef.current?.focus();
+    if (reword && tooShort(question, LIMITS.minQuestion)) return questionRef.current?.focus();
     if (!ready || signedIn === null) return;
     if (signedIn) void join(side.name);
     else setAskIdentity(true);
@@ -205,6 +216,7 @@ export default function JoinQuickDisputePage() {
               delayMs={120}
             >
               <textarea
+                ref={positionRef}
                 className="min-h-[96px] w-full resize-y bg-transparent text-sm text-tone-100 outline-none placeholder:text-tone-500"
                 value={draft.position}
                 placeholder={t("decide.positionPlaceholder")}
@@ -213,6 +225,7 @@ export default function JoinQuickDisputePage() {
                 onChange={(e) => update({ position: e.target.value })}
               />
               <CharCount value={draft.position} max={LIMITS.position} />
+              <ShortHint value={draft.position} min={LIMITS.minPosition} shown={tried} />
             </Bubble>
           )}
         </div>
@@ -246,12 +259,14 @@ export default function JoinQuickDisputePage() {
               {reword && (
                 <>
                   <input
+                    ref={questionRef}
                     className={inputClass}
                     value={question}
                     autoFocus
                     onChange={(e) => update({ question: e.target.value })}
                   />
                   <CharCount value={question} max={LIMITS.question} />
+                  <ShortHint value={question} min={LIMITS.minQuestion} shown={tried} />
                 </>
               )}
             </div>
@@ -266,7 +281,7 @@ export default function JoinQuickDisputePage() {
               />
             ) : (
               <div className="flex justify-end">
-                <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy || !ready}>
+                <button type="submit" className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} disabled={busy}>
                   <Send className="h-4 w-4" aria-hidden />
                   {t("decide.join.reply")}
                 </button>

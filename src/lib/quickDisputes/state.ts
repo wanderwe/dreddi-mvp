@@ -47,6 +47,9 @@ export type PartyRow = {
 export const LIMITS = {
   question: 300,
   position: 2000,
+  // Shorter than this («ч», «вава») gives Dreddi nothing to judge and spends a verdict, a guest's free one too.
+  minQuestion: 10,
+  minPosition: 20,
   rebuttal: 1000,
   stake: 200,
   // A name a side types for itself (or, in «Лише мене», for the other side).

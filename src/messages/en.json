@@ -1564,7 +1564,8 @@
       "not_a_side": "Only its participants can see this dispute",
       "stale": "The dispute has changed. Refresh the page.",
       "generic": "Something went wrong. Please try again.",
-      "plan_limit": "You've used all {count} disputes this month. The limit resets on {date}."
+      "plan_limit": "You've used all {count} disputes this month. The limit resets on {date}.",
+      "too_short": "Add a few more words so Dreddi has something to judge"
     },
     "arena": {
       "waiting": "Waiting for you: {count}"
@@ -1681,7 +1682,8 @@
       "create": "Decide",
       "badge": "Based on one side's account",
       "disagree": "Disagree?"
-    }
+    },
+    "tooShort": "Add a few more words"
   },
   "install": {
     "text": "Install Dreddi on your phone to get promise and verdict alerts right away",

@@ -33,9 +33,10 @@ const sha256 = (value: string) => createHash("sha256").update(value).digest("hex
 const randomToken = (bytes: number) => randomBytes(bytes).toString("base64url");
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const clean = (value: unknown, max: number) => {
+const clean = (value: unknown, max: number, min = 1) => {
   const text = typeof value === "string" ? value.trim() : "";
   if (!text) throw new JudgeError("empty", 400);
+  if (text.length < min) throw new JudgeError("too_short", 400);
   if (text.length > max) throw new JudgeError("too_long", 400);
   return text;
 };
@@ -48,7 +49,7 @@ export async function createChatDispute(
 ) {
   // The verdict's language follows what people wrote (see textLang), not the page's.
   const lang: QuickLang = textLang([body.question, body.position1, body.position2], body.lang === "en" ? "en" : "uk");
-  const question = clean(body.question, CHAT_LIMITS.question);
+  const question = clean(body.question, CHAT_LIMITS.question, CHAT_LIMITS.minQuestion);
   const position1 = clean(body.position1, CHAT_LIMITS.position);
   const position2 = clean(body.position2, CHAT_LIMITS.position);
   const close: CloseOption = CLOSE_OPTIONS.includes(body.close as CloseOption) ? (body.close as CloseOption) : "day";

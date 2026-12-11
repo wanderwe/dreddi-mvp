@@ -49,6 +49,8 @@ export type ChatSideRow = {
 
 export const CHAT_LIMITS = {
   question: 300,
+  // As LIMITS.minQuestion. The two positions are short answer options («платить друг»), so no minimum.
+  minQuestion: 10,
   position: 200,
   argument: 280,
   // Fewer people than this: no verdict.
