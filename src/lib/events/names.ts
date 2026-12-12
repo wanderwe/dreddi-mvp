@@ -35,7 +35,7 @@ export const EVENT_NAMES = [
   "vote_cta",
   "vote_full",
   // vote_seen: a card shown (the dispute id), to tell skipped disputes from voted ones; vote_error: a vote the
-  // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» from the home link.
+  // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» or «form» from our own links.
   "vote_seen",
   "vote_error",
   // The day's first page in a browser (since 2026-12-12), any page: ref «<page>-<who>», see visitSource.ts.

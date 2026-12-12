@@ -13,6 +13,8 @@ import { funnelRef, track } from "@/lib/events/client";
 import {
   Bubble,
   IdentityChoice,
+  JudgeOthersLink,
+  actionRowClass,
   NameField,
   PageShell,
   StepsBar,
@@ -87,6 +89,8 @@ export default function NewQuickDisputePage() {
     if (draft.question.trim() || draft.position.trim() || draft.opponentPosition.trim()) funnel("dispute_form_start");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft.question, draft.position, draft.opponentPosition, signedIn]);
+
+  const started = Boolean(draft.question.trim() || draft.position.trim() || draft.opponentPosition.trim());
 
   const questionRef = useRef<HTMLInputElement>(null);
   const positionRef = useRef<HTMLTextAreaElement>(null);
@@ -166,7 +170,10 @@ export default function NewQuickDisputePage() {
       />
 
       {format === "chat" ? (
-        <ChatForm onStart={() => funnel("dispute_form_start", "chat")} onSubmit={() => funnel("dispute_form_submit", "chat")} />
+        <ChatForm
+          onStart={() => funnel("dispute_form_start", "chat")}
+          onSubmit={() => funnel("dispute_form_submit", "chat")}
+        />
       ) : (
       <form
         className="space-y-5"
@@ -306,7 +313,8 @@ export default function NewQuickDisputePage() {
             signInOnly={signInOnly ? t("decide.signInRequired.create") : undefined}
           />
         ) : (
-          <div className="flex justify-end">
+          <div className={actionRowClass}>
+            {!started && <JudgeOthersLink />}
             {limitReached(allowance) ? (
               <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
             ) : (

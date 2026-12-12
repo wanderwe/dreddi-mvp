@@ -10,6 +10,8 @@ import { CHAT_LIMITS, CLOSE_OPTIONS, type CloseOption } from "@/lib/chatDisputes
 import {
   AllowanceNote,
   CharCount,
+  JudgeOthersLink,
+  actionRowClass,
   SignInPrompt,
   decideFetch,
   inputClass,
@@ -51,8 +53,9 @@ export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit
     !tooShort(draft.question, CHAT_LIMITS.minQuestion) && Boolean(draft.position1.trim() && draft.position2.trim()) && !overLimit;
   // Set by the first try to send: from then on a question with too little text says so under it.
   const [tried, setTried] = useState(false);
+  const started = Boolean(draft.question.trim() || draft.position1.trim() || draft.position2.trim());
   useEffect(() => {
-    if (draft.question.trim() || draft.position1.trim() || draft.position2.trim()) onStart?.();
+    if (started) onStart?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft.question, draft.position1, draft.position2]);
 
@@ -142,7 +145,8 @@ export function ChatForm({ onStart, onSubmit }: { onStart?: () => void; onSubmit
       {askSignIn && !signedIn ? (
         <SignInPrompt text={t("decide.signInRequired.create")} onSignIn={stash} />
       ) : (
-        <div className="flex justify-end">
+        <div className={actionRowClass}>
+          {!started && <JudgeOthersLink />}
           {limitReached(allowance) ? (
             <MoreDisputesLink className={`${primaryButtonClass} w-full py-3 text-base sm:w-auto`} />
           ) : (

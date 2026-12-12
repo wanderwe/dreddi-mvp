@@ -597,6 +597,20 @@ export function ShareButton({
   );
 }
 
+// Next to the form's button, for those who came with no dispute of their own: the vote list. The forms hide it
+// once something is typed, so nobody leaves a half-written dispute by mistake.
+export function JudgeOthersLink() {
+  const t = useT();
+  return (
+    <p className="pt-1 text-center text-sm text-tone-300 sm:mr-auto sm:pt-0 sm:text-left">
+      {t("vote.formQuestion")}{" "}
+      <LocalizedLink href="/vote?from=form" className="whitespace-nowrap font-medium text-accent-200 hover:text-accent-100">
+        {t("vote.formLink")} →
+      </LocalizedLink>
+    </p>
+  );
+}
+
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">

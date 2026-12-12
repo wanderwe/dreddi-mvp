@@ -32,12 +32,8 @@ export function DecideEntry() {
         <div className="space-y-1">
           <h2 className="text-xl font-semibold text-tone-white sm:text-2xl">{t("decide.title")}</h2>
           <p className="text-sm text-tone-300 sm:text-base">{t("decide.homeHint")}</p>
-          {/* The vote list is for everyone, so the row is always there. */}
-          {(
+          {(count > 0 || waiting > 0) && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
-              <LocalizedLink href="/vote?from=home" className="font-medium text-accent-200 hover:text-accent-100">
-                {t("vote.homeLink")} →
-              </LocalizedLink>
               {count > 0 && (
                 <LocalizedLink href="/decide" className="font-medium text-accent-200 hover:text-accent-100">
                   {t("decide.history.title")} ({count}) →
@@ -53,12 +49,21 @@ export function DecideEntry() {
           )}
         </div>
       </div>
-      <LocalizedLink
-        href="/decide/new"
-        className="h-12 w-full shrink-0 rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-400/50 md:w-auto"
-      >
-        {t("decide.homeButton")}
-      </LocalizedLink>
+      {/* The main action first; the vote list («Побути суддею») is for everyone. */}
+      <div className="flex w-full shrink-0 flex-col gap-3 md:w-auto md:flex-row">
+        <LocalizedLink
+          href="/decide/new"
+          className="h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-400/50 md:w-auto"
+        >
+          {t("decide.homeButton")}
+        </LocalizedLink>
+        <LocalizedLink
+          href="/vote?from=home"
+          className="h-12 w-full rounded-xl border border-tone-white/15 px-6 py-3 text-center text-base font-semibold text-tone-white transition hover:border-accent-300/50 hover:text-accent-200 md:w-auto"
+        >
+          {t("vote.judgeOthers")}
+        </LocalizedLink>
+      </div>
     </section>
   );
 }
