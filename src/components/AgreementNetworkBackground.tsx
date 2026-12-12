@@ -69,18 +69,28 @@ export default function AgreementNetworkBackground({
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+    // The page grows and shrinks after load (data arrives, a banner closes), not only with the window. The
+    // canvas follows its parent, or the browser stretches the picture and the dots turn oval.
     const resize = () => {
       const rect = canvas.parentElement!.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      if (stateRef.current) {
-        stateRef.current.w = rect.width;
-        stateRef.current.h = rect.height;
+      const w = Math.round(rect.width), h = Math.round(rect.height);
+      if (!w || !h || (canvas.width === w && canvas.height === h)) return;
+      canvas.width = w;
+      canvas.height = h;
+      const s = stateRef.current;
+      if (!s) return;
+      // Dots keep their place relative to the page, so none is left outside a smaller one.
+      for (const item of [...s.nodes, ...s.ripples]) {
+        item.x *= w / s.w;
+        item.y *= h / s.h;
       }
+      s.w = w;
+      s.h = h;
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    const sizeObserver = new ResizeObserver(resize);
+    sizeObserver.observe(canvas.parentElement!);
 
     const W = canvas.width, H = canvas.height;
 
@@ -193,7 +203,7 @@ export default function AgreementNetworkBackground({
     stateRef.current.raf = requestAnimationFrame(frame);
     return () => {
       if (stateRef.current) cancelAnimationFrame(stateRef.current.raf);
-      window.removeEventListener("resize", resize);
+      sizeObserver.disconnect();
       themeObserver.disconnect();
     };
   }, [spawnEdge]);

@@ -1,5 +1,4 @@
 import { Locale } from "@/lib/i18n/locales";
-import { pledgeWording } from "./pledgeWording";
 
 type UkForms = {
   one: string;
@@ -30,21 +29,9 @@ export const formatStreakLine = (count: number, locale: Locale) => {
   const formattedCount = new Intl.NumberFormat(locale).format(count);
 
   if (locale === "uk") {
-    const dealWord = pluralizeUk(count, {
-      one: "угода",
-      few: "угоди",
-      many: "угод",
-    });
-    const fulfillmentWord = pluralizeUk(count, {
-      one: "дотримана",
-      few: "дотримані",
-      many: "дотримані",
-    });
-
-    return pledgeWording(`${formattedCount} ${dealWord} поспіль ${fulfillmentWord} як виконавець`);
+    const promiseWord = pluralizeUk(count, { one: "обіцянку", few: "обіцянки", many: "обіцянок" });
+    return `${formattedCount} ${promiseWord} дотримано${count === 1 ? "" : " поспіль"}`;
   }
 
-  return pledgeWording(
-    `${formattedCount} ${pluralizeEn(count, "agreement", "agreements")} fulfilled in a row as responsible side`
-  );
+  return `${formattedCount} ${pluralizeEn(count, "promise", "promises")} kept${count === 1 ? "" : " in a row"}`;
 };

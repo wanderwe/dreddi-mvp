@@ -671,7 +671,9 @@ export default function Home() {
         </div>
       ) : null}
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-16 sm:px-6 md:gap-16 md:flex-row md:items-center md:py-14">
+      {/* On a wide screen the hero leaves room for the header above and the social links below (about 9rem),
+          so both gaps shrink alike and the links still fit on the first screen. */}
+      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-16 sm:px-6 md:min-h-[calc(100svh-9rem)] md:gap-16 md:flex-row md:items-center md:py-8">
         <div className="flex flex-1 flex-col gap-4 md:gap-7">
           <div className="order-1 space-y-3 sm:space-y-4">
             {/* The header already shows the logo, so here the tagline itself is the headline. */}
@@ -876,9 +878,9 @@ export default function Home() {
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
-        {/* For visitors who came straight to the site: the reels show the use cases best. Below the first
-            screen, so the hero keeps only what Dreddi is and the two buttons. */}
-        <SocialLinks label={copy.hero.socialLabel} className="mb-10 justify-center" />
+        {/* For visitors who came straight to the site: the reels show the use cases best. Under the
+            hero, which keeps only what Dreddi is and the two buttons. */}
+        <SocialLinks label={copy.hero.socialLabel} className="mb-10" />
         <DecideEntry />
       </div>
     </main>

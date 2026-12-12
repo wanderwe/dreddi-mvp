@@ -30,7 +30,7 @@ type DashboardStats = {
 const STATUS_LABELS: Record<string, string> = {
   active: "Active",
   completed_by_promisor: "Completed by promisor",
-  confirmed: "Fulfilled",
+  confirmed: "Kept",
   disputed: "Disputed",
 };
 
