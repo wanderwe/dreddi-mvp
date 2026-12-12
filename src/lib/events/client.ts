@@ -2,9 +2,11 @@
 
 import type { EventName } from "./names";
 import { readSignupSourceCookie } from "@/lib/signupSource";
+import { visitRef } from "./visitSource";
 
 const VISITOR_KEY = "dreddi_vid";
 const NO_TRACK_KEY = "dreddi_no_track";
+const VISIT_DAY_KEY = "dreddi_visit_day";
 
 // Our own visits are not counted: a local dev server writes to the same database, and an admin's
 // browser stays marked after sign-out, so testing the guest flow there is not counted either.
@@ -53,6 +55,18 @@ export function track(name: EventName, ref: string) {
     void fetch("/api/events", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(
       () => undefined
     );
+  } catch {
+    // Nothing to do.
+  }
+}
+
+// The day's first page in this browser. Without storage nothing is logged: every page would count as a visit.
+export function trackVisit() {
+  try {
+    const today = new Date().toLocaleDateString("en-CA");
+    if (window.localStorage.getItem(VISIT_DAY_KEY) === today) return;
+    window.localStorage.setItem(VISIT_DAY_KEY, today);
+    track("visit", visitRef(window.location.href, document.referrer));
   } catch {
     // Nothing to do.
   }

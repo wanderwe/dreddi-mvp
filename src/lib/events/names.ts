@@ -38,6 +38,8 @@ export const EVENT_NAMES = [
   // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» from the home link.
   "vote_seen",
   "vote_error",
+  // The day's first page in a browser (since 2026-12-12), any page: ref «<page>-<who>», see visitSource.ts.
+  "visit",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];
