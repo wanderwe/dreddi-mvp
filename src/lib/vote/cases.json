@@ -1,5 +1,63 @@
 [
   {
+    "id": "five-seconds",
+    "lang": "en",
+    "question": "You drop a cookie and grab it within five seconds. Does it already have germs on it?",
+    "nicknameA": "Julia",
+    "nicknameB": "Adam",
+    "positionA": "Germs don't wait five seconds. They're on it the moment it lands.",
+    "positionB": "Five-second rule! Germs can't get on it that fast.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "Yes, bacteria can reach a dropped cookie within seconds, so Julia is closer to the evidence.",
+      "explanation": "A 2016 Rutgers study with 2,560 measurements found bacteria transferred to dropped food in under one second in some cases, and the authors said this disproves the five-second rule as a safety guarantee. Transfer rose with longer contact, but it was never zero at the start. Moisture of the food and the type of surface mattered most, with carpet transferring the least. The 2007 Clemson study also found food picked up bacteria immediately on contact.",
+      "nuance": "Adam has a partial point: longer contact does lead to more bacteria, and a 2014 Aston University study found transfer from carpet was very low, so the amount picked up in five seconds can be small. But the claim that bacteria do not have time to reach the food is not supported by the evidence.",
+      "sources": [
+        {
+          "title": "Rutgers Researchers Debunk Five-Second Rule: Eating Food off the Floor Isn't Safe",
+          "url": "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+        },
+        {
+          "title": "Longer Contact Times Increase Cross-Contamination of Enterobacter aerogenes from Surfaces to Food",
+          "url": "https://journals.asm.org/doi/10.1128/aem.01838-16"
+        },
+        {
+          "title": "Fact or Fiction?: The 5-Second Rule for Dropped Food",
+          "url": "https://www.scientificamerican.com/article/fact-or-fiction-the-5-second-rule-for-dropped-food/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "knuckles",
+    "lang": "en",
+    "question": "Does cracking your knuckles cause arthritis?",
+    "nicknameA": "Natalie",
+    "nicknameB": "Ian",
+    "positionA": "Keep doing that and your hands will hurt when you're old. That's how you get arthritis.",
+    "positionB": "It's an annoying sound, but it won't hurt your joints.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "No, cracking your knuckles does not cause arthritis; studies find no more arthritis in habitual crackers.",
+      "explanation": "The main study, Castellanos and Axelrod (1990), compared 74 habitual knuckle crackers with 226 non-crackers aged 45 and over and found no increase in hand osteoarthritis among the crackers. Donald Unger's self-experiment, reported in Arthritis & Rheumatism in 1998, cracked one hand for decades and found no arthritis in either hand. Reviews since then report no credible evidence of a causal link. Ian's claim matches this evidence. Natalie's claim that daily cracking leads to arthritis in old age is not supported.",
+      "nuance": "Natalie is right that the habit is not entirely harmless in every sense. The 1990 study found more hand swelling and weaker grip among habitual crackers, though a later smaller blinded study did not reproduce this. The research is observational and long-term outcomes are not fully known, so 'doesn't hurt your joints' is a bit stronger than the evidence proves.",
+      "sources": [
+        {
+          "title": "Knuckle cracking won't lead to arthritis - The Globe and Mail",
+          "url": "https://www.theglobeandmail.com/life/knuckle-cracking-wont-lead-to-arthritis/article18151465/"
+        },
+        {
+          "title": "Effect of habitual knuckle cracking on hand function - Castellanos and Axelrod",
+          "url": "https://www.semanticscholar.org/paper/Effect-of-habitual-knuckle-cracking-on-hand-Castellanos-Axelrod/b16a82954afe0c2d2c524b5d15fd9d7164095d6b"
+        },
+        {
+          "title": "Debunking Medical Myths: Cracking Knuckles Leads to Arthritis - Wayne State University",
+          "url": "https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1288&context=pat_edu_proj"
+        }
+      ]
+    }
+  },
+  {
     "id": "christmas-tree",
     "lang": "en",
     "question": "Real Christmas tree or fake: which is greener?",
@@ -139,6 +197,56 @@
         {
           "title": "Sandwich History: 10 Words You Can Chew On (Merriam-Webster)",
           "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ]
+    }
+  },
+  {
+    "id": "five-seconds-uk",
+    "lang": "uk",
+    "question": "Печиво впало на підлогу, але його підняли за п'ять секунд. Чи встигли на нього потрапити бактерії?",
+    "nicknameA": "Юля",
+    "nicknameB": "Артем",
+    "positionA": "Бактерії не чекають п'ять секунд. Вони потрапляють на їжу одразу.",
+    "positionB": "Швидко підняте не вважається впалим. За п'ять секунд бактерії не встигають.",
+    "verdict": {
+      "winner": "A",
+      "short_answer": "Так, бактерії можуть перейти на печиво вже менш ніж за секунду, тож правда на боці Юлі.",
+      "explanation": "Дослідження Ратґерського університету 2016 року, опубліковане в журналі Applied and Environmental Microbiology, перевіряло контакт їжі з поверхнею менш ніж 1 секунду, 5, 30 і 300 секунд. У деяких випадках перенесення бактерій почалося менш ніж за секунду. Науковці назвали правило п'яти секунд значним спрощенням. Чим довше їжа лежить, тим більше бактерій переходить, але п'ять секунд не є межею безпеки. Визначальні чинники: вологість їжі та тип поверхні.",
+      "nuance": "Артем має рацію в одному: чим коротший контакт, тим менше бактерій переходить, а сухе печиво на сухій поверхні зазвичай отримує їх менше, ніж вологі продукти. Проте твердження, що за п'ять секунд бактерії не встигають, наука не підтверджує.",
+      "sources": [
+        {
+          "title": "Rutgers Researchers Debunk 'Five-Second Rule': Eating Food off the Floor Isn't Safe",
+          "url": "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+        },
+        {
+          "title": "Researchers debunk 'five-second rule': Eating food off the floor isn't safe",
+          "url": "https://www.sciencedaily.com/releases/2016/09/160909112406.htm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "knuckles-uk",
+    "lang": "uk",
+    "question": "Чи буде артрит, якщо хрустіти пальцями?",
+    "nicknameA": "Наталя",
+    "nicknameB": "Ігор",
+    "positionA": "Хрустиш щодня, а в старості матимеш хворі суглоби. Так і починається артрит.",
+    "positionB": "Звук неприємний, але суглобам від нього нічого не буде.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "Ні, хрускіт пальцями не спричиняє артриту: дослідження не знаходять між ними зв'язку.",
+      "explanation": "Найвідоміше дослідження 2011 року охопило 215 людей віком від 50 до 89 років, у яких робили рентген кистей. Артрит кистей був у 18,1% тих, хто хрустить, і у 21,5% тих, хто ні, тобто різниці немає. Лікар Дональд Анджер десятиліттями хрустів пальцями лише лівої руки і не виявив артриту в жодній. Звук виникає через бульбашки газу в синовіальній рідині. Артрит пов'язаний передусім із віком, генетикою, статтю та травмами суглобів.",
+      "nuance": "У словах Наталі є частка правди: одне дослідження 1990 року пов'язувало частий хрускіт із припухлістю кистей і слабшим хватом. Ці результати не відтворилися послідовно, і це не артрит. Якщо хрускіт супроводжується болем або набряком, варто показати руки лікареві.",
+      "sources": [
+        {
+          "title": "Cracking the knuckles and other joints: Does it cause arthritis?",
+          "url": "https://www.medicalnewstoday.com/articles/259603"
+        },
+        {
+          "title": "Cracking Knuckles and Arthritis: Is There a Link? (Healthline)",
+          "url": "https://www.healthline.com/health/cracking-knuckles-arthritis"
         }
       ]
     }
