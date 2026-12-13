@@ -7,7 +7,7 @@ import { formatKyivDate } from "@/lib/ai/kyivDate";
 import { toJudgeImage } from "@/lib/ai/judgeImage";
 import { requireSupabase } from "@/lib/supabaseClient";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
-import { Share2, Sparkles, X } from "lucide-react";
+import { Info, Share2, X } from "lucide-react";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { AllowanceNote, limitReached, MoreDisputesLink } from "@/app/decide/shared";
 import type { Allowance } from "@/lib/billing/plans";
@@ -74,7 +74,7 @@ const VERDICT_CLASSES = {
 } as const;
 
 const VISIBLE_MESSAGES = 4;
-// The composer shows the beta message count only once it gets close to the limit.
+// The composer shows the message count only once it gets close to the limit.
 const FEW_MESSAGES_LEFT = 5;
 
 const inputClass =
@@ -273,23 +273,18 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
         <h2 className="flex items-center gap-2 text-lg font-semibold text-tone-white">
           {/* With no other side there is nothing to arbitrate: Dreddi is the one who checks it. */}
           {t(view?.selfCheck ? "arbitration.titleSelf" : "arbitration.title")}
-          {/* Violet, not the green of primary actions: the usual mark of an AI feature. */}
-          {/* The beta limit lives in the badge's tooltip, so the composer is not cluttered while it is far off. */}
-          {/* tapToOpen: the badge does nothing else, and without it a tap on a phone opened and shut it at once. */}
-          <Tooltip
-            tapToOpen
-            label={
-              view
-                ? t("arbitration.betaLimit", { limit: view.messageLimit, count: view.messagesLeft })
-                : t("arbitration.beta")
-            }
-          >
-            <span className="inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-gradient-to-r from-violet-500/15 to-fuchsia-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-violet-500">
-              <Sparkles className="h-3 w-3" aria-hidden />
-              {t("arbitration.beta")}
-            </span>
-          </Tooltip>
           <span className="text-xs font-normal text-tone-400">{t("arbitration.caseNumber", { number })}</span>
+          {/* The case's message limit, out of the way while it is far off; the composer shows it once it is close. */}
+          {view && (
+            <Tooltip tapToOpen placement="top" label={t("arbitration.messageLimit", { limit: view.messageLimit, count: view.messagesLeft })}>
+              <span
+                aria-label={t("arbitration.messageLimit", { limit: view.messageLimit, count: view.messagesLeft })}
+                className="inline-flex items-center justify-center text-tone-500 transition hover:text-accent-100"
+              >
+                <Info className="h-3.5 w-3.5" aria-hidden />
+              </span>
+            </Tooltip>
+          )}
         </h2>
         {/* Any stage may need the other side: approving criteria or answering a request to decide. */}
         {view && "counterparty" in view.approvals && !view.closed && view.messages.length > 0 && (

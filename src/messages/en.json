@@ -1400,7 +1400,6 @@
   "arbitration": {
     "title": "Arbitration",
     "titleSelf": "Dreddi check",
-    "beta": "beta",
     "roles": {
       "promisor": "Who promised",
       "counterparty": "Other side",
@@ -1468,12 +1467,12 @@
     "errors": {
       "signIn": "Sign in again",
       "stale": "The case has changed. Refresh the page.",
-      "caseLimit": "This case has used up its beta message limit",
+      "caseLimit": "This case has reached its message limit",
       "dailyLimit": "You have used up today's messages to Dreddi. Try again tomorrow."
     },
     "messagesLeft": "Messages left: {count}",
-    "limitReached": "In the beta a case holds a limited number of messages, and they're used up. The “I approve the criteria” and “I accept the ruling” buttons still work.",
-    "betaLimit": "Beta: up to {limit} messages per case, {count} left",
+    "limitReached": "This case has reached its message limit. You can still approve what Dreddi has already proposed.",
+    "messageLimit": "Up to {limit} messages per case, {count} left",
     "caseNumber": "Case No. {number}",
     "emptySelf": "Dreddi checks it's done and closes the promise",
     "countsAsDispute": "Asking Dreddi counts as one dispute. Replies in the case are free.",
