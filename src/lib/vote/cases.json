@@ -1,5 +1,30 @@
 [
   {
+    "id": "warmup",
+    "lang": "en",
+    "question": "It's 25°F outside. How long should you warm up a modern gas car?",
+    "nicknameA": "Dad",
+    "nicknameB": "Emma",
+    "positionA": "5 to 10 minutes. I've been driving for 30 years. That's how you kill a cold engine.",
+    "positionB": "30 seconds and go. The engine warms up faster while you drive.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "Emma's right: about 30 seconds is enough, a few minutes in extreme cold, then drive off gently",
+      "explanation": "Manufacturers and agencies advise a short idle, not a long one. Fueleconomy.gov says most manufacturers recommend driving off gently after about 30 seconds, and that the engine warms up faster while being driven. The US National Park Service gives up to 30 seconds for 0 to 32°F and up to 1 to 3 minutes below 0°F. Long idling burns fuel and warms the engine more slowly than light driving. Warm-up is needed in the cold for oil circulation, defrosting and cabin heat, not for 5 to 10 minutes of idling.",
+      "nuance": "Dad is right that a cold engine should not be pushed hard. Keep revs low and avoid hard acceleration for the first few minutes. In severe subzero cold, a longer idle of a few minutes is reasonable, and carbureted or some diesel engines may need more time per their manual.",
+      "sources": [
+        {
+          "title": "Fuel Economy in Cold Weather (fueleconomy.gov)",
+          "url": "https://www.fueleconomy.gov/feg/coldweather.shtml"
+        },
+        {
+          "title": "Idle-Free Campaign, National Park Service",
+          "url": "https://home.nps.gov/articles/idlefree.htm"
+        }
+      ]
+    }
+  },
+  {
     "id": "five-seconds",
     "lang": "en",
     "question": "You drop a cookie and grab it within five seconds. Does it already have germs on it?",
@@ -197,6 +222,31 @@
         {
           "title": "Sandwich History: 10 Words You Can Chew On (Merriam-Webster)",
           "url": "https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches"
+        }
+      ]
+    }
+  },
+  {
+    "id": "warmup-uk",
+    "lang": "uk",
+    "question": "На вулиці мінус п'ять. Скільки гріти сучасну бензинову машину?",
+    "nicknameA": "Тато",
+    "nicknameB": "Оля",
+    "positionA": "Хвилин 5–10. Я 30 років за кермом, холодний двигун так убивають.",
+    "positionB": "Півхвилини й поїхали. У русі двигун гріється швидше.",
+    "verdict": {
+      "winner": "B",
+      "short_answer": "Права Оля: зазвичай досить 30 секунд, у сильний мороз 1–3 хвилини, а далі їхати плавно",
+      "explanation": "Для більшості сучасних бензинових авто з інжекторним двигуном достатньо приблизно 30 секунд після запуску, а за температури від −10 до −20 °C зазвичай 1–3 хвилини, за сильнішого морозу до 5 хвилин. Після цього рушати слід плавно, без різких прискорень і високих обертів, бо прогрів під помірним навантаженням іде швидше, ніж на холостих. Тривале стояння на холостих лише витрачає пальне і прогріває повільніше. Орієнтир дає виробник конкретного авто, його рекомендація має перевагу.",
+      "nuance": "Тато має рацію в тому, що холодний двигун не можна одразу навантажувати. У сильний мороз олива густіша, і їй потрібен час, щоб розійтися, тому коротка пауза перед рухом корисна.",
+      "sources": [
+        {
+          "title": "Даремно витрачаєте бензин: чому не варто довго прогрівати автомобіль узимку (Телеграф)",
+          "url": "https://news.telegraf.com.ua/ukr/obshhestvo/5958524-daremno-vitrachaete-benzin-chomu-ne-varto-dovgo-progrivati-avtomobil-uzimku"
+        },
+        {
+          "title": "Скільки хвилин потрібно прогрівати двигун взимку і навіщо це робити (UNIAN)",
+          "url": "https://www.unian.ua/lite/advice/skolko-minut-nuzhno-progrevat-dvigatel-zimoy-i-zachem-eto-delat-kak-ponyat-chto-mozhno-ehat-13248318.html"
         }
       ]
     }
