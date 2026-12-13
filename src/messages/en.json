@@ -1010,7 +1010,7 @@
   "notifications": {
     "header": {
       "title": "Your notifications",
-      "subtitle": "Everything happening with your promises"
+      "subtitle": "Everything happening with your promises and disputes"
     },
     "loading": "Loading notifications…",
     "empty": "No notifications yet",

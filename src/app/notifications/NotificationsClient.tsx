@@ -20,7 +20,12 @@ type NotificationRow = {
   read_at: string | null;
   priority: string;
   type: string | null;
+  promise_id: string | null;
+  // Which promise it is about; null when the reader can't see it (RLS) or it is about a dispute.
+  promise?: { title: string | null } | null;
 };
+
+const ROW_FIELDS = "id,type,title,body,cta_label,cta_url,created_at,read_at,priority,promise_id,promise:promises(title)";
 
 export default function NotificationsClient() {
   const t = useT();
@@ -72,7 +77,7 @@ export default function NotificationsClient() {
       const to = from + pageSize - 1;
       const { data, error } = await supabase
         .from("notifications")
-        .select("id,type,title,body,cta_label,cta_url,created_at,read_at,priority")
+        .select(ROW_FIELDS)
         .eq("user_id", session.user.id)
         .order("created_at", { ascending: false })
         .range(from, to);
@@ -82,7 +87,7 @@ export default function NotificationsClient() {
       if (error) {
         setError(error.message);
       } else {
-        const payload = (data ?? []) as NotificationRow[];
+        const payload = (data ?? []) as unknown as NotificationRow[];
         setRows((prev) => (replace ? payload : [...prev, ...payload]));
         setHasMore(payload.length === pageSize);
         setPage(pageIndex);
@@ -112,6 +117,16 @@ export default function NotificationsClient() {
               if (prev.some((row) => row.id === next.id)) return prev;
               return [next, ...prev];
             });
+            // A live row comes without the joined promise: its title is read on its own.
+            if (!next.promise_id) return;
+            void supabase
+              .from("promises")
+              .select("title")
+              .eq("id", next.promise_id)
+              .maybeSingle<{ title: string | null }>()
+              .then(({ data: promise }) => {
+                if (active && promise) setRows((prev) => prev.map((row) => (row.id === next.id ? { ...row, promise } : row)));
+              });
           }
         )
         .on(
@@ -224,7 +239,7 @@ export default function NotificationsClient() {
 
       const { data, error } = await supabase
         .from("notifications")
-        .select("id,type,title,body,cta_label,cta_url,created_at,read_at,priority")
+        .select(ROW_FIELDS)
         .eq("user_id", session.user.id)
         .order("created_at", { ascending: false })
         .range(from, to);
@@ -232,7 +247,7 @@ export default function NotificationsClient() {
       if (error) {
         setError(error.message);
       } else {
-        const payload = (data ?? []) as NotificationRow[];
+        const payload = (data ?? []) as unknown as NotificationRow[];
         setRows((prev) => [...prev, ...payload]);
         setHasMore(payload.length === pageSize);
         setPage(nextPage);
@@ -348,6 +363,9 @@ export default function NotificationsClient() {
               const title = typeKey
                 ? resolveLocalized(`${typeKey}.title`, row.title)
                 : row.title;
+              // What happened first, then which promise: in one line only the promise's name gets cut.
+              const promiseTitle = row.promise?.title?.trim();
+              const heading = promiseTitle ? `${stripTrailingPeriod(title)} · ${promiseTitle}` : stripTrailingPeriod(title);
               const description = typeKey
                 ? resolveLocalized(`${typeKey}.description`, row.body)
                 : row.body;
@@ -372,8 +390,8 @@ export default function NotificationsClient() {
                         aria-hidden
                       />
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="truncate text-sm font-semibold text-tone-white" title={stripTrailingPeriod(title)}>
-                          {stripTrailingPeriod(title)}
+                        <div className="truncate text-sm font-semibold text-tone-white" title={heading}>
+                          {heading}
                         </div>
                         <p className="truncate text-sm text-tone-200" title={stripTrailingPeriod(description)}>
                           {stripTrailingPeriod(description)}
