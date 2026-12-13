@@ -87,6 +87,12 @@ export const TG_TEXTS = {
   },
 } as const;
 
+// «Сергій, опишіть суперечку…»: by name, so the rest of the chat sees the bot answers someone, even once the
+// command itself is deleted. The question stays recognisable without the name (isEmptyPrompt).
+const addressed = (text: string) => `, ${text[0].toLowerCase()}${text.slice(1)}`;
+export const emptyPromptFor = (t: { empty: string }, name: string) => `${name}${addressed(t.empty)}`;
+export const isEmptyPrompt = (text: string, known: Iterable<string>) => [...known].some((prompt) => text === prompt || text.endsWith(addressed(prompt)));
+
 export type TgTexts = (typeof TG_TEXTS)[QuickLang];
 
 // Ukrainian (and Russian, for Ukrainians on a Russian interface) get Ukrainian; everyone else English.

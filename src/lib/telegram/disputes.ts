@@ -27,7 +27,7 @@ import {
   type TgMessage,
   type TgUpdate,
 } from "./api";
-import { TG_TEXTS, langFor, textsFor } from "./texts";
+import { emptyPromptFor, isEmptyPrompt, langFor, textsFor, TG_TEXTS } from "./texts";
 import { disputeMessage, draftMessage, verdictMessage, type TgDispute } from "./render";
 
 // Server only: «Дредді, розсуди!» in a Telegram group. The dispute is a chat dispute from the site, played
@@ -114,12 +114,12 @@ const PROMPTS = new Set<string>([
   "Опишіть суперечку, наприклад: «Що більше, Австралія чи Антарктида? Одні кажуть, що Австралія, інші, що Антарктида.»",
   'Describe the argument, for example: "Which is bigger, Australia or Antarctica? Some say Australia, others say Antarctica."',
 ]);
-const isPrompt = (message: TgMessage) => Boolean(message.text && PROMPTS.has(message.text));
+const isPrompt = (message: TgMessage) => Boolean(message.text && isEmptyPrompt(message.text, PROMPTS));
 
 // The question holds a reply open for the person (force_reply) until they answer it, even days later and
 // after they started a dispute another way: Telegram keeps it as the chat's draft. Only deleting the
 // question closes it, so it goes once answered, or after a while unanswered (the tick).
-const PROMPT_TTL_MS = 15 * 60 * 1000;
+const PROMPT_TTL_MS = 5 * 60 * 1000;
 
 async function deletePrompt(chatId: number, messageId: number) {
   await quietly(tg("deleteMessage", { chat_id: chatId, message_id: messageId }));
@@ -200,7 +200,7 @@ async function onCommand(
   // A bare /dreddi (picking it from Telegram's command list sends it at once): ask, and open a reply to
   // the question for this person, so they write the argument instead of typing the command again.
   if (!rest && !context) {
-    const prompt = (await reply(t.empty, {
+    const prompt = (await reply(emptyPromptFor(t, displayName(message.from!)), {
       reply_markup: { force_reply: true, selective: true, input_field_placeholder: t.emptyPlaceholder },
     })) as TgMessage | undefined;
     return rememberPrompt(message.chat.id, prompt);

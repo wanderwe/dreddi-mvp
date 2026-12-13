@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { disputeMessage, draftMessage, verdictMessage, type TgDispute } from "../src/lib/telegram/render";
-import { closeTime, langFor, langOf } from "../src/lib/telegram/texts";
+import { closeTime, emptyPromptFor, isEmptyPrompt, langFor, langOf, TG_TEXTS } from "../src/lib/telegram/texts";
 
 const dispute = (patch: Partial<TgDispute> = {}): TgDispute => ({
   id: "d1",
@@ -107,4 +107,14 @@ test("the verdict says whether the majority was right and quotes the winner's st
   assert.match(text, /Найсильніший аргумент: «Власник отримує лист», Вася/);
   assert.equal(photo, "https://dreddi.com/api/og/decide/c/tok_tok_tok_tok_tok1?locale=uk");
   assert.deepEqual(reply_markup.inline_keyboard[0].map((button) => button.text), ["Детальніше", "Поділитися"]);
+});
+
+test("the question for a bare /dreddi names the person and is still recognised", () => {
+  const known = [TG_TEXTS.uk.empty, TG_TEXTS.en.empty];
+  const asked = emptyPromptFor(TG_TEXTS.uk, "Сергій");
+  assert.match(asked, /^Сергій, опишіть суперечку, наприклад: «Що більше/);
+  assert.match(emptyPromptFor(TG_TEXTS.en, "Sam"), /^Sam, describe the argument/);
+  assert.ok(isEmptyPrompt(asked, known));
+  assert.ok(isEmptyPrompt(TG_TEXTS.uk.empty, known));
+  assert.ok(!isEmptyPrompt("Сергій, спершу оберіть бік кнопкою", known));
 });
