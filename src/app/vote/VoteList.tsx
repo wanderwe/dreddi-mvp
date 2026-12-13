@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Scale, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Scale, Share2, Target } from "lucide-react";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
-import { primaryButtonClass, useSignedIn } from "@/app/decide/shared";
+import { actionRowClass, primaryButtonClass, secondaryButtonClass, useSignedIn } from "@/app/decide/shared";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { VerdictCard } from "@/app/decide/VerdictCard";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
+import { localizePath } from "@/lib/i18n/routing";
 import type { VoteCase, VoteSide } from "@/lib/vote/cases";
 import type { CaseTally } from "@/lib/vote/server";
 
@@ -40,9 +41,9 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   // Who came (a network from a reel, direct, signed in), once it is known whether they are signed in.
   useEffect(() => {
     if (signedIn === null) return;
-    // From our own link on the home page or the dispute form («?from=home», «?from=form»), else who came: a network from a reel, direct, signed in.
+    // From our own link on the home page or the dispute form («?from=home», «?from=form») or a shared dispute («?from=share»), else who came: a network from a reel, direct, signed in.
     const from = new URLSearchParams(window.location.search).get("from");
-    track("vote_view", from === "home" || from === "form" ? from : funnelRef(signedIn));
+    track("vote_view", from === "home" || from === "form" || from === "share" ? from : funnelRef(signedIn));
   }, [signedIn]);
 
   // Each card shown, once the deck knows where to start: votes against views tell which disputes are skipped.
@@ -239,6 +240,21 @@ function Card({
     const key = locale === "en" ? (form === "one" ? "one" : "other") : form === "one" || form === "few" ? form : "many";
     return t(`vote.fewVotes_${key}`, { count });
   };
+  // The link opens this dispute first, and the text gives no verdict away: the friend votes before seeing it.
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    track("vote_cta", `share-${item.id}`);
+    const url = `${window.location.origin}${localizePath(`/vote/${item.id}`, locale)}?from=share`;
+    const text = `${item.question} ${t("vote.shareAsk")}`;
+    if (navigator.share) {
+      await navigator.share({ title: item.question, text, url }).catch(() => undefined);
+      return;
+    }
+    const done = await navigator.clipboard.writeText(`${text} ${url}`).then(() => true, () => false);
+    if (!done) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
   const chosen = (side: VoteSide) => (mine === side ? "ring-2 ring-accent-300" : mine ? "opacity-45" : "");
 
   return (
@@ -310,7 +326,11 @@ function Card({
             </div>
           )}
 
-          <div className="flex justify-end">
+          <div className={actionRowClass}>
+            <button type="button" onClick={() => void share()} className={`${secondaryButtonClass} w-full py-3 sm:w-auto`}>
+              {copied ? <Check className="h-4 w-4 text-accent-200" aria-hidden /> : <Share2 className="h-4 w-4" aria-hidden />}
+              <span aria-live="polite">{copied ? t("decide.linkCopied") : t("vote.share")}</span>
+            </button>
             <button type="button" onClick={onNext} className={`${primaryButtonClass} w-full py-3 sm:w-auto`}>
               {t("vote.next")}
               <ArrowRight className="h-4 w-4" aria-hidden />
