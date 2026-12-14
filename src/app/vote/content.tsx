@@ -4,22 +4,26 @@ import { getMessages } from "@/lib/i18n/getMessages";
 import { createTranslator } from "@/lib/i18n/t";
 import { localizePath } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/locales";
-import { casesFor, findCase } from "@/lib/vote/cases";
+import { alternatesFor, pageTitle, votePair } from "@/lib/seo";
+import { casesFor, voteKey } from "@/lib/vote/cases";
 import { VoteList } from "./VoteList";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dreddi.com";
 const langOf = (locale: Locale) => (locale === "en" ? "en" : "uk");
+// By either language's id: a link to «dishes» opened in Ukrainian shows the Ukrainian «dishes-uk».
+const caseIn = (locale: Locale, id?: string) => (id ? casesFor(langOf(locale)).find((item) => voteKey(item.id) === voteKey(id)) : undefined);
 
 export function buildVoteMetadata(locale: Locale, caseId?: string): Metadata {
   const t = createTranslator(locale, getMessages(locale));
-  const item = caseId ? findCase(caseId) : null;
+  const item = caseIn(locale, caseId);
   const title = item ? item.question : t("vote.title");
   const description = t("vote.subtitle");
   const url = new URL(localizePath(item ? `/vote/${item.id}` : "/vote", locale), SITE_URL).toString();
   // In messengers the link shows the dispute itself, never the verdict, instead of the site's general text.
   return {
-    title,
+    title: item ? title : pageTitle("/vote", locale),
     description,
+    alternates: alternatesFor((item && votePair(item.id)) ?? "/vote", locale),
     openGraph: { title, description, type: "website", url, siteName: "Dreddi" },
     twitter: { card: "summary", title, description },
   };
@@ -29,7 +33,7 @@ export function buildVoteMetadata(locale: Locale, caseId?: string): Metadata {
 export function VotePageContent({ locale, caseId }: { locale: Locale; caseId?: string }) {
   const t = createTranslator(locale, getMessages(locale));
   const all = casesFor(langOf(locale));
-  const first = caseId ? all.find((item) => item.id === caseId) : undefined;
+  const first = caseIn(locale, caseId);
   const cases = first ? [first, ...all.filter((item) => item !== first)] : all;
   return (
     <PageShell>

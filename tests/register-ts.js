@@ -1,5 +1,5 @@
 import Module from "node:module";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { transpileModule, ModuleKind, ScriptTarget } from "typescript";
 
@@ -37,5 +37,9 @@ Module._resolveFilename = function (request, ...rest) {
   if (request.startsWith("@/")) {
     request = path.join(srcRoot, request.slice(2));
   }
+  // As the app's bundler does, «./cases» means cases.ts even when cases.json lies next to it.
+  const parent = rest[0]?.filename;
+  const base = path.isAbsolute(request) ? request : request.startsWith(".") && parent ? path.resolve(path.dirname(parent), request) : null;
+  if (base && !path.extname(base) && existsSync(`${base}.ts`)) request = `${base}.ts`;
   return originalResolve.call(this, request, ...rest);
 };

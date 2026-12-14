@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StaticPageLayout } from "@/components/StaticPageLayout";
 import { getLocale } from "@/lib/i18n/getLocale";
 import { type Locale } from "@/lib/i18n/locales";
+import { alternatesFor } from "@/lib/seo";
 import { getWhyCopy } from "@/lib/whyCopy";
 import { WhyCta } from "./WhyCta";
 import { WhyProgress } from "./WhyProgress";
@@ -12,6 +13,7 @@ export function buildWhyMetadata(locale: Locale): Metadata {
   return {
     title: copy.seo.title,
     description: copy.seo.description,
+    alternates: alternatesFor("/why", locale),
   };
 }
 

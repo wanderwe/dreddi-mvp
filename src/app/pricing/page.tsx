@@ -4,13 +4,14 @@ import { getLocale } from "@/lib/i18n/getLocale";
 import { getMessages } from "@/lib/i18n/getMessages";
 import { type Locale } from "@/lib/i18n/locales";
 import { createTranslator } from "@/lib/i18n/t";
+import { alternatesFor } from "@/lib/seo";
 import { PricingPlans } from "./PricingPlans";
 
 const translator = async (locale: Locale) => createTranslator(locale, await getMessages(locale));
 
 export async function buildPricingMetadata(locale: Locale): Promise<Metadata> {
   const t = await translator(locale);
-  return { title: t("pricing.seoTitle"), description: t("pricing.seoDescription") };
+  return { title: t("pricing.seoTitle"), description: t("pricing.seoDescription"), alternates: alternatesFor("/pricing", locale) };
 }
 
 export async function generateMetadata(): Promise<Metadata> {
