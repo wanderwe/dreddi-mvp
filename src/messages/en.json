@@ -5,6 +5,7 @@
   "nav": {
     "myPromises": "Promises",
     "publicProfiles": "Public profiles",
+    "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "newPromise": "New promise",
     "login": "Sign in",

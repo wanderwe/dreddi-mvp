@@ -16,7 +16,8 @@ export type IconButtonProps = {
   type?: "button" | "submit" | "reset";
 };
 
-const baseClasses =
+// The round 40px control of the header; also for buttons that can't be an IconButton (a sheet's trigger).
+export const iconButtonClass =
   "relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-tone-white/10 text-tone-200/80 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950";
 
 export function IconButton({
@@ -34,7 +35,7 @@ export function IconButton({
     ? "bg-emerald-400/20 text-accent-100"
     : "bg-transparent hover:bg-tone-white/5 hover:text-tone-100";
   const disabledClasses = disabled ? "pointer-events-none opacity-60" : "cursor-pointer";
-  const combinedClasses = `${baseClasses} ${stateClasses} ${disabledClasses} ${className}`;
+  const combinedClasses = `${iconButtonClass} ${stateClasses} ${disabledClasses} ${className}`;
 
   if (href) {
     const localizedHref = href.startsWith("/") ? localizePath(href, locale) : href;

@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { useState, useEffect } from "react";
 import { ProfileSettingsPanel } from "@/app/components/ProfileSettingsMenu";
@@ -14,6 +14,7 @@ import {
   SheetPortal,
   SheetTrigger,
 } from "@/app/components/ui/sheet";
+import { iconButtonClass } from "@/app/components/ui/IconButton";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 type MobileMenuProps = {
@@ -54,14 +55,10 @@ export function MobileMenu({
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label="Open menu"
-          className="flex cursor-pointer items-center justify-center rounded-xl border border-tone-white/10 bg-tone-white/5 p-2 text-tone-white shadow-sm shadow-tone-black/20 transition hover:bg-tone-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 md:hidden"
+          aria-label={t("nav.openMenu")}
+          className={`${iconButtonClass} cursor-pointer hover:bg-tone-white/5 hover:text-tone-100 md:hidden`}
         >
-          <span className="flex h-5 w-5 flex-col items-center justify-center gap-1">
-            <span className="h-0.5 w-5 rounded-full bg-tone-white" />
-            <span className="h-0.5 w-5 rounded-full bg-tone-white" />
-            <span className="h-0.5 w-5 rounded-full bg-tone-white" />
-          </span>
+          <Menu className="h-4 w-4" aria-hidden />
         </button>
       </SheetTrigger>
       <SheetPortal>
@@ -73,9 +70,9 @@ export function MobileMenu({
               <button
                 type="button"
                 aria-label={t("nav.closeMenu")}
-                className="flex cursor-pointer items-center justify-center rounded-xl border border-tone-white/10 p-2 text-tone-200 transition hover:bg-tone-white/10"
+                className={`${iconButtonClass} cursor-pointer hover:bg-tone-white/5 hover:text-tone-100`}
               >
-                <X className="h-5 w-5" aria-hidden />
+                <X className="h-4 w-4" aria-hidden />
               </button>
             </SheetClose>
           </div>
