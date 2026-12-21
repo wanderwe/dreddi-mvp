@@ -8,7 +8,8 @@ import { decideFetch } from "./shared";
 
 // «Хто правий?» as its own full-width section under the first screen, which stays about promises; also
 // the way back to one's own disputes (signed in or not), with how many wait for this person's move.
-export function DecideEntry() {
+// stacked: in a column next to the promises card (signed in), the buttons go under the text.
+export function DecideEntry({ stacked = false }: { stacked?: boolean } = {}) {
   const t = useT();
   const [count, setCount] = useState(0);
   const [waiting, setWaiting] = useState(0);
@@ -24,7 +25,7 @@ export function DecideEntry() {
   }, []);
 
   return (
-    <section className="glass-panel flex w-full flex-col gap-5 rounded-3xl border-tone-white/10 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <section className={`glass-panel flex w-full flex-col gap-5 rounded-3xl border-tone-white/10 px-5 py-6 sm:px-8 ${stacked ? "h-full justify-between sm:py-8" : "md:flex-row md:items-center md:justify-between"}`}>
       <div className="flex items-start gap-4">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-accent-200" aria-hidden>
           <Scale className="h-6 w-6" />
@@ -50,16 +51,16 @@ export function DecideEntry() {
         </div>
       </div>
       {/* The main action first; the vote list («Побути суддею») is for everyone. */}
-      <div className="flex w-full shrink-0 flex-col gap-3 md:w-auto md:flex-row">
+      <div className={`flex w-full shrink-0 flex-col gap-3 ${stacked ? "" : "md:w-auto md:flex-row"}`}>
         <LocalizedLink
           href="/decide/new"
-          className="h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-400/50 md:w-auto"
+          className={`h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-400/50 ${stacked ? "" : "md:w-auto"}`}
         >
           {t("decide.homeButton")}
         </LocalizedLink>
         <LocalizedLink
           href="/vote?from=home"
-          className="h-12 w-full rounded-xl border border-tone-white/15 px-6 py-3 text-center text-base font-semibold text-tone-white transition hover:border-accent-300/50 hover:text-accent-200 md:w-auto"
+          className={`h-12 w-full rounded-xl border border-tone-white/15 px-6 py-3 text-center text-base font-semibold text-tone-white transition hover:border-accent-300/50 hover:text-accent-200 ${stacked ? "" : "md:w-auto"}`}
         >
           {t("vote.judgeOthers")}
         </LocalizedLink>

@@ -11,6 +11,7 @@ import {
 } from "@/lib/theme";
 import "./globals.css";
 import { installPromptScript } from "@/lib/install";
+import { authHintScript } from "@/lib/authHint";
 import { SiteAnalytics } from "@/app/components/SiteAnalytics";
 import { VisitLog } from "@/app/components/VisitLog";
 
@@ -91,6 +92,7 @@ export default async function RootLayout({
         <meta name="theme-color" content={THEME_COLORS[serverTheme]} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: installPromptScript }} />
+        <script dangerouslySetInnerHTML={{ __html: authHintScript }} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}

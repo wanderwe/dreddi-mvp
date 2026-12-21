@@ -18,6 +18,7 @@ import { getPromiseUiStatus, PromiseUiStatus } from "@/lib/promiseUiStatus";
 import { productFlags } from "@/lib/config/productFlags";
 import AgreementNetworkBackground from "@/components/AgreementNetworkBackground";
 import { SocialLinks } from "@/app/components/SocialLinks";
+import { setAuthHint } from "@/lib/authHint";
 
 type DealRow = {
   id: string;
@@ -262,6 +263,13 @@ export default function Home() {
   const mockMode = isMockAuthEnabled();
   const isAuthenticated = Boolean(email);
   const showAuthenticatedCta = ready && isAuthenticated;
+  // On a phone a signed-in person gets a compact home (no hero). Until the session is read both
+  // versions render and the auth hint in <html> hides one, so the hero does not flash.
+  const memberMobile = ready && isAuthenticated;
+  const showMemberMobile = !ready || isAuthenticated;
+  const guestMobileCls = memberMobile ? "hidden md:flex" : ready ? "flex" : "flex mobile-guest-only";
+  const guestMobileBlockCls = memberMobile ? "hidden md:block" : ready ? "" : "mobile-guest-only";
+  const memberMobileCls = ready ? "" : "mobile-member-only";
   const showBetaUi = productFlags.showBetaUi;
   const demoDealsSource: DemoDealSource[] = useMemo(
     () => DEMO_DEALS,
@@ -375,6 +383,7 @@ export default function Home() {
       const authState = await getAuthState();
       if (!active) return;
       setEmail(authState.user?.email ?? null);
+      setAuthHint(Boolean(authState.user));
       setReady(true);
     };
 
@@ -389,6 +398,7 @@ export default function Home() {
     const { data: sub } = client.auth.onAuthStateChange((_event, session) => {
       if (!active) return;
       setEmail(session?.user?.email ?? null);
+      setAuthHint(Boolean(session?.user));
       setReady(true);
     });
 
@@ -645,6 +655,163 @@ export default function Home() {
       </span>
     ));
 
+  // The promises card: a demo for a guest, the person's own numbers and promises once signed in,
+  // where it also carries the main action.
+  const renderPromisesCard = (member: boolean) => (
+    <div className="glass-panel relative h-full w-full overflow-hidden rounded-3xl border-tone-white/10 px-4 pb-5 pt-4 sm:px-8 sm:pb-8 sm:pt-6">
+      <div className="absolute inset-0 bg-gradient-to-br from-tone-white/5 via-tone-900/5 to-tone-white/[0.02]" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 rounded-3xl"
+        style={{
+          background:
+            "linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between">
+          <DreddiLogoMark className="h-10 w-10" />
+          <div className="flex items-center gap-2">
+            {member || email ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-white/5 px-2.5 py-1 text-[11px] text-tone-300 ring-1 ring-tone-white/10">
+                <span className="status-pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-300/80" />
+                {copy.score.live}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-white/5 px-2.5 py-1 text-[11px] text-tone-300 ring-1 ring-tone-white/10">
+                <span className="h-1.5 w-1.5 rounded-full bg-tone-400/70" />
+                {/* A guest sees made-up numbers: say so, so they never pass for real stats. */}
+                {copy.score.demoBadge}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-1.5 text-sm font-medium text-tone-300/95">
+            {copy.score.overviewLabel}
+          </p>
+          <MetricsPanel
+            href={isAuthenticated && profileHandle ? `/u/${encodeURIComponent(profileHandle)}` : null}
+          >
+            <div className={member ? "grid grid-cols-3 divide-x divide-tone-white/10" : "grid grid-cols-1 divide-y divide-tone-white/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x"}>
+              <div className={member ? "px-3 py-1 first:pl-0 sm:px-4" : "py-2 sm:px-4 sm:py-1"}>
+                <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">{copy.score.shortLabel}</div>
+                <MetricValue
+                  isLoading={reputationLoading}
+                  value={scoreValue}
+                  className="mt-1 text-3xl font-semibold leading-none text-tone-white sm:text-[2.05rem]"
+                />
+              </div>
+
+              <div className={member ? "px-3 py-1 first:pl-0 sm:px-4" : "py-2 sm:px-4 sm:py-1"}>
+                <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">
+                  {copy.score.cards.confirmed}
+                </div>
+                <MetricValue
+                  isLoading={reputationLoading}
+                  value={confirmedValue}
+                  className="mt-1 text-3xl font-semibold leading-none text-tone-white"
+                />
+              </div>
+
+              <div className={member ? "px-3 py-1 first:pl-0 sm:px-4" : "py-2 sm:px-4 sm:py-1"}>
+                <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">
+                  {copy.score.cards.disputed}
+                </div>
+                <MetricValue
+                  isLoading={reputationLoading}
+                  value={disputedValue}
+                  className="mt-1 text-3xl font-semibold leading-none text-tone-white"
+                />
+              </div>
+            </div>
+          </MetricsPanel>
+        </div>
+
+        <p className="text-sm text-tone-400">
+          {copy.score.onTime.label}: {onTimeLineValue}
+        </p>
+
+          {reputationError && isAuthenticated && (
+            <div className="rounded-xl border border-danger-400/30 bg-red-500/10 px-4 py-3 text-xs text-danger-200">
+              {reputationError}
+            </div>
+          )}
+
+          <div>
+            <div className="flex items-center justify-between text-sm text-tone-300">
+              <span>{recentDealsTitle}</span>
+              <LocalizedLink
+                href={recentDealsHref}
+                className="text-xs font-medium text-tone-400 transition hover:text-tone-200"
+              >
+                {copy.recentDeals.seeAll}
+              </LocalizedLink>
+            </div>
+            {!isAuthenticated ? (
+              <div className="mt-3">
+                <div className="mt-1 divide-y divide-tone-white/10 text-sm">
+                  {demoDeals.map((item, index) => (
+                    <DealRow
+                      key={item.id}
+                      item={item}
+                      isClickable={false}
+                      metaText={`${t(demoDealsSource[index].partiesKey)} · ${getMetaText(item, { hour12: locale === "en" })}`}
+                      statusLabels={statusLabels}
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <>
+                {recentError && (
+                  <div className="mt-3 rounded-xl border border-danger-400/30 bg-red-500/10 px-3 py-2 text-xs text-danger-200">
+                    {recentError}
+                  </div>
+                )}
+
+                <div className="mt-1 text-sm">
+                  {reputationLoading || recentLoading ? (
+                    <div className="space-y-2">
+                      {[1, 2, 3].map((i) => (
+                        <div key={i} className="h-[52px] animate-pulse rounded-xl bg-tone-white/5" />
+                      ))}
+                    </div>
+                  ) : recentDeals.length === 0 ? (
+                    <div className="rounded-xl bg-tone-white/[0.03] px-3 py-3 text-xs text-tone-400">
+                      {copy.recentDeals.empty}
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-tone-white/10">
+                      {recentDealsLimited.map((item) => (
+                        <DealRow
+                          key={item.id}
+                          item={item}
+                          href={`/promises/${item.id}?from=dashboard`}
+                          metaText={getMetaText(item)}
+                          statusLabels={statusLabels}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+          {member ? (
+            <LocalizedLink
+              href="/promises/new"
+              // Outlined: on a phone the dispute button sits right below, and it gets the one green.
+              className="mt-1 h-12 w-full rounded-xl border border-tone-white/15 px-6 py-3 text-center text-base font-semibold text-tone-white transition hover:border-accent-300/50 hover:text-accent-200"
+            >
+              {copy.cta.createPromise}
+            </LocalizedLink>
+          ) : null}
+      </div>
+    </div>
+  );
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-tone-950 text-tone-100">
       <AgreementNetworkBackground />
@@ -672,8 +839,10 @@ export default function Home() {
       ) : null}
 
       {/* On a wide screen the hero leaves room for the header above and the social links below (about 9rem),
-          so both gaps shrink alike and the links still fit on the first screen. */}
-      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-16 sm:px-6 md:min-h-[calc(100svh-9rem)] md:gap-16 md:flex-row md:items-center md:py-8">
+          so both gaps shrink alike and the links still fit on the first screen. On a wide screen everyone
+          gets this layout. On a phone a signed-in person gets the compact one below instead: they already
+          know what Dreddi is, and their own promises should be on the first screen. */}
+      <div className={`relative mx-auto min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-16 sm:px-6 md:min-h-[calc(100svh-9rem)] md:gap-16 md:flex-row md:items-center md:py-8 ${guestMobileCls}`}>
         <div className="flex flex-1 flex-col gap-4 md:gap-7">
           <div className="order-1 space-y-3 sm:space-y-4">
             {/* The header already shows the logo, so here the tagline itself is the headline. */}
@@ -731,153 +900,20 @@ export default function Home() {
         </div>
 
         <div className="w-full min-w-0 md:w-[32rem] md:flex-none lg:w-[34rem]">
-          <div className="glass-panel relative w-full overflow-hidden rounded-3xl border-tone-white/10 px-4 pb-5 pt-4 sm:px-8 sm:pb-8 sm:pt-6">
-            <div className="absolute inset-0 bg-gradient-to-br from-tone-white/5 via-tone-900/5 to-tone-white/[0.02]" aria-hidden />
-            <div
-              className="pointer-events-none absolute inset-0 rounded-3xl"
-              style={{
-                background:
-                  "linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%)",
-              }}
-              aria-hidden
-            />
-            <div className="relative flex flex-col gap-3 sm:gap-4">
-              <div className="flex items-center justify-between">
-                <DreddiLogoMark className="h-10 w-10" />
-                <div className="flex items-center gap-2">
-                  {email ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-white/5 px-2.5 py-1 text-[11px] text-tone-300 ring-1 ring-tone-white/10">
-                      <span className="status-pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-300/80" />
-                      {copy.score.live}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-white/5 px-2.5 py-1 text-[11px] text-tone-300 ring-1 ring-tone-white/10">
-                      <span className="h-1.5 w-1.5 rounded-full bg-tone-400/70" />
-                      {/* A guest sees made-up numbers: say so, so they never pass for real stats. */}
-                      {copy.score.demoBadge}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-1.5 text-sm font-medium text-tone-300/95">
-                  {copy.score.overviewLabel}
-                </p>
-                <MetricsPanel
-                  href={isAuthenticated && profileHandle ? `/u/${encodeURIComponent(profileHandle)}` : null}
-                >
-                  <div className="grid grid-cols-1 divide-y divide-tone-white/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
-                    <div className="py-2 sm:px-4 sm:py-1">
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">{copy.score.shortLabel}</div>
-                      <MetricValue
-                        isLoading={reputationLoading}
-                        value={scoreValue}
-                        className="mt-1 text-3xl font-semibold leading-none text-tone-white sm:text-[2.05rem]"
-                      />
-                    </div>
-
-                    <div className="py-2 sm:px-4 sm:py-1">
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">
-                        {copy.score.cards.confirmed}
-                      </div>
-                      <MetricValue
-                        isLoading={reputationLoading}
-                        value={confirmedValue}
-                        className="mt-1 text-3xl font-semibold leading-none text-tone-white"
-                      />
-                    </div>
-
-                    <div className="py-2 sm:px-4 sm:py-1">
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-tone-400">
-                        {copy.score.cards.disputed}
-                      </div>
-                      <MetricValue
-                        isLoading={reputationLoading}
-                        value={disputedValue}
-                        className="mt-1 text-3xl font-semibold leading-none text-tone-white"
-                      />
-                    </div>
-                  </div>
-                </MetricsPanel>
-              </div>
-
-              <p className="text-sm text-tone-400">
-                {copy.score.onTime.label}: {onTimeLineValue}
-              </p>
-
-                {reputationError && isAuthenticated && (
-                  <div className="rounded-xl border border-danger-400/30 bg-red-500/10 px-4 py-3 text-xs text-danger-200">
-                    {reputationError}
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex items-center justify-between text-sm text-tone-300">
-                    <span>{recentDealsTitle}</span>
-                    <LocalizedLink
-                      href={recentDealsHref}
-                      className="text-xs font-medium text-tone-400 transition hover:text-tone-200"
-                    >
-                      {copy.recentDeals.seeAll}
-                    </LocalizedLink>
-                  </div>
-                  {!isAuthenticated ? (
-                    <div className="mt-3">
-                      <div className="mt-1 divide-y divide-tone-white/10 text-sm">
-                        {demoDeals.map((item, index) => (
-                          <DealRow
-                            key={item.id}
-                            item={item}
-                            isClickable={false}
-                            metaText={`${t(demoDealsSource[index].partiesKey)} · ${getMetaText(item, { hour12: locale === "en" })}`}
-                            statusLabels={statusLabels}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      {recentError && (
-                        <div className="mt-3 rounded-xl border border-danger-400/30 bg-red-500/10 px-3 py-2 text-xs text-danger-200">
-                          {recentError}
-                        </div>
-                      )}
-
-                      <div className="mt-1 text-sm">
-                        {reputationLoading || recentLoading ? (
-                          <div className="space-y-2">
-                            {[1, 2, 3].map((i) => (
-                              <div key={i} className="h-[52px] animate-pulse rounded-xl bg-tone-white/5" />
-                            ))}
-                          </div>
-                        ) : recentDeals.length === 0 ? (
-                          <div className="rounded-xl bg-tone-white/[0.03] px-3 py-3 text-xs text-tone-400">
-                            {copy.recentDeals.empty}
-                          </div>
-                        ) : (
-                          <div className="divide-y divide-tone-white/10">
-                            {recentDealsLimited.map((item) => (
-                              <DealRow
-                                key={item.id}
-                                item={item}
-                                href={`/promises/${item.id}?from=dashboard`}
-                                metaText={getMetaText(item)}
-                                statusLabels={statusLabels}
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </>
-                  )}
-                </div>
-            </div>
-          </div>
+          {renderPromisesCard(false)}
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      {showMemberMobile ? (
+        <div className={`relative mx-auto flex w-full flex-col gap-6 px-4 pb-16 pt-6 sm:px-6 md:hidden ${memberMobileCls}`}>
+          {renderPromisesCard(true)}
+          <DecideEntry stacked />
+          {/* The footer leaves the social links out on the home page, so they stay here for everyone. */}
+          <SocialLinks label={copy.hero.socialLabel} />
+        </div>
+      ) : null}
+
+      <div className={`relative mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 ${guestMobileBlockCls}`}>
         {/* For visitors who came straight to the site: the reels show the use cases best. Under the
             hero, which keeps only what Dreddi is and the two buttons. */}
         <SocialLinks label={copy.hero.socialLabel} className="mb-10" />
