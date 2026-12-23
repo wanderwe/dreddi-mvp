@@ -8,12 +8,13 @@ import { Tooltip } from "@/app/components/ui/Tooltip";
 import { useSignedIn } from "@/app/decide/shared";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
-import { courtCaseFor, type CourtSide, type CourtState } from "@/lib/court/cases";
+import { VERDICT_AT, courtCaseFor, verdictWhen, type CourtSide, type CourtState } from "@/lib/court/cases";
+import { markCourt } from "@/lib/court/visited";
 import { CourtScene, type GavelState, type HallLayout } from "./CourtScene";
 import "./court.css";
 
-// The courtroom for one case: the doors, both sides' speeches one by one, then a vote. The verdict is not
-// built yet: the page promises it here once enough votes are in, so it must be added before the case is closed.
+// The courtroom for one case: the doors, both sides' speeches one by one, then a vote. The ruling
+// opens by itself at VERDICT_AT: jurors see it at once, a newcomer may hear both sides and vote first (not counted).
 
 const PANEL = 188;
 const MIN_HEIGHT = 770;
@@ -21,7 +22,15 @@ const COLOR = { A: "#5fe0ae", B: "#7cb5ff" } as const;
 const SIDES = ["A", "B"] as const;
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-type Phase = "door" | "enter" | "intro" | "hear" | "vote" | "sent";
+type Phase = "door" | "enter" | "intro" | "hear" | "vote" | "sent" | "strike" | "ruling";
+
+// The time of the announcement passes while the page is open: it asks again then. Longer waits do not fit a timer.
+const MAX_WAIT = 24 * 60 * 60 * 1000;
+// Locally «/court?ruling=4-7» opens the ruling with made-up votes; the server ignores it anywhere else.
+const rulingParam = () => {
+  const sample = process.env.NODE_ENV === "development" ? new URLSearchParams(window.location.search).get("ruling") : null;
+  return sample ? `&ruling=${sample}` : "";
+};
 
 // The scene is drawn for a 390 px wide stage and scaled to the screen; the gaps between its parts take the rest.
 function fit(width: number, height: number) {
@@ -35,14 +44,7 @@ function fit(width: number, height: number) {
 
 // Viewers are counted from vote_seen, so a browser sends it once, on entering the hall.
 function countViewer(caseId: string) {
-  const key = `dreddi_court_seen_${caseId}`;
-  try {
-    if (window.localStorage.getItem(key)) return;
-    window.localStorage.setItem(key, "1");
-    track("vote_seen", caseId);
-  } catch {
-    // Without storage every visit would count as a new viewer: not counted at all.
-  }
+  if (markCourt(caseId, "seen")) track("vote_seen", caseId);
 }
 
 export function CourtHall() {
@@ -66,7 +68,7 @@ export function CourtHall() {
   const [wanted, setWanted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sound, setSound] = useState(true);
-  const [court, setCourt] = useState<CourtState>({ mine: null, viewers: null, voted: null });
+  const [court, setCourt] = useState<CourtState>({ mine: null, late: false, viewers: null, voted: null, ruling: null });
 
   useEffect(() => {
     const view = viewRef.current;
@@ -88,11 +90,18 @@ export function CourtHall() {
   }, [signedIn, lang]);
 
   useEffect(() => {
-    const visitor = visitorId();
-    void fetch(`/api/court?lang=${lang}${visitor ? `&visitor=${visitor}` : ""}`)
-      .then((res) => (res.ok ? (res.json() as Promise<CourtState>) : null))
-      .then((state) => state && setCourt((now) => ({ ...state, mine: now.mine ?? state.mine })))
-      .catch(() => undefined);
+    const load = () => {
+      const visitor = visitorId();
+      void fetch(`/api/court?lang=${lang}${visitor ? `&visitor=${visitor}` : ""}${rulingParam()}`)
+        .then((res) => (res.ok ? (res.json() as Promise<CourtState>) : null))
+        .then((state) => state && setCourt((now) => ({ ...state, mine: now.mine ?? state.mine })))
+        .catch(() => undefined);
+    };
+    load();
+    const left = Date.parse(VERDICT_AT) - Date.now();
+    if (left <= 0 || left > MAX_WAIT) return;
+    const timer = setTimeout(load, left + 2000);
+    return () => clearTimeout(timer);
   }, [lang]);
 
   const audio = useRef<AudioContext | null>(null);
@@ -127,6 +136,31 @@ export function CourtHall() {
     }
   }, []);
 
+  const strike = async (times: number) => {
+    for (let i = 0; i < times; i++) {
+      setGavel("up");
+      await pause(340);
+      setGavel("hit");
+      await pause(65);
+      tone(70, 0.45, 0.9);
+      tone(190, 0.09, 0.5, "square");
+      await pause(200);
+      setGavel("");
+      await pause(140);
+    }
+  };
+
+  // Three strikes, the winning side in gold, then the paper.
+  const announce = async () => {
+    setPhase("strike");
+    track("vote_seen", `court-verdict-${lang}`);
+    markCourt(text.id, "ruled");
+    await pause(500);
+    await strike(3);
+    await pause(1600);
+    setPhase("ruling");
+  };
+
   const enter = async () => {
     if (phase !== "door") return;
     setPhase("enter");
@@ -139,24 +173,15 @@ export function CourtHall() {
     setDoors(false);
     setLit(true);
     if (back) {
-      setPhase("intro");
+      if (court.ruling) await announce();
+      else setPhase("intro");
       return;
     }
     tone(90, 0.3, 0.6);
     await pause(700);
     setSeated(true);
     await pause(700);
-    for (let i = 0; i < 2; i++) {
-      setGavel("up");
-      await pause(340);
-      setGavel("hit");
-      await pause(65);
-      tone(70, 0.45, 0.9);
-      tone(190, 0.09, 0.5, "square");
-      await pause(200);
-      setGavel("");
-      await pause(140);
-    }
+    await strike(2);
     // Eyes are on the gavel while it strikes: time to read the call to order.
     await pause(1000);
     setPhase("intro");
@@ -187,7 +212,7 @@ export function CourtHall() {
     setBusy(true);
     setFailed(false);
     const res = visitor
-      ? await fetch("/api/court", {
+      ? await fetch(`/api/court?${rulingParam()}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ lang, side: choice, visitor }),
@@ -200,14 +225,18 @@ export function CourtHall() {
       return;
     }
     track("vote_cast", text.id);
-    setCourt((await res.json()) as CourtState);
+    const state = (await res.json()) as CourtState;
+    setCourt(state);
     tone(150, 0.2, 0.4);
-    setPhase("sent");
+    if (state.ruling) await announce();
+    else setPhase("sent");
   };
 
   // Someone who voted before finds the hall open and the vote counted, not a second ballot.
   const sent = phase === "sent" || ((phase === "enter" || phase === "intro") && court.mine !== null);
   const speech = phase === "hear" ? speeches[step] : null;
+  const { ruling } = court;
+  const struck = phase === "strike" || phase === "ruling";
   const last = step === speeches.length - 1;
 
   let tag = t("court.judge");
@@ -217,7 +246,9 @@ export function CourtHall() {
   if (sent) {
     // A jury for one's own dispute does not exist yet: the button measures who wants it and then says so, instead of
     // leading to the form, where people looked for jurors and found none.
-    line = t(wanted ? "court.wanted" : "court.counted");
+    line = wanted ? t("court.wanted") : t("court.counted", { when: verdictWhen(lang) });
+  }
+  if (sent || struck) {
     actions = (
       <>
         <LocalizedLink href="/vote?from=court" onClick={() => track("vote_cta", `court-more-${lang}`)} className="btn quiet slim">
@@ -241,12 +272,33 @@ export function CourtHall() {
         )}
       </>
     );
+  }
+  if (struck) {
+    actions = phase === "ruling" ? actions : null;
+    if (ruling) line = t("court.closer", { name: names[ruling.winner] });
+  } else if (sent) {
+    // The announcement came while the page was open.
+    if (ruling) {
+      line = t("court.titleRuled");
+      actions = (
+        <button type="button" className="btn" onClick={() => void announce()}>
+          {t("court.skip")}
+        </button>
+      );
+    }
   } else if (phase === "intro") {
-    line = t("court.intro");
+    line = t(ruling ? "court.ruled" : "court.intro");
     actions = (
-      <button type="button" className="btn" onClick={() => hear(0)}>
-        {t("court.hear", { name: text.hear[speeches[0].side] })}
-      </button>
+      <>
+        {ruling && (
+          <button type="button" className="btn quiet" onClick={() => void announce()}>
+            {t("court.skip")}
+          </button>
+        )}
+        <button type="button" className="btn" onClick={() => hear(0)}>
+          {t("court.hear", { name: text.hear[speeches[0].side] })}
+        </button>
+      </>
     );
   } else if (speech) {
     tag = names[speech.side];
@@ -306,11 +358,12 @@ export function CourtHall() {
             talking={speech?.side ?? null}
             voting={phase === "vote"}
             choice={phase === "vote" ? choice : null}
+            winner={struck && ruling ? ruling.winner : null}
             gavel={gavel}
             me={t("court.me")}
             onPick={pick}
           />
-          {!doors && (
+          {!doors && phase !== "ruling" && (
             <>
               <h1 className="question">{text.question}</h1>
               <section className="panel">
@@ -360,6 +413,40 @@ export function CourtHall() {
           </div>
         </div>
       </div>
+      {phase === "ruling" && ruling && (
+        <div className="ruling">
+          <article className="paper">
+            <p className="paper-head">{t("court.ruling")}</p>
+            <p className="paper-question">{text.question}</p>
+            <h2>{t("court.closer", { name: names[ruling.winner] })}</h2>
+            <div className="tally" aria-hidden>
+              {SIDES.filter((side) => ruling.split[side] > 0).map((side) => (
+                <i key={side} style={{ "--c": COLOR[side], flex: ruling.split[side] } as CSSProperties} />
+              ))}
+            </div>
+            <p className="legend">
+              {SIDES.map((side) => (
+                <span key={side}>
+                  <b style={{ "--c": COLOR[side] } as CSSProperties}>{names[side]}</b> {ruling.split[side]}
+                </span>
+              ))}
+            </p>
+            <p className="note">{t(ruling.tie ? "court.tie" : "court.votes")}</p>
+            {court.mine && (
+              <p className="note">
+                {t(court.mine === ruling.winner ? "court.with" : "court.against", { name: names[court.mine] })} {court.late && t("court.late")}
+              </p>
+            )}
+            <div className="reason">
+              <b>{t("court.dreddiVote", { name: names[ruling.dreddi] })}</b>
+              <p>{ruling.why}</p>
+              <p>{ruling.nuance}</p>
+            </div>
+            {wanted && <p className="wanted">{t("court.wanted")}</p>}
+            <div className="actions end">{actions}</div>
+          </article>
+        </div>
+      )}
       {doors && (
         <div className={`doors ${phase === "door" ? "" : "open"}`}>
           <div className="leaf l" />

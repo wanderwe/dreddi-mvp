@@ -59,3 +59,17 @@
 @keyframes court-talk { to { transform: translateY(-1.6px) rotate(1deg); } }
 @keyframes court-pulse { from { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .court *, .court *::before, .court *::after { animation: none !important; transition-duration: .01s !important; } }
+
+/* the ruling: the winning side in gold, then an official paper of the court, in the amber the site uses for verdicts */
+.court .gold { opacity: 0; transition: opacity .6s; } .court .win .gold { opacity: 1; } .court .lose .fig { opacity: .4; }
+.court .ruling { position: absolute; inset: 0; z-index: 4; overflow-y: auto; display: flex; padding: calc(env(safe-area-inset-top) + 54px) 14px calc(env(safe-area-inset-bottom) + 20px); background: #04070bcc; animation: court-in .35s; }
+.court .paper { margin: auto; width: 100%; max-width: 420px; padding: 0 20px 20px; border-radius: 22px; background: linear-gradient(170deg, #2b2415, #10161c 38%, #0b1118); border: 1px solid #f6c65b66; box-shadow: 0 24px 70px #000d; }
+.court .paper-head { margin: 0; padding: 14px 0 11px; font-size: 13px; color: #d9c48e; border-bottom: 1px solid #f6c65b38; }
+.court .paper-question { margin: 13px 0 0; font-size: 14px; line-height: 1.4; color: #a9b8cc; }
+.court .paper h2 { margin: 12px 0 16px; font-size: 22px; line-height: 1.12; font-weight: 600; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.court .tally { display: flex; gap: 4px; } .court .tally i { height: 10px; border-radius: 3px; background: var(--c); }
+.court .legend { display: flex; justify-content: space-between; margin: 9px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; } .court .legend b { color: var(--c); font-weight: 600; }
+.court .note { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.court .reason { margin: 16px 0; padding: 13px 14px; border-radius: 14px; background: #ffffff0a; } .court .reason b { font-size: 14px; font-weight: 600; } .court .reason p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #dfe7f1; }
+.court .wanted { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+@keyframes court-in { from { opacity: 0; } }

@@ -25,6 +25,7 @@ type Props = {
   talking: CourtSide | null;
   voting: boolean;
   choice: CourtSide | null;
+  winner: CourtSide | null;
   gavel: GavelState;
   me: string;
   onPick: (side: CourtSide) => void;
@@ -51,9 +52,9 @@ function Wall({ s, base }: { s: number; base: number }) {
   );
 }
 
-export function CourtScene({ at, names, lit, seated, talking, voting, choice, gavel, me, onPick }: Props) {
+export function CourtScene({ at, names, lit, seated, talking, voting, choice, winner, gavel, me, onPick }: Props) {
   const s = at.s;
-  const person = (side: CourtSide) => `person ${talking === side ? "talk" : ""} ${choice === side ? "picked" : ""}`;
+  const person = (side: CourtSide) => `person ${talking === side ? "talk" : ""} ${choice === side ? "picked" : ""} ${winner ? (winner === side ? "win" : "lose") : ""}`;
   const light = choice ? [choice === "A" ? 80 : 310, at.parties + 422] : [SEAT_X[ME], at.jury + 552];
   // The panel under the scene says the same in words and has the same buttons, so the drawing is hidden from readers.
   return (
@@ -97,6 +98,7 @@ export function CourtScene({ at, names, lit, seated, talking, voting, choice, ga
     <g className="parties" transform={`translate(0 ${at.parties})`}>
       <g className={person("A")} onClick={() => onPick("A")}>
         <g className="spot"><path d="M58 -40H88L158 548H2Z" fill="#5fe0ae" opacity=".26" filter="url(#ct-soft)"/><ellipse cx="80" cy="530" rx="96" ry="26" fill="url(#ct-glM)"/></g>
+        <circle className="gold" cx="80" cy="345" r="86" fill="url(#ct-glY)" />
         <g className="fig" transform="translate(80 426)">
           <path d="M-50 0C-50 -24 -40 -33 -14 -40L0 -34 14 -40C40 -33 50 -24 50 0Z" fill="url(#ct-bodyM)" stroke="#5fe0ae" strokeOpacity=".6"/>
           <path d="M-14 -40L-3 -8 14 -40" fill="#0c2320" stroke="#5fe0ae" strokeOpacity=".3"/>
@@ -110,6 +112,7 @@ export function CourtScene({ at, names, lit, seated, talking, voting, choice, ga
       </g>
       <g className={person("B")} onClick={() => onPick("B")}>
         <g className="spot"><path d="M302 -40H332L388 548H232Z" fill="#7cb5ff" opacity=".24" filter="url(#ct-soft)"/><ellipse cx="310" cy="530" rx="96" ry="26" fill="url(#ct-glB)"/></g>
+        <circle className="gold" cx="310" cy="345" r="86" fill="url(#ct-glY)" />
         <g className="fig" transform="translate(310 426)">
           <path d="M-58 0C-58 -30 -46 -39 -15 -48L0 -36 15 -48C46 -39 58 -30 58 0Z" fill="url(#ct-bodyB)" stroke="#7cb5ff" strokeOpacity=".6"/>
           <path d="M-15 -48L-4 0M15 -48L4 0M-15 -48L-24 -30 -14 -24M15 -48L24 -30 14 -24" fill="none" stroke="#7cb5ff" strokeOpacity=".32"/>

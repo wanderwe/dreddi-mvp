@@ -56,5 +56,47 @@ export const isCourtSide = (value: unknown): value is CourtSide => value === "A"
 export const MIN_COUNT_SHOWN = 20;
 export const shownCount = (count: number | null) => (count !== null && count >= MIN_COUNT_SHOWN ? count : null);
 
-// What the page may know while the case is open: never who is ahead.
-export type CourtState = { mine: CourtSide | null; viewers: number | null; voted: number | null };
+// Votes before VOTES_FROM are the owner's own tests; votes from VERDICT_AT on come after the ruling. Neither counts.
+export const VOTES_FROM = "2026-12-23T20:42:00+02:00";
+export const VERDICT_AT = "2026-12-27T20:00:00+02:00";
+export const isAnnounced = (now = Date.now()) => now >= Date.parse(VERDICT_AT);
+
+const WEEKDAYS_UK = ["у неділю", "у понеділок", "у вівторок", "у середу", "у четвер", "у п’ятницю", "у суботу"];
+// «у неділю, 27 грудня, о 20:00», in the reader's own time zone.
+export function verdictWhen(locale: Locale, timeZone?: string) {
+  const at = new Date(VERDICT_AT);
+  const part = (lang: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang, { ...options, timeZone }).format(at);
+  if (locale === "en") {
+    return `on ${part("en-US", { weekday: "long", month: "long", day: "numeric" })}, at ${part("en-US", { hour: "numeric", minute: "2-digit" })}`;
+  }
+  const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(part("en-US", { weekday: "short" }));
+  const time = part("uk-UA", { hour: "2-digit", minute: "2-digit" });
+  return `${WEEKDAYS_UK[weekday]}, ${part("uk-UA", { month: "long", day: "numeric" })}, ${time.startsWith("11") ? "об" : "о"} ${time}`;
+}
+
+export type CourtRuling = {
+  winner: CourtSide;
+  // Dreddi's vote is in the split, as one of the jury.
+  split: Record<CourtSide, number>;
+  dreddi: CourtSide;
+  tie: boolean;
+  why: string;
+  nuance: string;
+};
+
+// The side with more votes wins; when they are even, Dreddi's own vote decides, as the head of the court.
+export function rule(jurors: Record<CourtSide, number>, dreddi: CourtSide): Pick<CourtRuling, "winner" | "split" | "dreddi" | "tie"> {
+  const split = { ...jurors, [dreddi]: jurors[dreddi] + 1 };
+  const tie = split.A === split.B;
+  return { winner: tie ? dreddi : split.A > split.B ? "A" : "B", split, dreddi, tie };
+}
+
+// While the case is open the page never knows who is ahead: the ruling is null until it is announced.
+// late: this browser voted after the announcement, so its vote is not in the split.
+export type CourtState = {
+  mine: CourtSide | null;
+  late: boolean;
+  viewers: number | null;
+  voted: number | null;
+  ruling: CourtRuling | null;
+};

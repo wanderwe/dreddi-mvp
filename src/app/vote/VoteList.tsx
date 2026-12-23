@@ -7,6 +7,7 @@ import { actionRowClass, primaryButtonClass, secondaryButtonClass, useSignedIn }
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { VerdictCard } from "@/app/decide/VerdictCard";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
+import { courtInvite } from "@/lib/court/visited";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { localizePath } from "@/lib/i18n/routing";
 import type { VoteCase, VoteSide } from "@/lib/vote/cases";
@@ -36,6 +37,10 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   const lang = cases[0]?.lang ?? "uk";
   const done = index >= cases.length;
   const item = done ? null : cases[index];
+
+  // After the last dispute: the courtroom, unless this browser has been there.
+  const [invite, setInvite] = useState<ReturnType<typeof courtInvite>>(null);
+  useEffect(() => setInvite(courtInvite(lang === "en" ? "en" : "uk")), [lang]);
 
   const signedIn = useSignedIn();
   // Who came (a network from a reel, direct, signed in), once it is known whether they are signed in.
@@ -182,8 +187,19 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
             <div className="space-y-4 py-4 text-center">
               <Scale className="mx-auto h-10 w-10 text-accent-200" aria-hidden />
               <h2 className="text-2xl font-semibold text-tone-white">{t("vote.allDone")}</h2>
-              <div className="flex justify-center pt-2">
-                <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", "all_done")} className={`${primaryButtonClass} w-full py-3 sm:w-auto`}>
+              {invite && <p className="text-balance text-tone-300">{t(invite === "verdict" ? "vote.courtRuled" : "vote.courtOpen")}</p>}
+              <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+                {invite && (
+                  <LocalizedLink href="/court" onClick={() => track("vote_cta", `to-court-${lang}`)} className={`${primaryButtonClass} w-full py-3 sm:w-auto`}>
+                    {t(invite === "verdict" ? "vote.courtSee" : "vote.courtJoin")}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </LocalizedLink>
+                )}
+                <LocalizedLink
+                  href="/decide/new"
+                  onClick={() => track("vote_cta", "all_done")}
+                  className={`${invite ? secondaryButtonClass : primaryButtonClass} w-full py-3 sm:w-auto`}
+                >
                   <Scale className="h-4 w-4" aria-hidden />
                   {t("vote.cta")}
                 </LocalizedLink>
