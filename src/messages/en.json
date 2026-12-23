@@ -1736,7 +1736,7 @@
     "enter": "Enter the courtroom",
     "judge": "Judge Dreddi",
     "order": "Order in the court. Juror, please take your seat.",
-    "intro": "Hear both sides first. You’ll learn my vote at the end, so it doesn’t sway yours.",
+    "intro": "Listen closely to both sides. You vote first, then I do.",
     "hear": "Hear {name}",
     "toVote": "Vote",
     "yourVote": "Your vote",

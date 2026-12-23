@@ -37,9 +37,9 @@ export const EVENT_NAMES = [
   // vote_seen: a card shown (the dispute id), to tell skipped disputes from voted ones; vote_error: a vote the
   // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» or «form» from our own
   // links, «share» from a shared dispute; vote_cta «share-<dispute>» is the share button.
-  // The courtroom (/court, since 2026-12-23) logs the same events: vote_view «court-<who>» (the page opened),
-  // vote_seen, vote_cast with the case id («lottery»: once per browser on entering the hall; voted),
-  // vote_cta «court-want» (wants a jury for an own dispute), «court-<case>» (then went to the form) and «court-more» (to /vote, whose vote_view ref is then «court»).
+  // The courtroom (/court, since 2026-12-23) logs the same events: vote_view «court-<lang>-<who>» (the page opened),
+  // vote_seen, vote_cast with the case id («lottery» Ukrainian, «lottery-en» English, separate sittings: once per browser on entering the hall; voted),
+  // vote_cta «court-want-<lang>» (wants a jury for an own dispute), «court-<case>» (then went to the form) and «court-more-<lang>» (to /vote, whose vote_view ref is then «court»).
   "vote_seen",
   "vote_error",
   // The day's first page in a browser (since 2026-12-12), any page: ref «<page>-<who>», see visitSource.ts.

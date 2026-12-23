@@ -8,7 +8,7 @@ import { Tooltip } from "@/app/components/ui/Tooltip";
 import { useSignedIn } from "@/app/decide/shared";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
-import { COURT_CASE, type CourtSide, type CourtState } from "@/lib/court/cases";
+import { courtCaseFor, type CourtSide, type CourtState } from "@/lib/court/cases";
 import { CourtScene, type GavelState, type HallLayout } from "./CourtScene";
 import "./court.css";
 
@@ -19,7 +19,6 @@ const PANEL = 188;
 const MIN_HEIGHT = 770;
 const COLOR = { A: "#5fe0ae", B: "#7cb5ff" } as const;
 const SIDES = ["A", "B"] as const;
-const SEEN_KEY = `dreddi_court_seen_${COURT_CASE.id}`;
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type Phase = "door" | "enter" | "intro" | "hear" | "vote" | "sent";
@@ -35,11 +34,12 @@ function fit(width: number, height: number) {
 }
 
 // Viewers are counted from vote_seen, so a browser sends it once, on entering the hall.
-function countViewer() {
+function countViewer(caseId: string) {
+  const key = `dreddi_court_seen_${caseId}`;
   try {
-    if (window.localStorage.getItem(SEEN_KEY)) return;
-    window.localStorage.setItem(SEEN_KEY, "1");
-    track("vote_seen", COURT_CASE.id);
+    if (window.localStorage.getItem(key)) return;
+    window.localStorage.setItem(key, "1");
+    track("vote_seen", caseId);
   } catch {
     // Without storage every visit would count as a new viewer: not counted at all.
   }
@@ -49,7 +49,8 @@ export function CourtHall() {
   const t = useT();
   const locale = useLocale();
   const signedIn = useSignedIn();
-  const text = COURT_CASE[locale === "en" ? "en" : "uk"];
+  const lang = locale === "en" ? "en" : "uk";
+  const text = courtCaseFor(lang);
   const { names, speeches } = text;
 
   const viewRef = useRef<HTMLDivElement | null>(null);
@@ -83,16 +84,16 @@ export function CourtHall() {
   }, []);
 
   useEffect(() => {
-    if (signedIn !== null) track("vote_view", `court-${funnelRef(signedIn)}`.slice(0, 64));
-  }, [signedIn]);
+    if (signedIn !== null) track("vote_view", `court-${lang}-${funnelRef(signedIn)}`.slice(0, 64));
+  }, [signedIn, lang]);
 
   useEffect(() => {
     const visitor = visitorId();
-    void fetch(`/api/court${visitor ? `?visitor=${visitor}` : ""}`)
+    void fetch(`/api/court?lang=${lang}${visitor ? `&visitor=${visitor}` : ""}`)
       .then((res) => (res.ok ? (res.json() as Promise<CourtState>) : null))
       .then((state) => state && setCourt((now) => ({ ...state, mine: now.mine ?? state.mine })))
       .catch(() => undefined);
-  }, []);
+  }, [lang]);
 
   const audio = useRef<AudioContext | null>(null);
   const soundOn = useRef(true);
@@ -129,7 +130,7 @@ export function CourtHall() {
   const enter = async () => {
     if (phase !== "door") return;
     setPhase("enter");
-    countViewer();
+    countViewer(text.id);
     // Someone who has voted comes back to their seat: no call to order, no gavel, just how the case stands.
     const back = court.mine !== null;
     if (back) setSeated(true);
@@ -181,7 +182,7 @@ export function CourtHall() {
       ? await fetch("/api/court", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ side: choice, visitor }),
+          body: JSON.stringify({ lang, side: choice, visitor }),
         }).catch(() => null)
       : null;
     setBusy(false);
@@ -190,7 +191,7 @@ export function CourtHall() {
       setFailed(true);
       return;
     }
-    track("vote_cast", COURT_CASE.id);
+    track("vote_cast", text.id);
     setCourt((await res.json()) as CourtState);
     tone(150, 0.2, 0.4);
     setPhase("sent");
@@ -211,11 +212,11 @@ export function CourtHall() {
     line = t(wanted ? "court.wanted" : "court.counted");
     actions = (
       <>
-        <LocalizedLink href="/vote?from=court" onClick={() => track("vote_cta", "court-more")} className="btn quiet slim">
+        <LocalizedLink href="/vote?from=court" onClick={() => track("vote_cta", `court-more-${lang}`)} className="btn quiet slim">
           {t("court.more")}
         </LocalizedLink>
         {wanted ? (
-          <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", `court-${COURT_CASE.id}`)} className="btn">
+          <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", `court-${text.id}`)} className="btn">
             {t("court.withDreddi")}
           </LocalizedLink>
         ) : (
@@ -223,7 +224,7 @@ export function CourtHall() {
             type="button"
             className="btn"
             onClick={() => {
-              track("vote_cta", "court-want");
+              track("vote_cta", `court-want-${lang}`);
               setWanted(true);
             }}
           >
@@ -327,7 +328,7 @@ export function CourtHall() {
         </div>
         <div className="stage bar-stage" style={stage}>
           <div className="bar">
-            <span>{t("arbitration.caseNumber", { number: COURT_CASE.number })}</span>
+            <span>{t("arbitration.caseNumber", { number: text.number })}</span>
             <span className="bar-buttons">
               <Tooltip label={soundLabel}>
                 <button

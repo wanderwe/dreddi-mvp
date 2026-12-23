@@ -2,24 +2,27 @@ import type { Locale } from "@/lib/i18n/locales";
 
 // The case heard in the courtroom (/court, 2026-12-23): one made-up dispute, the one from the reel. It is not in
 // lib/vote/cases.json on purpose: the /vote deck shows Dreddi's verdict and the split right after a vote, and here
-// both stay closed until the verdict is out in the next reel.
+// both stay closed until the verdict is announced in the courtroom.
 
 export type CourtSide = "A" | "B";
-type CourtText = {
+// Each language is a sitting of its own, with its own number, viewers, votes and, later, verdict: jurors decide on
+// the text they read, and the two audiences come from different videos.
+export type CourtCase = {
+  id: string;
+  // Looks like a real case number (lib/ai/caseNumber.ts) but can never be one: those are the start of a UUID, so
+  // they have no letters past F. The reel shows the same number.
+  number: string;
   question: string;
   names: Record<CourtSide, string>;
   // Whom the button «Слухати …» offers to hear (Ukrainian needs another case of the name).
   hear: Record<CourtSide, string>;
   speeches: { side: CourtSide; text: string }[];
 };
-export type CourtCase = { id: string; number: string } & Record<Locale, CourtText>;
 
-export const COURT_CASE: CourtCase = {
-  id: "lottery",
-  // Looks like a real case number (lib/ai/caseNumber.ts) but can never be one: those are the start of a UUID, so
-  // they have no letters past F. The reel shows the same number.
-  number: "7K2M9D",
+export const COURT_CASES: Record<Locale, CourtCase> = {
   uk: {
+    id: "lottery",
+    number: "7K2M9D",
     question: "Сашко купив лотерейний квиток на гроші Олі й виграв 100 000 гривень. Чий виграш?",
     names: { A: "Оля", B: "Сашко" },
     hear: { A: "Олю", B: "Сашка" },
@@ -31,6 +34,8 @@ export const COURT_CASE: CourtCase = {
     ],
   },
   en: {
+    id: "lottery-en",
+    number: "4T8N2C",
     question: "Jake bought a lottery ticket with Emma’s money and won $10,000. Who gets the prize?",
     names: { A: "Emma", B: "Jake" },
     hear: { A: "Emma", B: "Jake" },
@@ -42,6 +47,8 @@ export const COURT_CASE: CourtCase = {
     ],
   },
 };
+
+export const courtCaseFor = (lang: string | null | undefined) => COURT_CASES[lang === "en" ? "en" : "uk"];
 
 export const isCourtSide = (value: unknown): value is CourtSide => value === "A" || value === "B";
 
