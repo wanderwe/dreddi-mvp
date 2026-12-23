@@ -3,6 +3,7 @@
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { userError } from "@/lib/userError";
 import { DecideEntry } from "@/app/decide/DecideEntry";
+import { CourtBanner } from "@/app/court/CourtBanner";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { StatusPill, StatusPillTone } from "@/app/components/ui/StatusPill";
@@ -838,11 +839,13 @@ export default function Home() {
         </div>
       ) : null}
 
-      {/* On a wide screen the hero leaves room for the header above and the social links below (about 9rem),
+      <CourtBanner />
+
+      {/* On a wide screen the hero leaves room for the header and the courtroom banner above and the social links below (about 13rem),
           so both gaps shrink alike and the links still fit on the first screen. On a wide screen everyone
           gets this layout. On a phone a signed-in person gets the compact one below instead: they already
           know what Dreddi is, and their own promises should be on the first screen. */}
-      <div className={`relative mx-auto min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-16 sm:px-6 md:min-h-[calc(100svh-9rem)] md:gap-16 md:flex-row md:items-center md:py-8 ${guestMobileCls}`}>
+      <div className={`relative mx-auto min-h-screen w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-10 sm:px-6 md:min-h-[calc(100svh-13rem)] md:gap-16 md:flex-row md:items-center md:py-8 ${guestMobileCls}`}>
         <div className="flex flex-1 flex-col gap-4 md:gap-7">
           <div className="order-1 space-y-3 sm:space-y-4">
             {/* The header already shows the logo, so here the tagline itself is the headline. */}

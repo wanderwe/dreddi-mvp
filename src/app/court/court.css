@@ -1,0 +1,61 @@
+/* The courtroom (/court): always dark, whatever the site's theme. Everything is scoped to .court. */
+.court { --bg: #04070b; --panel: #0a0f17; --text: #e6ecf5; --muted: #94a3b8; --mint: #5fe0ae; --btn: #55d39a; position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--bg); color: var(--text); color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+.court button, .court a { cursor: pointer; }
+.court button:focus-visible, .court a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.court .view { position: absolute; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.court .stage { position: absolute; left: 50%; top: 0; width: 390px; transform-origin: 0 0; }
+.court .stage.bar-stage { height: 0; z-index: 6; }
+.court .scene { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+.court .question { position: absolute; inset: 44px 20px auto; margin: 0; font-size: 16px; line-height: 1.28; font-weight: 600; text-align: center; text-wrap: balance; }
+
+.court .bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 10px 0 20px; font-size: 13px; color: var(--muted); }
+.court .bar-buttons { display: flex; }
+.court .icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #c3cede; }
+.court .icon:hover { color: #fff; }
+
+.court .panel { position: absolute; left: -60px; right: -60px; bottom: 0; height: 188px; display: flex; flex-direction: column; padding: 14px 80px 16px; background: var(--panel); border-top: 1px solid #ffffff1f; }
+.court .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.court .tag { font-weight: 600; font-size: 14px; }
+.court .counts { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.court .again { margin: -10px -8px; padding: 10px 8px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.court .line { flex: 1; min-height: 0; margin: 0 0 10px; overflow-y: auto; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.court .actions { display: flex; gap: 8px; }
+.court .btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid transparent; border-radius: 14px; padding: 0 12px; background: var(--btn); color: #04140d; font-weight: 600; font-size: 16px; text-align: center; white-space: nowrap; }
+.court .btn:hover { filter: brightness(1.08); }
+.court .btn:disabled { opacity: .5; cursor: default; }
+.court .btn.quiet { background: transparent; border-color: #ffffff2b; color: var(--text); }
+.court .btn.slim { flex: 0 1 auto; }
+.court .btn.pick { padding: 0 6px; }
+.court .btn.pick.on { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.court .actions.end { gap: 6px; } .court .actions.end .btn { font-size: 14px; padding: 0 9px; }
+@media (min-width: 600px) { .court .panel { left: 0; right: 0; bottom: 12px; height: 176px; padding: 14px 20px 16px; border: 1px solid #ffffff1f; border-radius: 22px; } }
+
+/* doors: only a slit of light between them */
+.court .doors { position: absolute; inset: 0; perspective: 1100px; z-index: 5; overflow: hidden; }
+.court .leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(var(--to), #05080c 0 55%, #0b191d 92%, #153a3a); transition: transform 1.7s cubic-bezier(.6,0,.15,1); backface-visibility: hidden; }
+.court .leaf::before { content: ""; position: absolute; inset: 7% 12% 7%; border: 1px solid #7fe9c61c; box-shadow: inset 0 0 0 9px #05090d66, inset 0 0 0 10px #7fe9c612; }
+.court .leaf::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: #a9f3d8; box-shadow: 0 0 26px 5px #46d9a4a6; }
+.court .leaf.l { --to: to right; left: 0; transform-origin: 0 50%; } .court .leaf.l::after { right: 0; }
+.court .leaf.r { --to: to left; right: 0; transform-origin: 100% 50%; } .court .leaf.r::after { left: 0; }
+.court .doors.open { pointer-events: none; } .court .doors.open .l { transform: rotateY(-100deg); } .court .doors.open .r { transform: rotateY(100deg); }
+.court .summons { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(330px, calc(100% - 40px)); translate: -50% -50%; padding: 28px 24px 22px; text-align: center; border-radius: 22px; background: #080d14; border: 1px solid #ffffff24; box-shadow: 0 0 70px #46d9a433; transition: opacity .35s, transform .35s; }
+.court .doors.open .summons { opacity: 0; transform: scale(.96); }
+.court .summons h2 { margin: 14px 0 8px; font-size: 25px; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.court .summons p { margin: 0 0 20px; font-size: 16px; line-height: 1.45; color: #a9b8cc; text-wrap: pretty; }
+.court .summons .btn { width: 100%; }
+
+/* light */
+.court .main { opacity: 0; transition: opacity .25s; } .court .lit .main { opacity: 1; }
+.court .judge, .court .parties { filter: brightness(.25); transition: filter .6s; } .court .lit .judge, .court .lit .parties { filter: none; }
+.court .spot { opacity: .3; transition: opacity .5s; } .court .fig { transition: opacity .5s; }
+.court .hearing .person:not(.talk) .fig { opacity: .45; } .court .hearing .person:not(.talk) .spot { opacity: .08; }
+.court .person.talk .spot, .court .person.picked .spot { opacity: 1; }
+.court .head { transform-box: fill-box; transform-origin: 50% 100%; } .court .person.talk .head { animation: court-talk .5s ease-in-out infinite alternate; }
+.court .target { opacity: 0; transition: opacity .3s; } .court .voting .target { opacity: 1; } .court .voting .person { cursor: pointer; }
+.court .juror { transition: transform .7s cubic-bezier(.2,.9,.3,1), opacity .5s; } .court .juror.away { transform: translateY(100px); opacity: 0; }
+.court .token { pointer-events: none; transition: transform .55s cubic-bezier(.4,.1,.2,1); } .court .token .halo { animation: court-pulse 1.1s ease-in-out infinite alternate; }
+.court .gavel { transform-origin: 292px 293px; transition: transform .34s ease-out; } .court .gavel.up { transform: rotate(32deg); } .court .gavel.hit { transform: rotate(-4deg); transition-duration: .07s; }
+.court .flash { opacity: 0; transition: opacity .4s; } .court .flash:has(~ .gavel.hit) { opacity: .9; }
+@keyframes court-talk { to { transform: translateY(-1.6px) rotate(1deg); } }
+@keyframes court-pulse { from { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .court *, .court *::before, .court *::after { animation: none !important; transition-duration: .01s !important; } }

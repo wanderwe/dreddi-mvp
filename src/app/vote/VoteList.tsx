@@ -41,9 +41,9 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
   // Who came (a network from a reel, direct, signed in), once it is known whether they are signed in.
   useEffect(() => {
     if (signedIn === null) return;
-    // From our own link on the home page or the dispute form («?from=home», «?from=form») or a shared dispute («?from=share»), else who came: a network from a reel, direct, signed in.
+    // From our own link on the home page, in the courtroom or the dispute form («?from=home», «?from=court», «?from=form») or a shared dispute («?from=share»), else who came: a network from a reel, direct, signed in.
     const from = new URLSearchParams(window.location.search).get("from");
-    track("vote_view", from === "home" || from === "form" || from === "share" ? from : funnelRef(signedIn));
+    track("vote_view", from === "home" || from === "court" || from === "form" || from === "share" ? from : funnelRef(signedIn));
   }, [signedIn]);
 
   // Each card shown, once the deck knows where to start: votes against views tell which disputes are skipped.
