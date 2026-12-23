@@ -157,6 +157,8 @@ export function CourtHall() {
       setGavel("");
       await pause(140);
     }
+    // Eyes are on the gavel while it strikes: time to read the call to order.
+    await pause(1000);
     setPhase("intro");
   };
 
