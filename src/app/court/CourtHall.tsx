@@ -168,6 +168,12 @@ export function CourtHall() {
     tone(speeches[index].side === "A" ? 300 : 200, 0.1, 0.12, "sine");
   };
 
+  const toVote = () => {
+    setPhase("vote");
+    // Tells people who left during the speeches from those who heard both sides and did not vote.
+    track("vote_seen", `court-ballot-${lang}`);
+  };
+
   const pick = (side: CourtSide) => {
     if (phase !== "vote" || busy) return;
     setFailed(false);
@@ -247,7 +253,7 @@ export function CourtHall() {
     color = COLOR[speech.side];
     line = speech.text;
     actions = (
-      <button type="button" className="btn" onClick={() => (last ? setPhase("vote") : hear(step + 1))}>
+      <button type="button" className="btn" onClick={() => (last ? toVote() : hear(step + 1))}>
         {last ? t("court.toVote") : t("court.hear", { name: text.hear[speeches[step + 1].side] })}
       </button>
     );
