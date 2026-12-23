@@ -12,8 +12,8 @@ import { COURT_CASE, type CourtSide, type CourtState } from "@/lib/court/cases";
 import { CourtScene, type GavelState, type HallLayout } from "./CourtScene";
 import "./court.css";
 
-// The courtroom for one case: the doors, both sides' speeches one by one, then a vote. The verdict is not here:
-// it comes out in the next reel, and until then the page says only that the vote is counted.
+// The courtroom for one case: the doors, both sides' speeches one by one, then a vote. The verdict is not
+// built yet: the page promises it here once enough votes are in, so it must be added before the case is closed.
 
 const PANEL = 188;
 const MIN_HEIGHT = 770;
@@ -130,10 +130,17 @@ export function CourtHall() {
     if (phase !== "door") return;
     setPhase("enter");
     countViewer();
+    // Someone who has voted comes back to their seat: no call to order, no gavel, just how the case stands.
+    const back = court.mine !== null;
+    if (back) setSeated(true);
     tone(48, 1.4, 0.5, "sine");
     await pause(1500);
     setDoors(false);
     setLit(true);
+    if (back) {
+      setPhase("intro");
+      return;
+    }
     tone(90, 0.3, 0.6);
     await pause(700);
     setSeated(true);
@@ -190,7 +197,7 @@ export function CourtHall() {
   };
 
   // Someone who voted before finds the hall open and the vote counted, not a second ballot.
-  const sent = phase === "sent" || (phase === "intro" && court.mine !== null);
+  const sent = phase === "sent" || ((phase === "enter" || phase === "intro") && court.mine !== null);
   const speech = phase === "hear" ? speeches[step] : null;
   const last = step === speeches.length - 1;
 
@@ -274,6 +281,8 @@ export function CourtHall() {
   ].filter(Boolean);
   const stage = { transform: `scale(${size.k}) translateX(-50%)` };
   const soundLabel = t(sound ? "court.soundOff" : "court.soundOn");
+  // Before the doors open there is no hall to leave yet.
+  const leaveLabel = t(phase === "door" ? "court.home" : "court.leave");
   const SoundIcon = sound ? Volume2 : VolumeX;
 
   return (
@@ -333,8 +342,8 @@ export function CourtHall() {
                   <SoundIcon className="h-5 w-5" aria-hidden />
                 </button>
               </Tooltip>
-              <Tooltip label={t("court.leave")}>
-                <LocalizedLink href="/" className="icon" aria-label={t("court.leave")}>
+              <Tooltip label={leaveLabel}>
+                <LocalizedLink href="/" className="icon" aria-label={leaveLabel}>
                   <X className="h-5 w-5" aria-hidden />
                 </LocalizedLink>
               </Tooltip>
