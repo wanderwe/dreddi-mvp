@@ -66,6 +66,7 @@ export function CourtHall() {
   const [choice, setChoice] = useState<CourtSide | null>(null);
   const [busy, setBusy] = useState(false);
   const [wanted, setWanted] = useState(false);
+  const [transcript, setTranscript] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sound, setSound] = useState(true);
   const [court, setCourt] = useState<CourtState>({ mine: null, late: false, viewers: null, voted: null, ruling: null });
@@ -103,6 +104,13 @@ export function CourtHall() {
     const timer = setTimeout(load, left + 2000);
     return () => clearTimeout(timer);
   }, [lang]);
+
+  useEffect(() => {
+    if (!transcript) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setTranscript(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [transcript]);
 
   const audio = useRef<AudioContext | null>(null);
   const soundOn = useRef(true);
@@ -337,9 +345,16 @@ export function CourtHall() {
   }
 
   const counts = [
-    court.viewers !== null && t("court.viewers", { n: court.viewers }),
+    // After the vote the transcript link takes the room of the viewers.
+    !sent && court.viewers !== null && t("court.viewers", { n: court.viewers }),
     court.voted !== null && t("court.voted", { n: court.voted }),
   ].filter(Boolean);
+  // Not before the vote: there people hear the sides one by one, and «Послухати ще раз» plays them again.
+  const transcriptLink = (
+    <button type="button" className="again" onClick={() => setTranscript(true)}>
+      {t("court.transcript")}
+    </button>
+  );
   const stage = { transform: `scale(${size.k}) translateX(-50%)` };
   const soundLabel = t(sound ? "court.soundOff" : "court.soundOn");
   // Before the doors open there is no hall to leave yet.
@@ -378,6 +393,7 @@ export function CourtHall() {
                   ) : (
                     counts.length > 0 && <span className="counts">{counts.join(" · ")}</span>
                   )}
+                  {sent && transcriptLink}
                 </div>
                 <p className="line" aria-live="polite">
                   {line}
@@ -416,7 +432,10 @@ export function CourtHall() {
       {phase === "ruling" && ruling && (
         <div className="ruling">
           <article className="paper">
-            <p className="paper-head">{t("court.ruling")}</p>
+            <div className="paper-head">
+              <span>{t("court.ruling")}</span>
+              {transcriptLink}
+            </div>
             <p className="paper-question">{text.question}</p>
             <h2>{t("court.closer", { name: names[ruling.winner] })}</h2>
             <div className="tally" aria-hidden>
@@ -444,6 +463,27 @@ export function CourtHall() {
             </div>
             {wanted && <p className="wanted">{t("court.wanted")}</p>}
             <div className="actions end">{actions}</div>
+          </article>
+        </div>
+      )}
+      {transcript && (
+        <div className="ruling over" role="dialog" aria-modal="true" aria-label={t("court.transcript")} onClick={() => setTranscript(false)}>
+          <article className="paper plain" onClick={(event) => event.stopPropagation()}>
+            <p className="paper-head">{t("court.transcript")}</p>
+            <p className="paper-question">{text.question}</p>
+            <dl>
+              {speeches.map((item, i) => (
+                <div key={i}>
+                  <dt style={{ color: COLOR[item.side] }}>{names[item.side]}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="actions">
+              <button type="button" className="btn quiet" autoFocus onClick={() => setTranscript(false)}>
+                {t("court.close")}
+              </button>
+            </div>
           </article>
         </div>
       )}
