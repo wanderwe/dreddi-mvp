@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX, X } from "lucide-react";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { Tooltip } from "@/app/components/ui/Tooltip";
@@ -21,7 +21,7 @@ const COLOR = { A: "#5fe0ae", B: "#7cb5ff" } as const;
 const SIDES = ["A", "B"] as const;
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-type Phase = "door" | "enter" | "intro" | "hear" | "vote" | "sent" | "strike" | "ruling";
+type Phase = "door" | "enter" | "order" | "intro" | "hear" | "vote" | "sent" | "strike" | "ruling";
 
 // The time of the announcement passes while the page is open: it asks again then. Longer waits do not fit a timer.
 const MAX_WAIT = 24 * 60 * 60 * 1000;
@@ -69,6 +69,7 @@ export function CourtHall() {
   const [seated, setSeated] = useState(false);
   const [gavel, setGavel] = useState<GavelState>("");
   const [step, setStep] = useState(0);
+  const [reached, setReached] = useState(-1);
   const [choice, setChoice] = useState<CourtSide | null>(null);
   const [busy, setBusy] = useState(false);
   const [wanted, setWanted] = useState(false);
@@ -191,26 +192,54 @@ export function CourtHall() {
       return;
     }
     tone(90, 0.3, 0.6);
-    await pause(700);
-    setSeated(true);
-    await pause(700);
-    await strike(2);
-    // Eyes are on the gavel while it strikes: time to read the call to order.
     await pause(1000);
+    await strike(2);
+    // The call to order stays until the juror takes the seat: people read the case above first, each at their own pace.
+    setPhase("order");
+  };
+
+  const sit = async () => {
+    setPhase("enter");
+    setSeated(true);
+    tone(120, 0.2, 0.3);
+    await pause(700);
     setPhase("intro");
   };
 
   const hear = (index: number) => {
     setStep(index);
+    setReached((now) => Math.max(now, index));
     setPhase("hear");
     tone(speeches[index].side === "A" ? 300 : 200, 0.1, 0.12, "sine");
   };
 
   const toVote = () => {
+    setReached(speeches.length);
     setPhase("vote");
     // Tells people who left during the speeches from those who heard both sides and did not vote.
     track("vote_seen", `court-ballot-${lang}`);
   };
+
+  // Back to what was said before, and forward again but only as far as already heard: -1 is Dreddi's opening words,
+  // then the speeches, then the vote.
+  const place = phase === "intro" ? -1 : phase === "hear" ? step : phase === "vote" ? speeches.length : null;
+  const turn = (by: 1 | -1) => {
+    if (place === null || busy || transcript || court.mine) return;
+    const next = place + by;
+    if (next < -1 || next > reached) return;
+    if (next === -1) setPhase("intro");
+    else if (next === speeches.length) setPhase("vote");
+    else hear(next);
+  };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") turn(-1);
+      if (event.key === "ArrowRight") turn(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  const touch = useRef<{ x: number; y: number } | null>(null);
 
   const pick = (side: CourtSide) => {
     if (phase !== "vote" || busy) return;
@@ -299,6 +328,12 @@ export function CourtHall() {
         </button>
       );
     }
+  } else if (phase === "order") {
+    actions = (
+      <button type="button" className="btn" onClick={() => void sit()}>
+        {t("court.sit")}
+      </button>
+    );
   } else if (phase === "intro") {
     line = t(ruling ? "court.ruled" : "court.intro");
     actions = (
@@ -368,7 +403,23 @@ export function CourtHall() {
 
   return (
     <main className="court">
-      <div ref={viewRef} className="view">
+      <div
+        ref={viewRef}
+        className="view"
+        onTouchStart={(event) => {
+          const { clientX: x, clientY: y } = event.touches[0];
+          // From the very edge the phone itself goes back a page.
+          touch.current = event.touches.length === 1 && x > 24 && x < window.innerWidth - 24 ? { x, y } : null;
+        }}
+        onTouchEnd={(event) => {
+          const from = touch.current;
+          touch.current = null;
+          if (!from) return;
+          const dx = event.changedTouches[0].clientX - from.x;
+          const dy = event.changedTouches[0].clientY - from.y;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx > 0 ? -1 : 1);
+        }}
+      >
         <div className="stage" style={{ ...stage, height: size.h }}>
           <CourtScene
             at={size.at}
@@ -389,6 +440,13 @@ export function CourtHall() {
               <section className="panel">
                 <div className="panel-top">
                   <span className="tag" style={{ color }}>
+                    {(phase === "hear" || phase === "vote") && (
+                      <Tooltip label={t("court.back")} placement="top">
+                        <button type="button" className="back" aria-label={t("court.back")} onClick={() => turn(-1)}>
+                          <ArrowLeft className="h-4 w-4" aria-hidden />
+                        </button>
+                      </Tooltip>
+                    )}
                     {tag}
                   </span>
                   {phase === "vote" ? (
