@@ -74,5 +74,8 @@
 .court .wanted { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
 @keyframes court-in { from { opacity: 0; } }
 .court .ruling.over { z-index: 7; background: #04070be0; }
-.court .paper.plain { background: var(--panel); border-color: #ffffff24; } .court .paper.plain .paper-head { color: var(--text); font-size: 14px; font-weight: 600; border-color: #ffffff1f; }
-.court .paper dl { display: grid; gap: 14px; margin: 16px 0 20px; } .court .paper dt { font-size: 14px; font-weight: 600; } .court .paper dd { margin: 3px 0 0; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+/* the transcript reads like a chat: the first side on the left, the second on the right, each in its own color */
+.court .paper.plain { padding: 18px; background: #0c131c; border-color: #ffffff26; } .court .paper.plain h2 { margin: 0 0 3px; font-size: 20px; } .court .paper.plain .paper-question { margin: 0; }
+.court .paper dl { display: grid; gap: 9px; margin: 15px 0 17px; } .court .paper dl div { max-width: 86%; justify-self: start; padding: 10px 13px; border-radius: 16px 16px 16px 5px; background: color-mix(in srgb, var(--c) 13%, transparent); }
+.court .paper dl .B { justify-self: end; border-radius: 16px 16px 5px 16px; }
+.court .paper dt { margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--c); } .court .paper dd { margin: 0; font-size: 15px; line-height: 1.42; text-wrap: pretty; }

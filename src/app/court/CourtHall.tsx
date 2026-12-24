@@ -9,7 +9,6 @@ import { useSignedIn } from "@/app/decide/shared";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
 import { VERDICT_AT, courtCaseFor, verdictWhen, type CourtSide, type CourtState } from "@/lib/court/cases";
-import { markCourt } from "@/lib/court/visited";
 import { CourtScene, type GavelState, type HallLayout } from "./CourtScene";
 import "./court.css";
 
@@ -44,7 +43,14 @@ function fit(width: number, height: number) {
 
 // Viewers are counted from vote_seen, so a browser sends it once, on entering the hall.
 function countViewer(caseId: string) {
-  if (markCourt(caseId, "seen")) track("vote_seen", caseId);
+  const key = `dreddi_court_seen_${caseId}`;
+  try {
+    if (window.localStorage.getItem(key)) return;
+    window.localStorage.setItem(key, "1");
+    track("vote_seen", caseId);
+  } catch {
+    // Without storage every visit would count as a new viewer: not counted at all.
+  }
 }
 
 export function CourtHall() {
@@ -162,7 +168,6 @@ export function CourtHall() {
   const announce = async () => {
     setPhase("strike");
     track("vote_seen", `court-verdict-${lang}`);
-    markCourt(text.id, "ruled");
     await pause(500);
     await strike(3);
     await pause(1600);
@@ -469,12 +474,12 @@ export function CourtHall() {
       {transcript && (
         <div className="ruling over" role="dialog" aria-modal="true" aria-label={t("court.transcript")} onClick={() => setTranscript(false)}>
           <article className="paper plain" onClick={(event) => event.stopPropagation()}>
-            <p className="paper-head">{t("court.transcript")}</p>
+            <h2>{t("court.transcript")}</h2>
             <p className="paper-question">{text.question}</p>
             <dl>
               {speeches.map((item, i) => (
-                <div key={i}>
-                  <dt style={{ color: COLOR[item.side] }}>{names[item.side]}</dt>
+                <div key={i} className={item.side} style={{ "--c": COLOR[item.side] } as CSSProperties}>
+                  <dt>{names[item.side]}</dt>
                   <dd>{item.text}</dd>
                 </div>
               ))}
