@@ -25,21 +25,16 @@ export async function LegalDocumentPage({
   const { document, error } = await getLegalDocument(type, locale);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
-      <div className="absolute inset-0 hero-grid" aria-hidden />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,var(--page-wash-1),transparent_30%),radial-gradient(circle_at_70%_10%,var(--page-wash-2),transparent_28%),radial-gradient(circle_at_60%_70%,var(--page-wash-3),transparent_45%)]"
-        aria-hidden
-      />
+    <div className="relative min-h-screen overflow-hidden bg-[var(--surface-page)] text-tone-100">
 
       <main className="relative mx-auto flex w-full max-w-4xl flex-col gap-6 px-6 py-12">
-        <div className="rounded-3xl border border-tone-white/10 bg-tone-black/40 p-8 shadow-2xl shadow-tone-black/40 backdrop-blur">
+        <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-8">
           {document ? (
             <>
-              <p className="text-xs uppercase tracking-[0.3em] text-accent-200">
+              <p className="text-sm font-medium text-accent-200">
                 {t("legal.sectionEyebrow")}
               </p>
-              <h1 className="mt-3 text-3xl font-semibold text-tone-white sm:text-4xl">
+              <h1 className="mt-3 text-3xl font-semibold text-tone-white">
                 {document.title}
               </h1>
               <p className="mt-2 text-sm text-tone-400">
@@ -51,7 +46,7 @@ export async function LegalDocumentPage({
             </>
           ) : (
             <>
-              <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">
+              <h1 className="text-3xl font-semibold text-tone-white">
                 {t("legal.unavailableTitle")}
               </h1>
               <p className="mt-4 text-sm text-tone-300">

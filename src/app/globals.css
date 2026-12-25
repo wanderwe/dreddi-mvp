@@ -128,23 +128,17 @@
   --azure-950: var(--color-blue-950);
 
   /* Static page wash (StaticPageLayout, LegalDocumentPage). */
-  --page-wash-via: #0a101a;
-  --page-wash-to: #05070b;
-  --page-wash-1: rgba(82, 193, 106, 0.2);
-  --page-wash-2: rgba(73, 123, 255, 0.12);
-  --page-wash-3: rgba(34, 55, 93, 0.22);
 
   --elevated-shadow: rgba(15, 23, 42, 0.45);
   --banner-shadow: rgba(5, 15, 20, 0.35);
 
   /* Popovers and deep page backgrounds that used hardcoded hex. */
   --surface-popover: #0b0f1a;
-  --surface-deep: #070a12;
 
-  /* Login / auth callback wash. */
-  --auth-wash-1: rgba(82, 193, 106, 0.22);
-  --auth-wash-2: rgba(73, 123, 255, 0.12);
-  --auth-wash-3: rgba(34, 55, 93, 0.18);
+  /* Work pages: a flat page and the cards on it. */
+  --plus-ink: var(--color-violet-100);
+  --surface-page: #0b0f1a;
+  --surface-card: rgba(255, 255, 255, 0.05);
 
   /* Public profile graph (PublicProfileGraph.tsx), colours as "r,g,b" triples. */
   --graph-bg: #111318;
@@ -299,23 +293,16 @@
   --azure-950: var(--color-blue-950);
 
 
-  --page-wash-via: #f3f6fa;
-  --page-wash-to: #eef2f7;
-  --page-wash-1: rgba(52, 211, 153, 0.12);
-  --page-wash-2: rgba(75, 147, 255, 0.08);
-  --page-wash-3: rgba(148, 163, 184, 0.12);
-
   --elevated-shadow: rgba(15, 23, 42, 0.1);
   --banner-shadow: rgba(15, 23, 42, 0.08);
 
   --network-rgb: 13, 148, 136;
 
   --surface-popover: #ffffff;
-  --surface-deep: #f6f8fb;
 
-  --auth-wash-1: rgba(52, 211, 153, 0.12);
-  --auth-wash-2: rgba(75, 147, 255, 0.08);
-  --auth-wash-3: rgba(148, 163, 184, 0.12);
+  --plus-ink: var(--color-violet-700);
+  --surface-page: #f6f8fb;
+  --surface-card: #ffffff;
 
   --graph-bg: #ffffff;
   --graph-teal: 13, 148, 136;

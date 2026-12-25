@@ -266,7 +266,7 @@ export default function QuickDisputePage() {
     <PageShell>
       <StepsBar current={STEP[view.status]} />
       <div className="space-y-1">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent-200">
+        <p className="flex items-center gap-1.5 text-sm font-medium text-accent-200">
           <Scale className="h-3.5 w-3.5" aria-hidden />
           {t("decide.title")}
         </p>
@@ -458,7 +458,7 @@ export default function QuickDisputePage() {
 
           {view.replyOpen && me && !me.rebuttalDone && !reviewing && (
             <form
-              className="space-y-3 rounded-2xl border-2 border-emerald-400/50 bg-emerald-400/[0.07] p-4 shadow-lg shadow-accent-500/10"
+              className="space-y-3 rounded-2xl border-2 border-emerald-400/50 bg-emerald-400/[0.07] p-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 // An empty reply sends nothing: it points to the field instead.
@@ -578,7 +578,7 @@ export default function QuickDisputePage() {
                   setConfirmCancel(false);
                   void act({ action: "cancel" });
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold text-tone-white shadow-lg shadow-danger-500/25 transition hover:bg-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold text-tone-white transition hover:bg-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {t("decide.cancelConfirm.confirm")}
               </button>

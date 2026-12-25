@@ -156,29 +156,27 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
-      <div className="absolute inset-0 hero-grid" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,var(--auth-wash-1),transparent_30%),radial-gradient(circle_at_70%_10%,var(--auth-wash-2),transparent_28%),radial-gradient(circle_at_55%_65%,var(--auth-wash-3),transparent_40%)]" />
+    <main className="relative min-h-screen bg-[var(--surface-page)] text-tone-100">
 
       <div className="relative flex min-h-screen items-center justify-center px-4 py-10">
-        <div className="w-full max-w-lg rounded-3xl border border-tone-white/10 bg-tone-black/40 p-6 shadow-2xl sm:p-8 shadow-tone-black/40 backdrop-blur">
+        <div className="w-full max-w-lg rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
               {/* The name of the screen, the same size as the «EMAIL» label below. */}
-              <p className="text-xs uppercase tracking-[0.2em] text-accent-200">{t("auth.login.eyebrow")}</p>
+              <p className="text-sm font-medium text-tone-200">{t("auth.login.eyebrow")}</p>
               {/* The brand as on the homepage hero: «Dreddi» in the accent colour, «knows» white. */}
               {/* Smaller on a phone so it stays on one line beside the logo, as on desktop. */}
-              <h1 className="whitespace-nowrap text-3xl font-semibold text-tone-white sm:text-4xl">
+              <h1 className="whitespace-nowrap text-3xl font-semibold text-tone-white">
                 <span className="text-accent-300">Dreddi</span> knows
               </h1>
             </div>
             {/* On the narrowest screens the title takes the whole row; the header already shows the logo. */}
-            <DreddiLogoMark className="h-12 w-12 shrink-0 max-[359px]:hidden drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
+            <DreddiLogoMark className="h-12 w-12 shrink-0 max-[359px]:hidden" />
           </div>
 
           <div className="mt-6 space-y-4">
             <label className="block space-y-2 text-sm text-tone-200">
-              <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+              <span className="block text-sm font-medium text-tone-200">
                 {t("auth.login.emailLabel")}
               </span>
               <input
@@ -205,7 +203,7 @@ export default function LoginPage() {
             <button
               onClick={sendMagicLink}
               disabled={busy || !emailLooksValid || oauthBusy !== null || resendIn > 0}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:bg-emerald-300 hover:shadow-accent-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? t("auth.login.sending") : t("auth.login.sendLink")}
             </button>
@@ -215,7 +213,7 @@ export default function LoginPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-xl border border-accent-400/50 bg-emerald-500/15 p-4 text-sm text-accent-100 shadow-lg shadow-accent-500/10"
+                className="rounded-xl border border-accent-400/50 bg-emerald-500/15 p-4 text-sm text-accent-100"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/80 text-xs font-semibold text-slate-950">
@@ -307,7 +305,7 @@ export default function LoginPage() {
               <span>{t("auth.login.secure")}</span>
             </div>
 
-            <div className="flex items-center gap-3 pt-2 text-xs uppercase tracking-[0.2em] text-tone-400">
+            <div className="flex items-center gap-3 pt-2 text-xs text-tone-400">
               <span className="h-px flex-1 bg-tone-white/10" />
               <span>{t("auth.login.or")}</span>
               <span className="h-px flex-1 bg-tone-white/10" />

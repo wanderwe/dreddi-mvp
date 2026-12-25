@@ -183,7 +183,7 @@ export default function PublicProfilesDirectoryPage() {
           <LocalizedLink
             key={profile.handle}
             href={`/u/${encodeURIComponent(profile.handle)}?from=profiles`}
-            className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-tone-white/10 bg-tone-white/5 p-3.5 transition hover:border-accent-300/40 hover:bg-emerald-500/5"
+            className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-3.5 transition hover:border-accent-300/40 hover:bg-emerald-500/5"
           >
             <div className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tone-white/10 ${planRingClass(badges[profile.handle])}`}>
               {profile.avatar_url ? (
@@ -242,7 +242,7 @@ export default function PublicProfilesDirectoryPage() {
   const showLoadMoreButton = hasMore;
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[var(--surface-popover)] text-tone-white">
+    <main className="min-h-screen overflow-x-hidden bg-[var(--surface-page)] text-tone-white">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
@@ -263,7 +263,7 @@ export default function PublicProfilesDirectoryPage() {
                 setSearchTerm(event.target.value);
               }}
               placeholder={t("publicDirectory.searchPlaceholder")}
-              className="public-profile-search w-full rounded-2xl border border-tone-white/10 bg-tone-white/5 px-4 py-3 pr-12 text-sm text-tone-white placeholder:text-tone-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-popover)]"
+              className="public-profile-search w-full rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] px-4 py-3 pr-12 text-sm text-tone-white placeholder:text-tone-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-popover)]"
             />
             {searchTerm ? (
               <button
@@ -283,15 +283,15 @@ export default function PublicProfilesDirectoryPage() {
         </div>
 
         {loading ? (
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-10 text-center text-sm text-tone-white/70">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-10 text-center text-sm text-tone-white/70">
             {t("publicDirectory.loading")}
           </div>
         ) : error ? (
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-10 text-center text-sm text-tone-white/70">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-10 text-center text-sm text-tone-white/70">
             {error}
           </div>
         ) : profiles.length === 0 ? (
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-10 text-center text-sm text-tone-white/70">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-10 text-center text-sm text-tone-white/70">
             {debouncedSearch ? t("publicDirectory.emptySearch") : t("publicDirectory.empty")}
           </div>
         ) : (

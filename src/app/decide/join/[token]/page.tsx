@@ -175,7 +175,7 @@ export default function JoinQuickDisputePage() {
     <PageShell>
       <StepsBar current={1} />
       <div className="space-y-2">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent-200">
+        <p className="flex items-center gap-1.5 text-sm font-medium text-accent-200">
           <Scale className="h-3.5 w-3.5" aria-hidden />
           {t("decide.join.title", { nickname: preview.nicknameA })}
         </p>

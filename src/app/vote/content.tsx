@@ -38,7 +38,7 @@ export function VotePageContent({ locale, caseId }: { locale: Locale; caseId?: s
   return (
     <PageShell>
       <header className="space-y-2">
-        <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("vote.title")}</h1>
+        <h1 className="text-3xl font-semibold text-tone-white">{t("vote.title")}</h1>
         <p className="text-sm text-tone-300 sm:text-base">{t("vote.subtitle")}</p>
       </header>
       <VoteList cases={cases} />

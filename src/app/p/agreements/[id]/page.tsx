@@ -615,7 +615,7 @@ export default function PublicAgreementPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[var(--surface-deep)] px-4 py-12 text-tone-white">
+      <main className="min-h-screen bg-[var(--surface-page)] px-4 py-12 text-tone-white">
         <div className="mx-auto max-w-4xl rounded-3xl border border-tone-white/10 bg-tone-white/[0.03] p-8 text-tone-white/70">
           {t("publicAgreement.loading")}
         </div>
@@ -625,7 +625,7 @@ export default function PublicAgreementPage() {
 
   if (!agreement) {
     return (
-      <main className="min-h-screen bg-[var(--surface-deep)] px-4 py-12 text-tone-white">
+      <main className="min-h-screen bg-[var(--surface-page)] px-4 py-12 text-tone-white">
         <div className="mx-auto max-w-3xl rounded-3xl border border-tone-white/10 bg-tone-white/[0.03] p-8 text-center">
           <ShieldCheck className="mx-auto h-10 w-10 text-tone-white/40" aria-hidden="true" />
           <h1 className="mt-5 text-2xl font-semibold">{t("publicAgreement.notPublicTitle")}</h1>
@@ -636,9 +636,9 @@ export default function PublicAgreementPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.13),_transparent_34rem),var(--surface-deep)] px-4 py-8 text-tone-white sm:py-12">
+    <main className="min-h-screen bg-[var(--surface-page)] px-4 py-8 text-tone-white sm:py-12">
       <div className="mx-auto flex max-w-5xl flex-col gap-5">
-        <section className="overflow-hidden rounded-[2rem] border border-tone-white/10 bg-tone-white/[0.04] shadow-2xl shadow-tone-black/30">
+        <section className="overflow-hidden rounded-[2rem] border border-tone-white/10 bg-[var(--surface-card)]">
           <div className="border-b border-tone-white/10 bg-tone-black/20 p-5 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
@@ -656,7 +656,7 @@ export default function PublicAgreementPage() {
                     </span>
                   ) : null}
                 </div>
-                <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
                   {agreement.title}
                 </h1>
                 {dueText ? (
@@ -746,7 +746,7 @@ export default function PublicAgreementPage() {
                         "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold leading-none transition sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950",
                         agreement.viewer_following
                           ? "border border-tone-white/15 bg-tone-white/[0.045] text-tone-white/70 hover:border-tone-white/25 hover:bg-tone-white/[0.07] hover:text-tone-white/82"
-                          : "border border-accent-300/45 bg-emerald-300/12 text-accent-50 shadow-[0_0_18px_rgba(16,185,129,0.18)] hover:border-accent-300/65 hover:bg-emerald-300/18",
+                          : "border border-accent-300/45 bg-emerald-300/12 text-accent-50 hover:border-accent-300/65 hover:bg-emerald-300/18",
                       ].join(" ")}
                     >
                       {agreement.viewer_following ? <Check className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
@@ -765,7 +765,7 @@ export default function PublicAgreementPage() {
 
           <div className="grid gap-5 p-5 sm:p-8 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="rounded-3xl border border-tone-white/10 bg-tone-black/20 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-tone-white/45">
+              <p className="text-xs font-medium text-tone-white/45">
                 {t("publicAgreement.whatAgreed")}
               </p>
               <p className="mt-3 whitespace-pre-wrap text-base leading-7 text-tone-white/82">
@@ -774,7 +774,7 @@ export default function PublicAgreementPage() {
             </div>
 
             <div className="rounded-3xl border border-tone-white/10 bg-tone-black/20 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-tone-white/45">
+              <p className="text-xs font-medium text-tone-white/45">
                 {t("publicAgreement.participants.title")}
               </p>
               <div className="mt-5 grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr] lg:grid-cols-1 xl:grid-cols-[1fr_auto_1fr]">
@@ -802,7 +802,7 @@ export default function PublicAgreementPage() {
         </section>
 
         {agreement.dreddi_ruling ? (
-          <section className="rounded-[2rem] border border-tone-white/10 bg-tone-white/[0.035] p-5 sm:p-7">
+          <section className="rounded-[2rem] border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <ShieldCheck className="h-5 w-5 text-violet-500" aria-hidden />
@@ -829,7 +829,7 @@ export default function PublicAgreementPage() {
             </p>
             {agreement.dreddi_ruling.criteria.length > 0 ? (
               <div className="mt-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-tone-400">{t("publicAgreement.dreddi.criteria")}</p>
+                <p className="text-xs text-tone-400">{t("publicAgreement.dreddi.criteria")}</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-tone-100">
                   {agreement.dreddi_ruling.criteria.map((item) => (
                     <li key={item}>{item}</li>
@@ -841,7 +841,7 @@ export default function PublicAgreementPage() {
           </section>
         ) : null}
 
-        <section className="rounded-[2rem] border border-tone-white/10 bg-tone-white/[0.035] p-5 sm:p-7">
+        <section className="rounded-[2rem] border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-7">
           <h2 className="text-lg font-semibold">{t("publicAgreement.flowTitle")}</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-5">
             {flowStates.map((state, index) => (
@@ -878,7 +878,7 @@ export default function PublicAgreementPage() {
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-tone-white/10 bg-tone-white/[0.035] p-5 sm:p-7">
+        <section className="rounded-[2rem] border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-lg font-semibold">{t("publicAgreement.timeline.title")}</h2>
             {canAddUpdate ? (
@@ -1020,7 +1020,7 @@ function ParticipantCard({ label, name, href }: { label: string; name: string; h
       <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-tone-white/10 text-tone-white/80 transition group-hover:bg-emerald-300/15 group-hover:text-accent-100">
         <UserRound className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="text-xs uppercase tracking-[0.16em] text-tone-white/40">{label}</p>
+      <p className="text-xs text-tone-white/40">{label}</p>
       <p className="mt-1 flex min-w-0 items-center gap-1.5 text-sm font-semibold text-tone-white">
         <span className="truncate">{name}</span>
         {href ? <Link2 className="h-3.5 w-3.5 shrink-0 text-accent-100/65" aria-hidden="true" /> : null}

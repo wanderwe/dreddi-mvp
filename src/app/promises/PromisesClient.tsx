@@ -765,7 +765,7 @@ export default function PromisesClient() {
 
   const metricValueClass = "mt-1 text-base font-semibold leading-tight";
   const metricBaseClass =
-    "rounded-2xl border px-4 py-3 text-left shadow-inner shadow-tone-black/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950";
+    "rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950";
 
   const handleMetricClick = (next: MetricFilter) => {
     const resolved = activeMetricFilter === next && next !== "total" ? "total" : next;
@@ -824,17 +824,13 @@ export default function PromisesClient() {
 
   return (
     <main className="relative py-8 sm:py-10">
-      <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(74,222,128,0.08),transparent_30%),radial-gradient(circle_at_80%_10%,rgba(74,144,226,0.08),transparent_28%)]"
-        aria-hidden
-      />
 
       <div className="relative mx-auto w-full max-w-5xl space-y-5 px-4 sm:px-6">
         <DealsTabs />
-        <div className="flex flex-col gap-4 rounded-3xl border border-tone-white/10 bg-tone-black/40 p-4 shadow-2xl shadow-tone-black/40 backdrop-blur sm:p-6">
+        <div className="flex flex-col gap-4 rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("promises.overview.title")}</h1>
+              <h1 className="text-3xl font-semibold text-tone-white">{t("promises.overview.title")}</h1>
               <p className="text-sm text-tone-300">{t("promises.overview.subtitle")}</p>
             </div>
 
@@ -856,7 +852,7 @@ export default function PromisesClient() {
                   : "active:scale-[0.99]",
               ].join(" ")}
             >
-              <div className="text-xs uppercase tracking-[0.2em] text-tone-400">
+              <div className="text-sm text-tone-300">
                 {t("promises.overview.metrics.total")}
               </div>
               <div className={`${metricValueClass} text-tone-white`}>{overview.total}</div>
@@ -873,7 +869,7 @@ export default function PromisesClient() {
                   : "active:scale-[0.99]",
               ].join(" ")}
             >
-              <div className="text-xs uppercase tracking-[0.2em] text-accent-200">
+              <div className="text-sm text-accent-200">
                 {t("promises.overview.metrics.awaitingYou")}
               </div>
               <div className={metricValueClass}>{overview.awaitingYou}</div>
@@ -890,7 +886,7 @@ export default function PromisesClient() {
                   : "active:scale-[0.99]",
               ].join(" ")}
             >
-              <div className="text-xs uppercase tracking-[0.2em] text-warn-200">
+              <div className="text-sm text-warn-200">
                 {t("promises.overview.metrics.awaitingOthers")}
               </div>
               <div className={metricValueClass}>{overview.awaitingOthers}</div>
@@ -898,7 +894,7 @@ export default function PromisesClient() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-tone-white/10 bg-tone-black/30 p-4 shadow-xl shadow-tone-black/30 backdrop-blur">
+        <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-4">
           {/* Search — sits above tabs, full width inside the card */}
           <div className="relative mb-3">
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center pl-3.5">
@@ -1144,7 +1140,7 @@ export default function PromisesClient() {
                   <div className="mt-4">
                     <LocalizedLink
                       href="/promises/new"
-                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-md shadow-accent-500/25 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 sm:w-auto"
+                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950 sm:w-auto"
                     >
                       {t("promises.empty.cta")}
                     </LocalizedLink>

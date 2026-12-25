@@ -20,7 +20,7 @@ export const inputClass =
   "w-full rounded-xl border border-tone-white/10 bg-tone-white/5 px-3 py-2 text-sm text-tone-white outline-none placeholder:text-tone-500 focus:border-accent-300/60";
 // While sending (aria-busy) the button stays bright with a spinner: dimmed, it read as frozen.
 export const primaryButtonClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/20 transition hover:-translate-y-0.5 hover:shadow-accent-400/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100";
 export const secondaryButtonClass =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-tone-white/15 px-4 py-2.5 text-sm font-semibold text-tone-200 transition hover:border-accent-300/50 hover:text-accent-200 disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -613,10 +613,9 @@ export function JudgeOthersLink() {
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
-      <div className="absolute inset-0 hero-grid" aria-hidden />
+    <main className="relative min-h-screen bg-[var(--surface-page)] text-tone-100">
       <div className="relative flex min-h-screen items-start justify-center px-4 py-6 md:py-12">
-        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-tone-black/40 p-4 shadow-2xl shadow-tone-black/40 backdrop-blur sm:p-8">
+        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-4 sm:p-8">
           {children}
         </div>
       </div>

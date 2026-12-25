@@ -214,7 +214,7 @@ export default function ChatDisputePage() {
       {/* The same three steps as between two people: the question, everyone's sides, the verdict. */}
       <StepsBar current={steps} />
       <div className="space-y-1">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent-200">
+        <p className="flex items-center gap-1.5 text-sm font-medium text-accent-200">
           <Users className="h-3.5 w-3.5" aria-hidden />
           {t("decide.title")}
         </p>
@@ -251,7 +251,7 @@ export default function ChatDisputePage() {
               return (
                 <div key={position} className="contents">
                   {index === 1 && (
-                    <span className="flex items-center justify-center text-xs font-semibold uppercase tracking-[0.2em] text-tone-500">
+                    <span className="flex items-center justify-center text-xs font-medium text-tone-500">
                       {t("decide.group.or")}
                     </span>
                   )}
@@ -265,7 +265,7 @@ export default function ChatDisputePage() {
                         ? "border-emerald-400/70 bg-emerald-400/[0.12] ring-2 ring-emerald-400/30"
                         : other
                           ? "border-tone-white/10 bg-tone-white/[0.02] hover:border-accent-300/50"
-                          : "border-tone-white/15 bg-tone-white/5 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-400/[0.06]"
+                          : "border-tone-white/15 bg-tone-white/5 hover:border-emerald-400/60 hover:bg-emerald-400/[0.06]"
                     }`}
                   >
                     <span className={`text-base font-semibold ${other ? "text-tone-400" : "text-tone-white"}`}>{positionText(position)}</span>

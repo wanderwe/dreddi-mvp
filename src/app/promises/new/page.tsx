@@ -299,7 +299,7 @@ export default function NewPromisePage() {
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </button>
             </div>
-            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] uppercase tracking-[0.2em] text-tone-500">
+            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-tone-500">
               {weekDays.map((day) => (
                 <div key={day}>{day}</div>
               ))}
@@ -351,7 +351,7 @@ export default function NewPromisePage() {
               aria-label={t("promises.new.actions.closeTimePicker")}
               onClick={() => setIsTimePickerOpen(false)}
             />
-            <div className="relative w-full max-w-md rounded-t-3xl border border-tone-white/10 bg-tone-950/95 p-5 text-tone-100 shadow-2xl shadow-tone-black/60 backdrop-blur sm:rounded-3xl">
+            <div className="relative w-full max-w-md rounded-t-3xl border border-tone-white/10 bg-tone-950/95 p-5 text-tone-100 sm:rounded-3xl">
               <div className="flex items-center justify-between">
                 <div className="text-sm font-semibold text-tone-100">
                   {t("promises.new.actions.selectTime")}
@@ -1077,17 +1077,15 @@ export default function NewPromisePage() {
   }
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
+    <main className="relative min-h-screen bg-[var(--surface-page)] text-tone-100">
       {calendarPopover}
       {timePicker}
-      <div className="absolute inset-0 hero-grid" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,var(--auth-wash-1),transparent_30%),radial-gradient(circle_at_70%_10%,var(--auth-wash-2),transparent_28%),radial-gradient(circle_at_55%_65%,var(--auth-wash-3),transparent_40%)]" />
 
       <div className="relative flex min-h-screen items-center justify-center px-4 py-8 md:py-10">
-        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-tone-black/40 p-5 pb-28 shadow-2xl shadow-tone-black/40 backdrop-blur sm:p-8 sm:pb-8">
+        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-5 pb-28 sm:p-8 sm:pb-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">
+              <h1 className="text-3xl font-semibold text-tone-white">
                 {t("promises.new.title", { entityLower: promiseLabels.entityLower })}
               </h1>
               {showPrefillConfirmation && (
@@ -1109,7 +1107,7 @@ export default function NewPromisePage() {
             />
 
             <label className="space-y-2 text-sm text-tone-200 sm:col-span-2">
-              <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+              <span className="block text-sm font-medium text-tone-200">
                 {t("promises.new.fields.title")}
               </span>
               <input
@@ -1122,7 +1120,7 @@ export default function NewPromisePage() {
 
             {ENABLE_GROUP_SELECTION && (
               <label className="space-y-2 text-sm text-tone-200 sm:col-span-2">
-                <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+                <span className="block text-sm font-medium text-tone-200">
                   {t("promises.new.fields.group")}
                 </span>
                 <div className="relative">
@@ -1204,7 +1202,7 @@ export default function NewPromisePage() {
             )}
 
             <label className="space-y-2 text-sm text-tone-200 sm:col-span-2">
-              <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+              <span className="block text-sm font-medium text-tone-200">
                 {t("promises.new.fields.details")}
               </span>
               <textarea
@@ -1228,7 +1226,7 @@ export default function NewPromisePage() {
 
             {shouldShowCondition && (
               <label className="space-y-2 text-sm text-tone-200 sm:col-span-2">
-                <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+                <span className="block text-sm font-medium text-tone-200">
                   {t("promises.new.fields.condition")}
                 </span>
                 <textarea
@@ -1259,7 +1257,7 @@ export default function NewPromisePage() {
                       <div className="flex items-center gap-2">
                         <label
                           htmlFor="counterparty"
-                          className="block text-xs uppercase tracking-[0.2em] text-accent-200"
+                          className="block text-sm font-medium text-tone-200"
                         >
                           {promiseKind !== "self"
                             ? t(`promises.new.fields.counterparty_${promiseKind}`)
@@ -1409,7 +1407,7 @@ export default function NewPromisePage() {
 
 
                 <div className="space-y-2 text-sm text-tone-200">
-                  <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">
+                  <span className="block text-sm font-medium text-tone-200">
                     {t("promises.new.fields.dueDate")}
                   </span>
                   <div className="relative flex flex-col sm:flex-row sm:items-center">
@@ -1471,7 +1469,7 @@ export default function NewPromisePage() {
                 className="flex w-full cursor-pointer items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/40"
               >
                 {/* The same label as every field above; a faint line leads to the chevron. */}
-                <span className="text-xs uppercase tracking-[0.2em] text-accent-200">
+                <span className="text-sm font-medium text-tone-200">
                   {t("promises.new.fields.settings")}
                 </span>
                 <span className="h-px flex-1 bg-tone-white/10" aria-hidden />
@@ -1571,7 +1569,7 @@ export default function NewPromisePage() {
               <section className="mt-6 rounded-2xl border border-accent-300/20 bg-emerald-400/5 p-4 text-sm text-tone-200">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-accent-200">
+                    <p className="text-sm font-medium text-tone-200">
                       {t("promises.new.prediction.title")}
                     </p>
                     <p className="mt-2 text-lg font-semibold text-tone-white">
@@ -1606,7 +1604,7 @@ export default function NewPromisePage() {
                     <p className="mt-2 text-xs text-tone-300">
                       {t(`promises.new.prediction.bands.${predictionResult.band}`)}
                     </p>
-                    <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-tone-300">
+                    <p className="mt-3 text-sm font-semibold text-tone-300">
                       {t("promises.new.prediction.why")}
                     </p>
                     <ul className="mt-2 space-y-1.5 text-sm text-tone-200">
@@ -1628,7 +1626,7 @@ export default function NewPromisePage() {
             <button
               onClick={createPromise}
               disabled={isSubmitDisabled}
-              className="hidden h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 sm:flex"
+              className="hidden h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60 sm:flex"
             >
               {busy
                 ? t("promises.new.creating", { entityLower: promiseLabels.entityLower })
@@ -1654,7 +1652,7 @@ export default function NewPromisePage() {
             <button
               onClick={createPromise}
               disabled={isSubmitDisabled}
-              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-base font-semibold text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy
                 ? t("promises.new.creating", { entityLower: promiseLabels.entityLower })

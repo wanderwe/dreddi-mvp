@@ -80,13 +80,16 @@ export default function AccountRestorePage() {
         day: "numeric",
         month: "long",
         year: "numeric",
-      }).format(deletesAt)
+      })
+        .format(deletesAt)
+        // «22 січня 2027 р.» already ends with a period, and the sentence adds its own.
+        .replace(/\s*р\.$/, "")
     : "";
 
   return (
-    <main className="mx-auto flex min-h-[60vh] w-full max-w-md items-center px-4 py-12">
+    <main className="flex min-h-screen items-start justify-center bg-[var(--surface-page)] px-4 py-12">
       {deletesAt && (
-        <div className="w-full rounded-2xl border border-tone-white/10 bg-[var(--surface-popover)] p-5 shadow-2xl shadow-tone-black/40">
+        <div className="w-full max-w-md rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-8">
           <h1 className="text-lg font-semibold text-tone-white">{t("account.restore.title")}</h1>
           <p className="mt-2 text-sm text-tone-300">{t("account.restore.body", { date: dateLabel })}</p>
 

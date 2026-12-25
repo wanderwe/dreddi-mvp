@@ -39,13 +39,12 @@ export async function QuickCardPage({ slug, locale }: { slug: string; locale: Lo
   if (!card) notFound();
   const t = createTranslator(locale, getMessages(locale));
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
-      <div className="absolute inset-0 hero-grid" aria-hidden />
+    <main className="relative min-h-screen bg-[var(--surface-page)] text-tone-100">
       <TrackView name="dispute_card_view" refId={slug} />
       <div className="relative flex min-h-screen items-start justify-center px-4 py-8 md:py-12">
-        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-tone-black/40 p-5 shadow-2xl shadow-tone-black/40 backdrop-blur sm:p-8">
+        <div className="w-full max-w-2xl space-y-5 rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-8">
           <div className="space-y-1">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent-200">{t("decide.title")}</p>
+            <p className="text-sm font-medium text-tone-200">{t("decide.title")}</p>
             <h1 className="text-2xl font-semibold text-tone-white sm:text-3xl">{card.question}</h1>
             <p className="text-sm text-tone-400">
               {card.nicknameA} · {card.nicknameB}

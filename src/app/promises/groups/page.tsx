@@ -152,7 +152,7 @@ export default function PromiseGroupsPage() {
       <div className="mb-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("groups.title")}</h1>
+            <h1 className="text-3xl font-semibold text-tone-white">{t("groups.title")}</h1>
             <p className="mt-1 text-sm text-tone-300">{t("groups.subtitle")}</p>
           </div>
           {returnToPath && (
@@ -166,7 +166,7 @@ export default function PromiseGroupsPage() {
         </div>
       </div>
 
-      <section className="rounded-2xl border border-tone-white/10 bg-tone-white/5 p-5">
+      <section className="rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-5">
         <button
           type="button"
           onClick={() => setIsCreateSectionOpen((prev) => !prev)}

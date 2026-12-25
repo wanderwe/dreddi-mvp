@@ -54,7 +54,7 @@ export function DecideEntry({ stacked = false }: { stacked?: boolean } = {}) {
       <div className={`flex w-full shrink-0 flex-col gap-3 ${stacked ? "" : "md:w-auto md:flex-row"}`}>
         <LocalizedLink
           href="/decide/new"
-          className={`h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-400/50 ${stacked ? "" : "md:w-auto"}`}
+          className={`h-12 w-full rounded-xl bg-emerald-400 px-6 py-3 text-center text-base font-semibold text-slate-950 transition hover:bg-emerald-300 ${stacked ? "" : "md:w-auto"}`}
         >
           {t("decide.homeButton")}
         </LocalizedLink>

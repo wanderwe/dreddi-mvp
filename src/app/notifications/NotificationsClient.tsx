@@ -350,7 +350,7 @@ export default function NotificationsClient() {
           {error}
         </div>
       ) : rows.length === 0 ? (
-        <div className="rounded-2xl border border-tone-white/10 bg-tone-white/5 px-4 py-6 text-center text-sm text-tone-300">
+        <div className="rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] px-4 py-6 text-center text-sm text-tone-300">
           {t("notifications.empty")}
         </div>
       ) : (
@@ -378,7 +378,7 @@ export default function NotificationsClient() {
                   className={`rounded-2xl border px-4 py-4 transition min-h-14 ${
                     unread
                       ? "border-accent-400/40 bg-emerald-500/10"
-                      : "border-tone-white/10 bg-tone-white/5"
+                      : "border-tone-white/10 bg-[var(--surface-card)]"
                   }`}
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

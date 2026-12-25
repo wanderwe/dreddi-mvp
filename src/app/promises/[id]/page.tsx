@@ -359,7 +359,7 @@ function ActionButton({
     "border-tone-white/20 bg-tone-white/[0.035] text-ntone-100 hover:border-tone-white/25 hover:bg-tone-white/[0.07]";
 
   const primary =
-    "border-accent-400/35 bg-emerald-400/15 text-accent-50 shadow-lg shadow-accent-950/20 hover:border-accent-300/45 hover:bg-emerald-400/20";
+    "border-accent-400/35 bg-emerald-400/15 text-accent-50 hover:border-accent-300/45 hover:bg-emerald-400/20";
 
   // мягкая активная подсветка (не “белая заливка на весь экран”)
   const activeNeutral =
@@ -1557,7 +1557,7 @@ export default function PromisePage() {
       {p ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
           <div className="space-y-5">
-          <section className="rounded-3xl border border-tone-white/10 bg-tone-white/[0.045] p-5 shadow-2xl shadow-tone-black/25 backdrop-blur sm:p-7">
+          <section className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-5 sm:p-7">
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {uiStatus && (
@@ -1629,7 +1629,7 @@ export default function PromisePage() {
               </div>
             </div>
 
-            <h1 className="mt-4 text-3xl font-semibold leading-tight text-tone-white sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-semibold leading-tight text-tone-white">
               {p.title}
             </h1>
 
@@ -1657,12 +1657,12 @@ export default function PromisePage() {
             )}
 
             <div className="mt-6 rounded-2xl border border-tone-white/10 bg-tone-black/20 p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-tone-white/45">
+              <p className="text-xs font-medium text-tone-white/45">
                 {t("promises.detail.roles.title")}
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="min-w-0 rounded-xl border border-tone-white/10 bg-tone-white/[0.035] px-3 py-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-tone-white/40">
+                  <p className="text-xs font-medium text-tone-white/40">
                     {t("promises.detail.roles.createdBy")}
                   </p>
                   <p className="mt-1 min-w-0 text-sm font-medium text-tone-white [overflow-wrap:anywhere]">
@@ -1679,7 +1679,7 @@ export default function PromisePage() {
                   </p>
                 </div>
                 <div className="min-w-0 rounded-xl border border-tone-white/10 bg-tone-white/[0.035] px-3 py-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-tone-white/40">
+                  <p className="text-xs font-medium text-tone-white/40">
                     {t("promises.detail.roles.responsible")}
                   </p>
                   <p className="mt-1 min-w-0 text-sm font-medium text-tone-white [overflow-wrap:anywhere]">
@@ -1696,7 +1696,7 @@ export default function PromisePage() {
                   </p>
                 </div>
                 <div className="min-w-0 rounded-xl border border-tone-white/10 bg-tone-white/[0.035] px-3 py-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-tone-white/40">
+                  <p className="text-xs font-medium text-tone-white/40">
                     {t("promises.detail.roles.madeTo")}
                   </p>
                   <p className="mt-1 min-w-0 text-sm font-medium text-tone-white [overflow-wrap:anywhere]">
@@ -1713,7 +1713,7 @@ export default function PromisePage() {
                   </p>
                 </div>
                 <div className="min-w-0 rounded-xl border border-tone-white/10 bg-tone-white/[0.035] px-3 py-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-tone-white/40">
+                  <p className="text-xs font-medium text-tone-white/40">
                     {t("promises.detail.inviteLabel")}
                   </p>
                   <p className="mt-1 min-w-0 text-sm font-medium text-tone-white [overflow-wrap:anywhere]">{inviteMetaText}</p>
@@ -1724,7 +1724,7 @@ export default function PromisePage() {
             {/* Creator banner: invitee proposed a condition change */}
             {isCreator && inviteStatus === "awaiting_creator_confirmation" && p.condition_text && (
               <div className="mt-5 rounded-2xl border border-tone-white/10 bg-tone-black/30 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tone-400">
+                <p className="text-xs font-medium text-tone-400">
                   {t("promises.detail.conditionProposedBanner.title")}
                 </p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-tone-100">
@@ -1762,7 +1762,7 @@ export default function PromisePage() {
 
             {hasCondition && inviteStatus !== "awaiting_creator_confirmation" && (
               <div className="mt-5 rounded-2xl border border-tone-white/10 bg-tone-black/20 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tone-white/45">
+                <p className="text-xs font-medium text-tone-white/45">
                   {t("promises.detail.conditionLabel")}
                 </p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-tone-white/75">
@@ -1770,7 +1770,7 @@ export default function PromisePage() {
                 </p>
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tone-white/45">
+                    <p className="text-xs font-medium text-tone-white/45">
                       {t("promises.detail.conditionStatusLabel")}
                     </p>
                     <p className={[
@@ -1825,7 +1825,7 @@ export default function PromisePage() {
             {(p.status === "disputed" &&
               (p.disputed_code === "not_delivered" || Boolean(p.dispute_reason?.trim()))) && (
               <div className="mt-5 rounded-2xl border border-warn-400/30 bg-amber-500/10 p-4 text-warn-100">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-warn-200">
+                <p className="text-sm font-semibold text-warn-200">
                   {t("promises.detail.disputeReasonLabel")}
                 </p>
                 <div className="mt-2 space-y-2 text-sm leading-6">
@@ -1837,7 +1837,7 @@ export default function PromisePage() {
 
             {isAwaitingInviteResponse && (
               <div className="mt-5 rounded-2xl border border-accent-300/15 bg-emerald-300/[0.03] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-100/75">
+                <p className="text-xs font-medium text-accent-100/75">
                   {t("promises.detail.inviteTitle")}
                 </p>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-1.5">
@@ -1898,7 +1898,7 @@ export default function PromisePage() {
             {hasLifecycleActions && (
               <div className="mt-5 rounded-2xl border border-accent-300/20 bg-emerald-300/[0.07] p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-100/70">
+                  <p className="text-xs font-medium text-accent-100/70">
                     {t("promises.detail.statusActions")}
                   </p>
                   <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
@@ -2034,7 +2034,7 @@ export default function PromisePage() {
           {/* No arbitration before the other side joins: they have not agreed to the promise yet. */}
           {inviteStatus !== "awaiting_acceptance" && <JudgePanel promiseId={p.id} promiseStatus={p.status} />}
 
-          <details className="group rounded-2xl border border-tone-white/10 bg-ntone-900/25 p-4 lg:hidden">
+          <details className="group rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-4 lg:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-tone-white marker:hidden">
               <span>{t("promises.detail.historyTitle")}</span>
               <span className="flex items-center gap-2">
@@ -2050,7 +2050,7 @@ export default function PromisePage() {
           </div>
 
           <aside className="hidden lg:block lg:sticky lg:top-6">
-            <section className="rounded-2xl border border-tone-white/10 bg-ntone-900/25 p-4 pt-5 sm:pt-7">
+            <section className="rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-4 pt-5 sm:pt-7">
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-sm font-medium text-tone-white">{t("promises.detail.historyTitle")}</h2>
                 {addUpdateTrigger}
@@ -2118,7 +2118,7 @@ export default function PromisePage() {
                   setShowConfirmModal(false);
                   await markCompleted();
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
               >
                 {t("promises.confirmModal.confirm")}
               </button>
@@ -2207,7 +2207,7 @@ export default function PromisePage() {
                   setShowNotDeliveredModal(false);
                   await markNotDelivered();
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
               >
                 {t("promises.notDeliveredModal.confirm")}
               </button>
@@ -2274,7 +2274,7 @@ export default function PromisePage() {
                   setShowCounterpartyConfirmModal(false);
                   await confirmCompletion();
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
               >
                 {t("promises.confirmModal.confirm")}
               </button>

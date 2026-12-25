@@ -220,7 +220,7 @@ export function AppHeader() {
                       className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-warn-200/40 bg-amber-300/20 px-2 py-1 text-xs font-semibold text-warn-100 transition"
                     >
                       {t("nav.actionQueueBadge")}
-                      <span className="rounded-full bg-amber-200 px-1.5 py-0.5 text-[11px] text-tone-900">{actionQueueCount}</span>
+                      <span className="rounded-full bg-amber-200 px-1.5 py-0.5 text-[11px] text-slate-950">{actionQueueCount}</span>
                     </LocalizedLink>
                   )}
                   <LocalizedLink className={linkBaseClasses} href="/decide">

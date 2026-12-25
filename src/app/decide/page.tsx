@@ -74,7 +74,7 @@ export default function QuickDisputeHistoryPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         {/* The title with one line about the page under it, as on the promises page. */}
         <div className="min-w-0 space-y-1">
-          <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("decide.history.title")}</h1>
+          <h1 className="text-3xl font-semibold text-tone-white">{t("decide.history.title")}</h1>
           <p className="text-sm text-tone-300">{t("decide.history.subtitle")}</p>
         </div>
         {/* On a phone a signed-in person has «Нова суперечка» in the menu, as with promises; without an

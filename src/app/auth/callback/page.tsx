@@ -133,13 +133,11 @@ export default function AuthCallbackPage() {
   // The page sits under the 77px header, so it takes the rest of the screen and the card lands in the
   // middle of what is visible, not half a header lower.
   return (
-    <main className="relative min-h-[calc(100dvh-77px)] overflow-hidden bg-gradient-to-b from-tone-950 via-[var(--page-wash-via)] to-[var(--page-wash-to)] text-tone-100">
-      <div className="absolute inset-0 hero-grid" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,var(--auth-wash-1),transparent_30%),radial-gradient(circle_at_70%_10%,var(--auth-wash-2),transparent_28%),radial-gradient(circle_at_55%_65%,var(--auth-wash-3),transparent_40%)]" />
+    <main className="relative min-h-[calc(100dvh-77px)] overflow-hidden bg-[var(--surface-page)] text-tone-100">
 
       <div className="relative flex min-h-[calc(100dvh-77px)] items-center justify-center px-6">
-        <div className="glass-panel w-full max-w-xl rounded-3xl border-tone-white/10 p-8 text-center">
-          <DreddiLogoMark className="mx-auto mb-4 h-12 w-12 drop-shadow-[0_0_18px_rgba(52,211,153,0.25)]" />
+        <div className="w-full max-w-xl rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-8 text-center">
+          <DreddiLogoMark className="mx-auto mb-4 h-12 w-12" />
           <h1 className="text-3xl font-semibold text-tone-white">
             <span className="text-accent-300">Dreddi</span> knows
           </h1>

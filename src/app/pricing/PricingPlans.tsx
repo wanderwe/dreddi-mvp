@@ -183,10 +183,10 @@ export function PricingPlans() {
           return (
             <section
               key={plan}
-              className={`relative flex flex-col rounded-3xl border p-6 backdrop-blur ${
+              className={`relative flex flex-col rounded-3xl border p-6 ${
                 highlighted
-                  ? "border-accent-300/60 bg-accent-500/10 shadow-xl shadow-accent-500/10"
-                  : "border-tone-white/10 bg-tone-black/40"
+                  ? "border-accent-300/60 bg-accent-500/10"
+                  : "border-tone-white/10 bg-[var(--surface-card)]"
               }`}
             >
               {badge && (

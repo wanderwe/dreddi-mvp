@@ -170,7 +170,7 @@ export function DateField({ value, onChange, locale, placeholder, clearLabel, ar
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </button>
             </div>
-            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] uppercase tracking-[0.2em] text-tone-500">
+            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-tone-500">
               {weekDays.map((day) => (
                 <div key={day}>{day}</div>
               ))}

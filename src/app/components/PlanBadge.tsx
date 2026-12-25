@@ -7,14 +7,14 @@ import type { BadgePlan } from "@/lib/planBadges";
 export function PlanBadge({ plan, className = "" }: { plan: BadgePlan; className?: string }) {
   return plan === "pro" ? (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300/70 bg-gradient-to-r from-amber-400/35 to-yellow-300/20 px-2 py-0.5 text-[11px] font-semibold leading-none text-amber-100 ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300/70 bg-gradient-to-r from-amber-400/35 to-yellow-300/20 px-2 py-0.5 text-[11px] font-semibold leading-none text-warn-100 ${className}`}
     >
       <Crown className="h-3 w-3" aria-hidden />
       Pro
     </span>
   ) : (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-violet-300/55 bg-gradient-to-r from-violet-400/25 to-sky-400/20 px-2 py-0.5 text-[11px] font-semibold leading-none text-violet-100 ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-violet-300/55 bg-gradient-to-r from-violet-400/25 to-sky-400/20 px-2 py-0.5 text-[11px] font-semibold leading-none text-[var(--plus-ink)] ${className}`}
     >
       <Star className="h-3 w-3" aria-hidden />
       Plus

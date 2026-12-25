@@ -23,7 +23,7 @@ export async function PricingPageContent({ locale }: { locale: Locale }) {
   return (
     <StaticPageLayout className="max-w-5xl">
       <header className="mb-10 space-y-3 text-center">
-        <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("pricing.title")}</h1>
+        <h1 className="text-3xl font-semibold text-tone-white">{t("pricing.title")}</h1>
         <p className="mx-auto max-w-xl text-sm text-tone-300 sm:text-base">{t("pricing.subtitle")}</p>
       </header>
       <PricingPlans />

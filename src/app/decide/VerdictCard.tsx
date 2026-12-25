@@ -40,7 +40,7 @@ export function VerdictCard({
         {/* «Вердикт Дредді» and who's right on one line where it fits (2026-12-08), so the head stays short;
             a narrow phone puts the second under the first. */}
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent-200">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-accent-200">
             <Scale className="h-3.5 w-3.5" aria-hidden />
             {t("decide.verdict.title")}
           </p>

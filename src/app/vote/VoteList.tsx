@@ -163,7 +163,7 @@ export function VoteList({ cases }: { cases: VoteCase[] }) {
         )}
         <div
           key={item?.id ?? "done"}
-          className={`decide-pop relative space-y-4 rounded-3xl border border-tone-white/15 bg-tone-950/90 p-4 sm:p-6 ${loaded ? "" : "opacity-0"}`}
+          className={`decide-pop relative space-y-4 rounded-3xl border border-tone-white/15 bg-[var(--surface-page)] p-4 sm:p-6 ${loaded ? "" : "opacity-0"}`}
         >
           {item ? (
             <Card
@@ -275,7 +275,7 @@ function Card({
             onClick={() => onVote(side)}
             className={`group space-y-2 rounded-2xl border border-tone-white/10 bg-tone-white/[0.04] p-4 text-left transition enabled:cursor-pointer enabled:hover:-translate-y-0.5 enabled:hover:border-accent-300/50 enabled:hover:bg-tone-white/[0.07] ${chosen(side)}`}
           >
-            <span className={`block text-sm font-semibold ${side === "A" ? "text-amber-300" : "text-sky-300"}`}>{names[side]}</span>
+            <span className={`block text-sm font-semibold ${side === "A" ? "text-warn-300" : "text-info-300"}`}>{names[side]}</span>
             <span className="block text-sm leading-relaxed text-tone-100">{side === "A" ? item.positionA : item.positionB}</span>
           </button>
         ))}

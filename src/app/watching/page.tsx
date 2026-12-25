@@ -107,18 +107,18 @@ export default function WatchingPage() {
   };
 
   return (
-    <main className="relative py-8 sm:py-10">
+    <main className="relative min-h-screen bg-[var(--surface-page)] py-8 sm:py-10">
       <div className="relative mx-auto w-full max-w-5xl space-y-5 px-4 sm:px-6">
         <DealsTabs />
         <div>
-          <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("watching.title")}</h1>
+          <h1 className="text-3xl font-semibold text-tone-white">{t("watching.title")}</h1>
           <p className="mt-1 text-sm text-tone-300">{t("watching.subtitle")}</p>
         </div>
         {error && <div className="rounded-xl border border-danger-400/30 bg-red-500/10 p-3 text-sm text-danger-200">{error}</div>}
         <div className="space-y-3">
           {loading && [1, 2, 3].map((i) => <div key={i} className="h-[92px] animate-pulse rounded-2xl bg-tone-white/5" />)}
           {!loading && rows.map((p) => (
-            <LocalizedLink key={p.id} href={`/p/agreements/${p.id}`} className="block rounded-2xl border border-tone-white/10 bg-tone-white/5 p-4 transition hover:border-accent-300/40 hover:bg-emerald-500/5">
+            <LocalizedLink key={p.id} href={`/p/agreements/${p.id}`} className="block rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-4 transition hover:border-accent-300/40 hover:bg-emerald-500/5">
               <div className="text-lg font-semibold text-tone-white">{p.title}</div>
               <div className="mt-1 text-xs text-tone-400">{t("watching.status")}: {statusLabel(p)}</div>
               {p.due_at && <div className="mt-1 text-xs text-tone-400">{t("watching.deadline")}: {new Date(p.due_at).toLocaleDateString(locale)}</div>}

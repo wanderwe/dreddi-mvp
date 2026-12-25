@@ -25,7 +25,7 @@ export function ChoiceToggle<T extends string>({
   return (
     <div className={["space-y-2 text-sm text-tone-200", className].filter(Boolean).join(" ")}>
       <div className="flex items-center gap-1.5">
-        <span className="block text-xs uppercase tracking-[0.2em] text-accent-200">{label}</span>
+        <span className="block text-sm font-medium text-tone-200">{label}</span>
         {hint && (
           <Tooltip label={hint} placement="top" tapToOpen tooltipClassName="!max-w-[min(360px,calc(100vw-32px))]">
             <span aria-label={hint} className="inline-flex items-center justify-center text-tone-500 transition hover:text-accent-100">

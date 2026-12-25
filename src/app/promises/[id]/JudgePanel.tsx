@@ -267,7 +267,7 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
   return (
     <section
       id="arbitration"
-      className="scroll-mt-24 space-y-4 rounded-2xl border border-accent-300/20 bg-tone-white/[0.03] p-4 sm:p-5"
+      className="scroll-mt-24 space-y-4 rounded-2xl border border-accent-300/20 bg-[var(--surface-card)] p-4 sm:p-5"
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-tone-white">
@@ -321,7 +321,7 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
       {/* Agreed criteria are a reference, not an action: on top and folded, so the latest messages stay in view. */}
       {view && view.criteriaAgreed && (
         <details className="group rounded-xl border border-accent-300/20 bg-emerald-400/5 p-3">
-          <summary className="cursor-pointer list-none text-xs uppercase tracking-[0.2em] text-accent-200">
+          <summary className="cursor-pointer list-none text-sm font-medium text-tone-200">
             {t("arbitration.criteria.title")} · {t("arbitration.criteria.agreed")} ({view.agreedCriteria.length})
             <span className="ml-1 inline-block transition group-open:rotate-180" aria-hidden>
               ▾
@@ -427,7 +427,7 @@ export function JudgePanel({ promiseId, promiseStatus }: { promiseId: string; pr
             revising ? "border-dashed border-accent-300/30" : "border-accent-300/20 bg-emerald-400/5"
           }`}
         >
-          <p className="mb-1 text-xs uppercase tracking-[0.2em] text-accent-200">
+          <p className="mb-1 text-sm font-medium text-tone-200">
             {revising ? t("arbitration.criteria.revisionTitle") : t("arbitration.criteria.title")}
             {view.criteriaStatus !== "none" ? ` · ${t(`arbitration.criteria.${view.criteriaStatus}`)}` : ""}
           </p>

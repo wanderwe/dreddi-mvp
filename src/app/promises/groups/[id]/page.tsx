@@ -445,7 +445,7 @@ export default function PromiseGroupDetailPage() {
         </p>
       ) : (
         <>
-          <header className="relative mt-4 rounded-2xl border border-tone-white/10 bg-tone-white/5 p-5">
+          <header className="relative mt-4 rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-5">
             <p className="text-sm font-semibold text-tone-300">{t("groups.detailEyebrow")}</p>
             <div className="mt-2 pr-14">
               <h1 className="text-3xl font-semibold text-tone-white">{group.title}</h1>
@@ -507,7 +507,7 @@ export default function PromiseGroupDetailPage() {
             </div>
           </header>
 
-          <section className="mt-4 rounded-2xl border border-tone-white/10 bg-tone-white/5 p-5">
+          <section className="mt-4 rounded-2xl border border-tone-white/10 bg-[var(--surface-card)] p-5">
             <h2 className="text-base font-semibold text-tone-white">{t("groups.attachExisting.title")}</h2>
             <p className="mt-1 text-xs text-tone-400">{t("groups.attachExisting.hint")}</p>
             {attachableDeals.length === 0 ? (

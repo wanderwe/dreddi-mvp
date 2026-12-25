@@ -808,7 +808,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
   if (isEmbed) {
     return (
       <main className="w-full bg-transparent text-tone-white">
-        <section className="w-full max-w-[420px] rounded-3xl border border-tone-white/10 bg-[var(--surface-popover)]/95 p-4 shadow-2xl shadow-tone-black/40">
+        <section className="w-full max-w-[420px] rounded-3xl border border-tone-white/10 bg-[var(--surface-popover)]/95 p-4">
           {loading ? (
             <div className="rounded-2xl border border-tone-white/10 bg-tone-white/5 p-6 text-center text-xs text-tone-white/70">
               {t("publicProfile.loading")}
@@ -851,26 +851,26 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                     </a>
                   ) : null}
                 </div>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.15em] text-accent-100/70">
+                <p className="mt-3 text-xs text-accent-100/70">
                   {t("publicProfile.embed.verifiedBy")}
                 </p>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-xl border border-tone-white/10 bg-tone-black/30 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.15em] text-tone-white/60">
+                  <p className="text-xs text-tone-white/60">
                     {t("publicProfile.reputationScore")}
                   </p>
                   <p className="mt-1 text-2xl font-semibold text-tone-white">{reputationScore}</p>
                 </div>
                 <div className="rounded-xl border border-accent-500/15 bg-emerald-500/10 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.15em] text-accent-200">
+                  <p className="text-xs text-accent-200">
                     {t("publicProfile.confirmed")}
                   </p>
                   <p className="mt-1 text-2xl font-semibold text-tone-white">{confirmedCount}</p>
                 </div>
                 <div className="rounded-xl border border-warn-400/20 bg-amber-400/10 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.15em] text-warn-200">
+                  <p className="text-xs text-warn-200">
                     {t("publicProfile.disputed")}
                   </p>
                   <p className="mt-1 text-2xl font-semibold text-tone-white">{disputedCount}</p>
@@ -886,7 +886,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
   }
 
   return (
-    <main className={`overflow-x-hidden bg-[var(--surface-popover)] text-tone-white ${isEmbed ? "min-h-0" : "min-h-screen"}`}>
+    <main className={`overflow-x-hidden bg-[var(--surface-page)] text-tone-white ${isEmbed ? "min-h-0" : "min-h-screen"}`}>
       <div
         className={`mx-auto flex w-full flex-col gap-8 ${isEmbed ? "max-w-md px-4 py-4" : "max-w-4xl px-6 py-10"}`}
       >
@@ -899,17 +899,17 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
           </LocalizedLink>
         ) : null}
         {loading ? (
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-10 text-center text-sm text-tone-white/70">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-10 text-center text-sm text-tone-white/70">
             {t("publicProfile.loading")}
           </div>
         ) : error ? (
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-10 text-center text-sm text-tone-white/70">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-10 text-center text-sm text-tone-white/70">
             {error}
           </div>
         ) : (
           <>
             <section
-              className={`flex flex-col rounded-3xl border border-tone-white/10 bg-tone-white/5 ${isEmbed ? "gap-4 p-5" : "gap-6 p-8"}`}
+              className={`flex flex-col rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] ${isEmbed ? "gap-4 p-5" : "gap-6 p-8"}`}
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
@@ -999,23 +999,23 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
             </section>
 
             <section
-              className={`rounded-3xl border border-tone-white/10 bg-tone-white/5 ${isEmbed ? "p-5" : "p-8"}`}
+              className={`rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] ${isEmbed ? "p-5" : "p-8"}`}
             >
               <div className={`grid gap-3 ${isEmbed ? "grid-cols-2" : "sm:grid-cols-3"}`}>
-                <div className="rounded-2xl border border-tone-white/10 bg-tone-black/30 px-4 py-4 text-sm text-tone-white/80 shadow-inner shadow-tone-black/30">
-                  <div className="text-xs uppercase tracking-[0.2em] text-tone-white/60">
+                <div className="rounded-2xl border border-tone-white/10 bg-tone-black/30 px-4 py-4 text-sm text-tone-white/80">
+                  <div className="text-sm text-tone-white/60">
                     {t("publicProfile.reputationScore")}
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-tone-white">{reputationScore}</div>
                 </div>
-                <div className="rounded-2xl border border-accent-500/15 bg-emerald-500/10 px-4 py-4 text-sm text-accent-100 shadow-inner shadow-tone-black/30">
-                  <div className="text-xs uppercase tracking-[0.2em] text-accent-200">
+                <div className="rounded-2xl border border-accent-500/15 bg-emerald-500/10 px-4 py-4 text-sm text-accent-100">
+                  <div className="text-sm text-accent-200">
                     {t("publicProfile.confirmed")}
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-tone-white">{confirmedCount}</div>
                 </div>
-                <div className="rounded-2xl border border-warn-400/20 bg-amber-400/10 px-4 py-4 text-sm text-warn-50 shadow-inner shadow-tone-black/30">
-                  <div className="text-xs uppercase tracking-[0.2em] text-warn-200">
+                <div className="rounded-2xl border border-warn-400/20 bg-amber-400/10 px-4 py-4 text-sm text-warn-50">
+                  <div className="text-sm text-warn-200">
                     {t("publicProfile.disputed")}
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-tone-white">{disputedCount}</div>
@@ -1053,7 +1053,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
                 </div>
               ) : null}
               {isEmbed ? (
-                <p className="mt-4 text-xs uppercase tracking-[0.15em] text-accent-100/70">
+                <p className="mt-4 text-xs text-accent-100/70">
                   {t("publicProfile.embed.trustLine")}
                 </p>
               ) : null}
@@ -1063,7 +1063,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
             </section>
 
             {!isEmbed ? (
-              <section className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-8">
+              <section className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-8">
               <button
                 type="button"
                 onClick={() => setReputationDetailsOpen((prev) => !prev)}
@@ -1271,7 +1271,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
             ) : null}
 
             {!isEmbed && graphParties.length > 0 ? (
-              <section className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-8">
+              <section className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-8">
                 <h2 className="mb-5 text-lg font-semibold">
                   {t("publicProfile.sections.network")}
                 </h2>
@@ -1285,7 +1285,7 @@ export function PublicProfilePageView({ variant = "profile" }: PublicProfilePage
             ) : null}
 
             {!isEmbed ? (
-              <section className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-8">
+              <section className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-8">
               <div className="mb-6 flex items-center justify-between">
                 <h2 className="text-lg font-semibold">{t("publicProfile.sections.publicDeals")}</h2>
               </div>

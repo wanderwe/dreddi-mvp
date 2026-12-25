@@ -447,21 +447,10 @@ export default function InvitePage() {
     canAccept && (conditionChoice === "edit" || conditionChoice === "add");
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-tone-black text-tone-white">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        aria-hidden
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 15% 25%, rgba(52, 211, 153, 0.12), transparent 32%)," +
-            "radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.12), transparent 28%)," +
-            "radial-gradient(circle at 50% 70%, rgba(248, 113, 113, 0.08), transparent 35%)",
-        }}
-      />
-
+    <main className="relative min-h-screen overflow-hidden bg-[var(--surface-page)] text-tone-white">
       <div className="relative mx-auto max-w-3xl px-6 py-12 space-y-8">
         {error && (
-          <div className="rounded-2xl border border-danger-400/30 bg-red-500/10 p-4 text-sm text-danger-100 shadow-inner shadow-tone-black/30">
+          <div className="rounded-2xl border border-danger-400/30 bg-red-500/10 p-4 text-sm text-danger-100">
             {error}
           </div>
         )}
@@ -483,7 +472,7 @@ export default function InvitePage() {
             {signedIn ? t("invite.signedIn") : t("invite.guestMode")}
           </p>
           <div className="hidden sm:flex sm:justify-end">
-          <div className="inline-flex items-center gap-2 rounded-full border border-tone-white/10 bg-tone-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-tone-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-tone-white/10 bg-tone-white/5 px-3 py-1 text-xs font-medium text-tone-300">
             {signedIn ? (
               <>
                 <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden /> {t("invite.signedIn")}
@@ -495,7 +484,7 @@ export default function InvitePage() {
             )}
           </div>
           </div>
-          <div className="rounded-3xl border border-tone-white/10 bg-tone-white/5 p-6 shadow-2xl shadow-tone-black/30 backdrop-blur sm:p-7">
+          <div className="rounded-3xl border border-tone-white/10 bg-[var(--surface-card)] p-6 sm:p-7">
             {isCreatorViewer && (
               <div className="mb-3 flex justify-end">
                 <div className="flex flex-col items-end gap-1">
@@ -517,7 +506,7 @@ export default function InvitePage() {
                 </div>
               </div>
             )}
-            <h1 className="text-3xl font-semibold leading-tight text-tone-white sm:text-4xl">
+            <h1 className="text-3xl font-semibold leading-tight text-tone-white">
               {heading}
             </h1>
 
@@ -536,14 +525,14 @@ export default function InvitePage() {
               </span>
               {info.visibility === "public" && (
                 <Tooltip label={t("invite.publicTooltip")} placement="top">
-                  <span className="inline-flex items-center rounded-full border border-warn-300/30 bg-amber-400/10 px-3 py-1.5 font-semibold uppercase tracking-[0.08em] text-warn-100">
+                  <span className="inline-flex items-center rounded-full border border-warn-300/30 bg-amber-400/10 px-3 py-1.5 font-semibold text-warn-100">
                     {t("invite.publicTag")}
                   </span>
                 </Tooltip>
               )}
               {info.is_important && (
                 <Tooltip label={t("invite.reputationStakeTooltip")} placement="top">
-                  <span className="inline-flex items-center rounded-full border border-tone-white/20 bg-tone-white/5 px-3 py-1.5 font-semibold uppercase tracking-[0.08em] text-tone-200">
+                  <span className="inline-flex items-center rounded-full border border-tone-white/20 bg-tone-white/5 px-3 py-1.5 font-semibold text-tone-200">
                     {t("promises.important.label")}
                   </span>
                 </Tooltip>
@@ -552,24 +541,24 @@ export default function InvitePage() {
 
             <dl className="mt-6 grid gap-3 rounded-2xl border border-tone-white/10 bg-tone-black/30 p-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-tone-400">{t("invite.createdByLabel")}</dt>
+                <dt className="text-xs text-tone-400">{t("invite.createdByLabel")}</dt>
                 <dd className="mt-1 font-medium text-tone-white">{creatorName}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-tone-400">{t("invite.invitedSideLabel")}</dt>
+                <dt className="text-xs text-tone-400">{t("invite.invitedSideLabel")}</dt>
                 <dd className="mt-1 font-medium text-tone-white">{invitedSideName}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-tone-400">{t("invite.roleLine.label")}</dt>
+                <dt className="text-xs text-tone-400">{t("invite.roleLine.label")}</dt>
                 <dd className="mt-1 font-medium text-tone-white">{roleLine}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-tone-400">{t("invite.statusLabel")}</dt>
+                <dt className="text-xs text-tone-400">{t("invite.statusLabel")}</dt>
                 <dd className="mt-1 font-medium text-tone-white">{t(`invite.status.${inviteStatus}`)}</dd>
               </div>
               {inviteAccepted && (
                 <div className="sm:col-span-2">
-                  <dt className="text-xs uppercase tracking-[0.14em] text-tone-400">{t("invite.acceptedByLabel")}</dt>
+                  <dt className="text-xs text-tone-400">{t("invite.acceptedByLabel")}</dt>
                   <dd className="mt-1 font-medium text-tone-white">{invitedSideName}</dd>
                 </div>
               )}
@@ -577,7 +566,7 @@ export default function InvitePage() {
 
             {hasDetails && (
               <section className="mt-6 rounded-2xl border border-tone-white/10 bg-tone-black/30 p-4">
-                <h3 className="text-xs uppercase tracking-[0.14em] text-tone-400">
+                <h3 className="text-sm font-medium text-tone-200">
                   {t("invite.dealDetailsLabel")}
                 </h3>
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-tone-100">
@@ -591,7 +580,7 @@ export default function InvitePage() {
                 link until asked for, as on the create form. */}
             {canAccept && inviteRole === "executor" && hasCreatorCondition && (
               <section className="mt-6 rounded-2xl border border-tone-white/10 bg-tone-black/30 p-4">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-tone-400">
+                <h3 className="text-sm font-medium text-tone-200">
                   {t("invite.condition.sectionTitle")}
                 </h3>
                   <>
@@ -640,7 +629,7 @@ export default function InvitePage() {
             {canAccept && inviteRole === "executor" && !hasCreatorCondition && (
               conditionChoice === "add" ? (
                 <section className="mt-6 rounded-2xl border border-tone-white/10 bg-tone-black/30 p-4">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-tone-400">
+                  <h3 className="text-sm font-medium text-tone-200">
                     {t("invite.condition.sectionTitle")}
                   </h3>
                   <textarea
@@ -726,7 +715,7 @@ export default function InvitePage() {
                         void accept();
                       }
                     }}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/25 transition hover:translate-y-[-1px] hover:shadow-accent-400/40 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {busy
                       ? t("invite.processing")
@@ -775,7 +764,7 @@ export default function InvitePage() {
                   setShowDeclineModal(false);
                   void decline();
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold text-tone-white shadow-lg shadow-danger-500/25 transition hover:bg-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold text-tone-white transition hover:bg-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
               >
                 {t("invite.declineModal.confirm")}
               </button>
@@ -808,7 +797,7 @@ export default function InvitePage() {
                   setShowAcceptModal(false);
                   await accept();
                 }}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ntone-950"
               >
                 {t("invite.publicModal.confirm")}
               </button>

@@ -160,7 +160,7 @@ export default function NewQuickDisputePage() {
     <PageShell>
       <StepsBar current={draft.question.trim() ? 1 : 0} />
       {/* No subtitle: each format explains itself at the bottom, by the other side's bubble and the button. */}
-      <h1 className="text-3xl font-semibold text-tone-white sm:text-4xl">{t("decide.title")}</h1>
+      <h1 className="text-3xl font-semibold text-tone-white">{t("decide.title")}</h1>
 
       <ChoiceToggle
         label={t("decide.format.label")}

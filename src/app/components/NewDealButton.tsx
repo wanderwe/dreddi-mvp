@@ -21,7 +21,7 @@ export function NewDealButton({
 }: NewDealButtonProps) {
   const locale = useLocale();
   const baseClasses =
-    "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-accent-500/30 transition hover:translate-y-[-1px] hover:shadow-accent-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950";
+    "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-tone-950";
 
   if (variant === "icon") {
     return (
@@ -29,7 +29,7 @@ export function NewDealButton({
         href={localizePath(href, locale)}
         ariaLabel={label}
         className={[
-          "bg-emerald-400 text-tone-50 shadow-lg shadow-accent-500/30 hover:bg-emerald-300 hover:text-tone-50 focus-visible:text-tone-50 active:text-tone-50 border-accent-300/60",
+          "bg-emerald-400 text-tone-50 hover:bg-emerald-300 hover:text-tone-50 focus-visible:text-tone-50 active:text-tone-50 border-accent-300/60",
           className,
         ]
           .filter(Boolean)
