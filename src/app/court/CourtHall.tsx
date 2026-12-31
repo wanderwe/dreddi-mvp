@@ -1,19 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeft, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, Volume2, VolumeX, X } from "lucide-react";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
 import { Tooltip } from "@/app/components/ui/Tooltip";
 import { useSignedIn } from "@/app/decide/shared";
 import { funnelRef, track, visitorId } from "@/lib/events/client";
 import { useLocale, useT } from "@/lib/i18n/I18nProvider";
-import { VERDICT_AT, courtCaseFor, verdictWhen, type CourtSide, type CourtState } from "@/lib/court/cases";
+import { COURT_CASES, isAnnounced, verdictWhen, type CourtCase, type CourtSide, type CourtState } from "@/lib/court/cases";
 import { CourtScene, type GavelState, type HallLayout } from "./CourtScene";
 import "./court.css";
 
-// The courtroom for one case: the doors, both sides' speeches one by one, then a vote. The ruling
-// opens by itself at VERDICT_AT: jurors see it at once, a newcomer may hear both sides and vote first (not counted).
+// The courtroom: the doors, both sides' speeches one by one, then a vote. The next case is a swipe up away, as in
+// a feed, without the doors. The ruling opens by itself at the case's verdictAt: jurors see it at once, a newcomer may hear both sides and vote first (not counted).
 
 const PANEL = 188;
 const MIN_HEIGHT = 770;
@@ -53,72 +53,9 @@ function countViewer(caseId: string) {
   }
 }
 
-export function CourtHall() {
-  const t = useT();
-  const locale = useLocale();
-  const signedIn = useSignedIn();
-  const lang = locale === "en" ? "en" : "uk";
-  const text = courtCaseFor(lang);
-  const { names, speeches } = text;
-
-  const viewRef = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState(() => fit(390, MIN_HEIGHT));
-  const [phase, setPhase] = useState<Phase>("door");
-  const [doors, setDoors] = useState(true);
-  const [lit, setLit] = useState(false);
-  const [seated, setSeated] = useState(false);
-  const [gavel, setGavel] = useState<GavelState>("");
-  const [step, setStep] = useState(0);
-  const [reached, setReached] = useState(-1);
-  const [choice, setChoice] = useState<CourtSide | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [wanted, setWanted] = useState(false);
-  const [transcript, setTranscript] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [sound, setSound] = useState(true);
-  const [court, setCourt] = useState<CourtState>({ mine: null, late: false, viewers: null, voted: null, ruling: null });
-
-  useEffect(() => {
-    const view = viewRef.current;
-    if (!view) return;
-    const measure = () => setSize(fit(view.clientWidth, view.clientHeight));
-    const observer = new ResizeObserver(measure);
-    observer.observe(view);
-    // The page under the hall must not scroll.
-    const { overflow } = document.documentElement.style;
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      observer.disconnect();
-      document.documentElement.style.overflow = overflow;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (signedIn !== null) track("vote_view", `court-${lang}-${funnelRef(signedIn)}`.slice(0, 64));
-  }, [signedIn, lang]);
-
-  useEffect(() => {
-    const load = () => {
-      const visitor = visitorId();
-      void fetch(`/api/court?lang=${lang}${visitor ? `&visitor=${visitor}` : ""}${rulingParam()}`)
-        .then((res) => (res.ok ? (res.json() as Promise<CourtState>) : null))
-        .then((state) => state && setCourt((now) => ({ ...state, mine: now.mine ?? state.mine })))
-        .catch(() => undefined);
-    };
-    load();
-    const left = Date.parse(VERDICT_AT) - Date.now();
-    if (left <= 0 || left > MAX_WAIT) return;
-    const timer = setTimeout(load, left + 2000);
-    return () => clearTimeout(timer);
-  }, [lang]);
-
-  useEffect(() => {
-    if (!transcript) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setTranscript(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [transcript]);
-
+// One sound for the whole visit: turned off in one case, it stays off in the next.
+function useCourtSound() {
+  const [on, setOn] = useState(true);
   const audio = useRef<AudioContext | null>(null);
   const soundOn = useRef(true);
   const alive = useRef(true);
@@ -150,6 +87,127 @@ export function CourtHall() {
       // No sound is fine.
     }
   }, []);
+  const toggle = () => {
+    soundOn.current = !on;
+    setOn(!on);
+  };
+  return { on, toggle, tone };
+}
+
+const NOTHING: CourtState = { mine: null, late: false, viewers: null, voted: null, ruling: null };
+
+export function CourtHall() {
+  const lang = useLocale() === "en" ? "en" : "uk";
+  const cases = COURT_CASES[lang];
+  const signedIn = useSignedIn();
+  const [index, setIndex] = useState(0);
+  // Which way the case comes in; none for the first one, behind the doors.
+  const [move, setMove] = useState<"up" | "down" | null>(null);
+  // Kept here, not in the case, so that the answer to a vote is still there after a look at the other case.
+  const [courts, setCourts] = useState<Record<string, CourtState>>({});
+  const sound = useCourtSound();
+  const keep = useCallback((id: string, state: CourtState) => setCourts((now) => ({ ...now, [id]: { ...state, mine: state.mine ?? now[id]?.mine ?? null } })), []);
+
+  useEffect(() => {
+    if (signedIn !== null) track("vote_view", `court-${lang}-${funnelRef(signedIn)}`.slice(0, 64));
+  }, [signedIn, lang]);
+
+  useEffect(() => {
+    const visitor = visitorId();
+    const load = ({ id }: CourtCase) =>
+      void fetch(`/api/court?case=${id}${visitor ? `&visitor=${visitor}` : ""}${rulingParam()}`)
+        .then((res) => (res.ok ? (res.json() as Promise<CourtState>) : null))
+        .then((state) => state && keep(id, state))
+        .catch(() => undefined);
+    const timers = cases.map((item) => {
+      load(item);
+      const left = Date.parse(item.verdictAt) - Date.now();
+      return left > 0 && left <= MAX_WAIT ? setTimeout(() => load(item), left + 2000) : undefined;
+    });
+    return () => timers.forEach(clearTimeout);
+  }, [cases, keep]);
+
+  const go = (by: 1 | -1) => {
+    const next = cases[index + by];
+    if (!next) return;
+    track("vote_cta", `court-next-${next.id}`);
+    setMove(by === 1 ? "up" : "down");
+    setIndex(index + by);
+  };
+  const item = cases[index];
+  return (
+    <CourtHearing
+      key={item.id}
+      text={item}
+      lang={lang}
+      court={courts[item.id] ?? NOTHING}
+      setCourt={(state) => keep(item.id, state)}
+      move={move}
+      before={index > 0}
+      more={index < cases.length - 1}
+      go={go}
+      sound={sound}
+    />
+  );
+}
+
+type HearingProps = {
+  text: CourtCase;
+  lang: "uk" | "en";
+  court: CourtState;
+  setCourt: (state: CourtState) => void;
+  move: "up" | "down" | null;
+  before: boolean;
+  more: boolean;
+  go: (by: 1 | -1) => void;
+  sound: ReturnType<typeof useCourtSound>;
+};
+
+function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sound: { on: sound, toggle: toggleSound, tone } }: HearingProps) {
+  const t = useT();
+  const { names, speeches } = text;
+
+  const viewRef = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState(() => fit(390, MIN_HEIGHT));
+  const [phase, setPhase] = useState<Phase>(move ? "intro" : "door");
+  const [doors, setDoors] = useState(!move);
+  const [lit, setLit] = useState(move !== null);
+  const [seated, setSeated] = useState(move !== null);
+  const [gavel, setGavel] = useState<GavelState>("");
+  const [step, setStep] = useState(0);
+  const [reached, setReached] = useState(-1);
+  const [choice, setChoice] = useState<CourtSide | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [wanted, setWanted] = useState(false);
+  const [transcript, setTranscript] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  // The first case counts its viewer when the doors open.
+  useEffect(() => {
+    if (move) countViewer(text.id);
+  }, [move, text.id]);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    const measure = () => setSize(fit(view.clientWidth, view.clientHeight));
+    const observer = new ResizeObserver(measure);
+    observer.observe(view);
+    // The page under the hall must not scroll.
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.overflow = overflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!transcript) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setTranscript(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [transcript]);
 
   const strike = async (times: number) => {
     for (let i = 0; i < times; i++) {
@@ -166,14 +224,19 @@ export function CourtHall() {
   };
 
   // Three strikes, the winning side in gold, then the paper.
+  const announced = useRef(false);
   const announce = async () => {
+    announced.current = true;
     setPhase("strike");
-    track("vote_seen", `court-verdict-${lang}`);
+    track("vote_seen", `court-verdict-${text.id}`);
     await pause(500);
     await strike(3);
     await pause(1600);
     setPhase("ruling");
   };
+
+  // The verdict closed and opened again: the paper at once, the gavel fell already.
+  const showRuling = () => (announced.current ? setPhase("ruling") : void announce());
 
   const enter = async () => {
     if (phase !== "door") return;
@@ -217,7 +280,7 @@ export function CourtHall() {
     setReached(speeches.length);
     setPhase("vote");
     // Tells people who left during the speeches from those who heard both sides and did not vote.
-    track("vote_seen", `court-ballot-${lang}`);
+    track("vote_seen", `court-ballot-${text.id}`);
   };
 
   // Back to what was said before, and forward again but only as far as already heard: -1 is Dreddi's opening words,
@@ -231,10 +294,22 @@ export function CourtHall() {
     else if (next === speeches.length) setPhase("vote");
     else hear(next);
   };
+  const canLeaf = ["order", "intro", "hear", "vote", "sent", "ruling"].includes(phase) && !busy && !transcript;
+  // To another case, but never in the middle of the doors, the gavel or a vote being saved.
+  const leaf = (by: 1 | -1) => {
+    if (canLeaf) go(by);
+  };
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") turn(-1);
       if (event.key === "ArrowRight") turn(1);
+      if (phase === "ruling") {
+        // The arrows scroll the paper here.
+        if (event.key === "Escape" && !transcript) setPhase("intro");
+        return;
+      }
+      if (event.key === "ArrowDown") leaf(1);
+      if (event.key === "ArrowUp") leaf(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -257,7 +332,7 @@ export function CourtHall() {
       ? await fetch(`/api/court?${rulingParam()}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lang, side: choice, visitor }),
+          body: JSON.stringify({ case: text.id, side: choice, visitor }),
         }).catch(() => null)
       : null;
     setBusy(false);
@@ -281,6 +356,7 @@ export function CourtHall() {
   const struck = phase === "strike" || phase === "ruling";
   const last = step === speeches.length - 1;
 
+  const outcome = (winner: CourtSide | null) => (winner ? t("court.closer", { name: names[winner] }) : t("court.even"));
   let tag = t("court.judge");
   let color: string = COLOR.A;
   let line = t("court.order");
@@ -288,28 +364,35 @@ export function CourtHall() {
   if (sent) {
     // A jury for one's own dispute does not exist yet: the button measures who wants it and then says so, instead of
     // leading to the form, where people looked for jurors and found none.
-    line = wanted ? t("court.wanted") : t("court.counted", { when: verdictWhen(lang) });
+    line = wanted ? t("court.wanted") : t("court.counted", { when: verdictWhen(lang, text.verdictAt) });
   }
   if (sent || struck) {
     actions = (
       <>
-        <LocalizedLink href="/vote?from=court" onClick={() => track("vote_cta", `court-more-${lang}`)} className="btn quiet slim">
-          {t("court.more")}
-        </LocalizedLink>
+        {!more && (
+          <LocalizedLink href="/vote?from=court" onClick={() => track("vote_cta", `court-more-${lang}`)} className="btn quiet slim">
+            {t("court.more")}
+          </LocalizedLink>
+        )}
         {wanted ? (
-          <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", `court-${text.id}`)} className="btn">
+          <LocalizedLink href="/decide/new" onClick={() => track("vote_cta", `court-${text.id}`)} className={`btn ${more ? "quiet slim" : ""}`}>
             {t("court.withDreddi")}
           </LocalizedLink>
         ) : (
           <button
             type="button"
-            className="btn"
+            className={`btn ${more ? "quiet slim" : ""}`}
             onClick={() => {
-              track("vote_cta", `court-want-${lang}`);
+              track("vote_cta", `court-want-${text.id}`);
               setWanted(true);
             }}
           >
             {t("court.want")}
+          </button>
+        )}
+        {more && (
+          <button type="button" className="btn" onClick={() => go(1)}>
+            {t("court.next")}
           </button>
         )}
       </>
@@ -317,15 +400,22 @@ export function CourtHall() {
   }
   if (struck) {
     actions = phase === "ruling" ? actions : null;
-    if (ruling) line = t("court.closer", { name: names[ruling.winner] });
+    if (ruling) line = outcome(ruling.winner);
   } else if (sent) {
     // The announcement came while the page was open.
     if (ruling) {
       line = t("court.titleRuled");
       actions = (
-        <button type="button" className="btn" onClick={() => void announce()}>
-          {t("court.skip")}
-        </button>
+        <>
+          <button type="button" className={`btn ${more ? "quiet" : ""}`} onClick={showRuling}>
+            {t("court.skip")}
+          </button>
+          {more && (
+            <button type="button" className="btn" onClick={() => go(1)}>
+              {t("court.next")}
+            </button>
+          )}
+        </>
       );
     }
   } else if (phase === "order") {
@@ -335,11 +425,11 @@ export function CourtHall() {
       </button>
     );
   } else if (phase === "intro") {
-    line = t(ruling ? "court.ruled" : "court.intro");
+    line = t(ruling || isAnnounced(text) ? "court.ruled" : text.juryOnly ? "court.introJury" : "court.intro");
     actions = (
       <>
         {ruling && (
-          <button type="button" className="btn quiet" onClick={() => void announce()}>
+          <button type="button" className="btn quiet" onClick={showRuling}>
             {t("court.skip")}
           </button>
         )}
@@ -405,7 +495,7 @@ export function CourtHall() {
     <main className="court">
       <div
         ref={viewRef}
-        className="view"
+        className={`view ${move ? `from-${move}` : ""}`}
         onTouchStart={(event) => {
           const { clientX: x, clientY: y } = event.touches[0];
           // From the very edge the phone itself goes back a page.
@@ -418,6 +508,7 @@ export function CourtHall() {
           const dx = event.changedTouches[0].clientX - from.x;
           const dy = event.changedTouches[0].clientY - from.y;
           if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx > 0 ? -1 : 1);
+          else if (Math.abs(dy) > 70 && Math.abs(dy) > 2 * Math.abs(dx)) leaf(dy > 0 ? -1 : 1);
         }}
       >
         <div className="stage" style={{ ...stage, height: size.h }}>
@@ -475,10 +566,7 @@ export function CourtHall() {
                   type="button"
                   className="icon"
                   aria-label={soundLabel}
-                  onClick={() => {
-                    soundOn.current = !sound;
-                    setSound(!sound);
-                  }}
+                  onClick={toggleSound}
                 >
                   <SoundIcon className="h-5 w-5" aria-hidden />
                 </button>
@@ -492,15 +580,36 @@ export function CourtHall() {
           </div>
         </div>
       </div>
+      {!doors && (before || more) && (
+        <nav className="leafs" style={{ "--k": size.k } as CSSProperties}>
+          <Tooltip label={t("court.previous")}>
+            <button type="button" aria-label={t("court.previous")} disabled={!before || !canLeaf} onClick={() => leaf(-1)}>
+              <ArrowUp className="h-5 w-5" aria-hidden />
+            </button>
+          </Tooltip>
+          <Tooltip label={t("court.next")}>
+            <button type="button" aria-label={t("court.next")} disabled={!more || !canLeaf} onClick={() => leaf(1)}>
+              <ArrowDown className="h-5 w-5" aria-hidden />
+            </button>
+          </Tooltip>
+        </nav>
+      )}
       {phase === "ruling" && ruling && (
         <div className="ruling">
           <article className="paper">
             <div className="paper-head">
               <span>{t("court.ruling")}</span>
-              {transcriptLink}
+              <span className="paper-links">
+                {transcriptLink}
+                <Tooltip label={t("court.toHall")}>
+                  <button type="button" className="icon" aria-label={t("court.toHall")} onClick={() => setPhase("intro")}>
+                    <X className="h-5 w-5" aria-hidden />
+                  </button>
+                </Tooltip>
+              </span>
             </div>
             <p className="paper-question">{text.question}</p>
-            <h2>{t("court.closer", { name: names[ruling.winner] })}</h2>
+            <h2>{outcome(ruling.winner)}</h2>
             <div className="tally" aria-hidden>
               {SIDES.filter((side) => ruling.split[side] > 0).map((side) => (
                 <i key={side} style={{ "--c": COLOR[side], flex: ruling.split[side] } as CSSProperties} />
@@ -513,14 +622,15 @@ export function CourtHall() {
                 </span>
               ))}
             </p>
-            <p className="note">{t(ruling.tie ? "court.tie" : "court.votes")}</p>
+            <p className="note">{t(!ruling.dreddi ? "court.juryVotes" : ruling.tie ? "court.tie" : "court.votes")}</p>
             {court.mine && (
               <p className="note">
-                {t(court.mine === ruling.winner ? "court.with" : "court.against", { name: names[court.mine] })} {court.late && t("court.late")}
+                {ruling.winner ? t(court.mine === ruling.winner ? "court.with" : "court.against", { name: names[court.mine] }) : `${t("court.yourVote")}: ${names[court.mine]}.`}{" "}
+                {court.late && t("court.late")}
               </p>
             )}
             <div className="reason">
-              <b>{t("court.dreddiVote", { name: names[ruling.dreddi] })}</b>
+              <b>{ruling.dreddi ? t("court.dreddiVote", { name: names[ruling.dreddi] }) : t("court.noVote")}</b>
               <p>{ruling.why}</p>
               <p>{ruling.nuance}</p>
             </div>

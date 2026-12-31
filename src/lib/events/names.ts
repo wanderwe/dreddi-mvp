@@ -38,9 +38,10 @@ export const EVENT_NAMES = [
   // server did not record (ref: the HTTP status or «network»). vote_view's ref is «home» or «form» from our own
   // links, «share» from a shared dispute; vote_cta «share-<dispute>» is the share button.
   // The courtroom (/court, since 2026-12-23) logs the same events: vote_view «court-<lang>-<who>» (the page opened),
-  // vote_seen, vote_cast with the case id («lottery» Ukrainian, «lottery-en» English, separate sittings: once per browser on entering the hall; voted),
-  // vote_seen «court-verdict-<lang>» (saw the ruling), «court-ballot-<lang>» (heard all the speeches and came to the vote; count visitors, not rows),
-  // vote_cta «court-want-<lang>» (wants a jury for an own dispute), «court-<case>» (then went to the form) and «court-more-<lang>» (to /vote, whose vote_view ref is then «court»),
+  // vote_seen, vote_cast with the case id («lottery» Ukrainian, «lottery-en» English, separate sittings, and so on: once per browser on entering the hall; voted),
+  // vote_seen «court-verdict-<case>» (saw the ruling), «court-ballot-<case>» (heard all the speeches and came to the vote; count visitors, not rows),
+  // vote_cta «court-next-<case>» (went on to that case), «court-want-<case>» (wants a jury for an own dispute), «court-<case>» (then went to the form) and «court-more-<lang>» (to /vote, whose vote_view ref is then «court»),
+  // (until 2027 verdict, ballot and want had <lang> in place of <case>, all for the lottery),
   // «to-court-<lang>» (from the end of the /vote deck to the courtroom).
   "vote_seen",
   "vote_error",

@@ -1,4 +1,4 @@
-// Asks the real Dreddi judge about the courtroom case in each language and prints the verdict, which is then kept
+// Asks the real Dreddi judge about the newest courtroom case in each language and prints the verdict, which is then kept
 // in src/lib/court/verdicts.ts. He gets the same lines the jurors hear and nothing else. Writes nothing.
 // Costs a few cents a run. Run: npx jiti scripts/court-verdict.ts   (needs ANTHROPIC_API_KEY in .env.local)
 import { readFileSync } from "node:fs";
@@ -12,7 +12,7 @@ for (const line of readFileSync(".env.local", "utf8").split("\n")) {
 
 void Promise.all(
   (["uk", "en"] as const).map(async (lang) => {
-    const { question, names, speeches } = COURT_CASES[lang];
+    const { question, names, speeches } = COURT_CASES[lang][0];
     const [position, rebuttal] = [0, 1].map((i) => (side: CourtSide) => speeches.filter((s) => s.side === side)[i].text);
     const { verdict, model, usage } = await askQuickVerdict({
       lang,
