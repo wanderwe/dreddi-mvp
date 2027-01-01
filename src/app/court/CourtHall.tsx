@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ArrowDown, ArrowLeft, ArrowUp, Volume2, VolumeX, X } from "lucide-react";
 import { DreddiLogoMark } from "@/app/components/DreddiLogo";
 import { LocalizedLink } from "@/app/components/LocalizedLink";
@@ -19,6 +20,9 @@ const PANEL = 188;
 const MIN_HEIGHT = 770;
 const COLOR = { A: "#5fe0ae", B: "#7cb5ff" } as const;
 const SIDES = ["A", "B"] as const;
+// The next case follows the finger and the two halls pass as frames of one strip, with a gap between them.
+const SLIDE = 420;
+const GAP = 16;
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type Phase = "door" | "enter" | "order" | "intro" | "hear" | "vote" | "sent" | "strike" | "ruling";
@@ -101,8 +105,12 @@ export function CourtHall() {
   const cases = COURT_CASES[lang];
   const signedIn = useSignedIn();
   const [index, setIndex] = useState(0);
-  // Which way the case comes in; none for the first one, behind the doors.
-  const [move, setMove] = useState<"up" | "down" | null>(null);
+  // Only the very first case stands behind the doors.
+  const [moved, setMoved] = useState(false);
+  // The neighbour on its way in, there only while the strip moves.
+  const [peek, setPeek] = useState<1 | -1 | null>(null);
+  const strip = useRef<HTMLDivElement | null>(null);
+  const sliding = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Kept here, not in the case, so that the answer to a vote is still there after a look at the other case.
   const [courts, setCourts] = useState<Record<string, CourtState>>({});
   const sound = useCourtSound();
@@ -127,27 +135,93 @@ export function CourtHall() {
     return () => timers.forEach(clearTimeout);
   }, [cases, keep]);
 
+  // The page under the hall must not scroll.
+  useEffect(() => {
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = overflow;
+      if (sliding.current) clearTimeout(sliding.current);
+    };
+  }, []);
+
+  // The new case has become the current one: the strip starts from zero again, before the browser paints.
+  useLayoutEffect(() => {
+    if (strip.current) strip.current.style.cssText = "";
+  }, [index]);
+
+  const slide = (to: string, done: () => void) => {
+    const el = strip.current;
+    if (!el) return;
+    const ms = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : SLIDE;
+    void el.offsetHeight;
+    el.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.2,1)`;
+    el.style.transform = to;
+    sliding.current = setTimeout(() => {
+      sliding.current = null;
+      done();
+    }, ms);
+  };
+
   const go = (by: 1 | -1) => {
     const next = cases[index + by];
-    if (!next) return;
+    if (!next || sliding.current) return;
     track("vote_cta", `court-next-${next.id}`);
-    setMove(by === 1 ? "up" : "down");
-    setIndex(index + by);
+    flushSync(() => setPeek(by));
+    slide(`translateY(calc(${-by} * (100% + ${GAP}px)))`, () => {
+      setMoved(true);
+      setIndex(index + by);
+      setPeek(null);
+    });
   };
-  const item = cases[index];
+
+  const drag = (dy: number) => {
+    if (!strip.current || sliding.current) return;
+    const by = dy < 0 ? 1 : -1;
+    const there = Boolean(cases[index + by]);
+    setPeek(there ? by : null);
+    strip.current.style.transition = "none";
+    // Past the last case the hall gives a little and comes back.
+    strip.current.style.transform = `translateY(${there ? dy : dy * 0.2}px)`;
+  };
+  const drop = (dy: number) => {
+    if (sliding.current) return;
+    const by = dy < 0 ? 1 : -1;
+    if (Math.abs(dy) > 70 && cases[index + by]) go(by);
+    else
+      slide("translateY(0)", () => {
+        if (strip.current) strip.current.style.cssText = "";
+        setPeek(null);
+      });
+  };
+
   return (
-    <CourtHearing
-      key={item.id}
-      text={item}
-      lang={lang}
-      court={courts[item.id] ?? NOTHING}
-      setCourt={(state) => keep(item.id, state)}
-      move={move}
-      before={index > 0}
-      more={index < cases.length - 1}
-      go={go}
-      sound={sound}
-    />
+    <main className="court">
+      <div ref={strip} className="strip">
+        {cases.map((item, i) => {
+          const current = i === index;
+          if (!current && (peek === null || i !== index + peek)) return null;
+          return (
+            <div key={item.id} className="slot" style={{ top: `calc(${i - index} * (100% + ${GAP}px))` }} inert={!current}>
+              <CourtHearing
+                text={item}
+                lang={lang}
+                court={courts[item.id] ?? NOTHING}
+                setCourt={(state) => keep(item.id, state)}
+                inside={moved || !current}
+                current={current}
+                before={i > 0}
+                more={i < cases.length - 1}
+                go={go}
+                drag={drag}
+                drop={drop}
+                sound={sound}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </main>
   );
 }
 
@@ -156,23 +230,28 @@ type HearingProps = {
   lang: "uk" | "en";
   court: CourtState;
   setCourt: (state: CourtState) => void;
-  move: "up" | "down" | null;
+  // Already past the doors: every case but the first one.
+  inside: boolean;
+  // Not the neighbour that is only passing by.
+  current: boolean;
   before: boolean;
   more: boolean;
   go: (by: 1 | -1) => void;
+  drag: (dy: number) => void;
+  drop: (dy: number) => void;
   sound: ReturnType<typeof useCourtSound>;
 };
 
-function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sound: { on: sound, toggle: toggleSound, tone } }: HearingProps) {
+function CourtHearing({ text, lang, court, setCourt, inside, current, before, more, go, drag, drop, sound: { on: sound, toggle: toggleSound, tone } }: HearingProps) {
   const t = useT();
   const { names, speeches } = text;
 
   const viewRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState(() => fit(390, MIN_HEIGHT));
-  const [phase, setPhase] = useState<Phase>(move ? "intro" : "door");
-  const [doors, setDoors] = useState(!move);
-  const [lit, setLit] = useState(move !== null);
-  const [seated, setSeated] = useState(move !== null);
+  const [phase, setPhase] = useState<Phase>(inside ? "intro" : "door");
+  const [doors, setDoors] = useState(!inside);
+  const [lit, setLit] = useState(inside);
+  const [seated, setSeated] = useState(inside);
   const [gavel, setGavel] = useState<GavelState>("");
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(-1);
@@ -184,8 +263,8 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
 
   // The first case counts its viewer when the doors open.
   useEffect(() => {
-    if (move) countViewer(text.id);
-  }, [move, text.id]);
+    if (inside && current) countViewer(text.id);
+  }, [inside, current, text.id]);
 
   useEffect(() => {
     const view = viewRef.current;
@@ -193,13 +272,7 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
     const measure = () => setSize(fit(view.clientWidth, view.clientHeight));
     const observer = new ResizeObserver(measure);
     observer.observe(view);
-    // The page under the hall must not scroll.
-    const { overflow } = document.documentElement.style;
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      observer.disconnect();
-      document.documentElement.style.overflow = overflow;
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -294,17 +367,18 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
     else if (next === speeches.length) setPhase("vote");
     else hear(next);
   };
-  const canLeaf = ["order", "intro", "hear", "vote", "sent", "ruling"].includes(phase) && !busy && !transcript;
+  const canLeaf = ["order", "intro", "hear", "vote", "sent"].includes(phase) && !busy && !transcript;
   // To another case, but never in the middle of the doors, the gavel or a vote being saved.
   const leaf = (by: 1 | -1) => {
     if (canLeaf) go(by);
   };
   useEffect(() => {
+    if (!current) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") turn(-1);
       if (event.key === "ArrowRight") turn(1);
       if (phase === "ruling") {
-        // The arrows scroll the paper here.
+        // The verdict covers the hall: close it first, the arrows only scroll it.
         if (event.key === "Escape" && !transcript) setPhase("intro");
         return;
       }
@@ -314,7 +388,7 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const touch = useRef<{ x: number; y: number; dragging: boolean } | null>(null);
 
   const pick = (side: CourtSide) => {
     if (phase !== "vote" || busy) return;
@@ -492,14 +566,26 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
   const SoundIcon = sound ? Volume2 : VolumeX;
 
   return (
-    <main className="court">
+    <>
       <div
         ref={viewRef}
-        className={`view ${move ? `from-${move}` : ""}`}
+        className="view"
         onTouchStart={(event) => {
           const { clientX: x, clientY: y } = event.touches[0];
           // From the very edge the phone itself goes back a page.
-          touch.current = event.touches.length === 1 && x > 24 && x < window.innerWidth - 24 ? { x, y } : null;
+          touch.current = event.touches.length === 1 && x > 24 && x < window.innerWidth - 24 ? { x, y, dragging: false } : null;
+        }}
+        onTouchMove={(event) => {
+          const from = touch.current;
+          if (!from) return;
+          const dx = event.touches[0].clientX - from.x;
+          const dy = event.touches[0].clientY - from.y;
+          if (!from.dragging && canLeaf && Math.abs(dy) > 10 && Math.abs(dy) > 1.5 * Math.abs(dx)) from.dragging = true;
+          if (from.dragging) drag(dy);
+        }}
+        onTouchCancel={() => {
+          if (touch.current?.dragging) drop(0);
+          touch.current = null;
         }}
         onTouchEnd={(event) => {
           const from = touch.current;
@@ -507,8 +593,8 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
           if (!from) return;
           const dx = event.changedTouches[0].clientX - from.x;
           const dy = event.changedTouches[0].clientY - from.y;
-          if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx > 0 ? -1 : 1);
-          else if (Math.abs(dy) > 70 && Math.abs(dy) > 2 * Math.abs(dx)) leaf(dy > 0 ? -1 : 1);
+          if (from.dragging) drop(dy);
+          else if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx > 0 ? -1 : 1);
         }}
       >
         <div className="stage" style={{ ...stage, height: size.h }}>
@@ -557,30 +643,32 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
             </>
           )}
         </div>
-        <div className="stage bar-stage" style={stage}>
-          <div className="bar">
-            <span>{t("arbitration.caseNumber", { number: text.number })}</span>
-            <span className="bar-buttons">
-              <Tooltip label={soundLabel}>
-                <button
-                  type="button"
-                  className="icon"
-                  aria-label={soundLabel}
-                  onClick={toggleSound}
-                >
-                  <SoundIcon className="h-5 w-5" aria-hidden />
-                </button>
-              </Tooltip>
-              <Tooltip label={leaveLabel}>
-                <LocalizedLink href="/" className="icon" aria-label={leaveLabel}>
-                  <X className="h-5 w-5" aria-hidden />
-                </LocalizedLink>
-              </Tooltip>
-            </span>
+        {phase !== "ruling" && (
+          <div className="stage bar-stage" style={stage}>
+            <div className="bar">
+              <span>{t("arbitration.caseNumber", { number: text.number })}</span>
+              <span className="bar-buttons">
+                <Tooltip label={soundLabel}>
+                  <button
+                    type="button"
+                    className="icon"
+                    aria-label={soundLabel}
+                    onClick={toggleSound}
+                  >
+                    <SoundIcon className="h-5 w-5" aria-hidden />
+                  </button>
+                </Tooltip>
+                <Tooltip label={leaveLabel}>
+                  <LocalizedLink href="/" className="icon" aria-label={leaveLabel}>
+                    <X className="h-5 w-5" aria-hidden />
+                  </LocalizedLink>
+                </Tooltip>
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
-      {!doors && (before || more) && (
+      {!doors && phase !== "ruling" && (before || more) && (
         <nav className="leafs" style={{ "--k": size.k } as CSSProperties}>
           <Tooltip label={t("court.previous")}>
             <button type="button" aria-label={t("court.previous")} disabled={!before || !canLeaf} onClick={() => leaf(-1)}>
@@ -595,7 +683,7 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
         </nav>
       )}
       {phase === "ruling" && ruling && (
-        <div className="ruling">
+        <div className="ruling full" role="dialog" aria-modal="true" aria-label={t("court.ruling")}>
           <article className="paper">
             <div className="paper-head">
               <span>{t("court.ruling")}</span>
@@ -674,6 +762,6 @@ function CourtHearing({ text, lang, court, setCourt, move, before, more, go, sou
           </div>
         </div>
       )}
-    </main>
+    </>
   );
 }

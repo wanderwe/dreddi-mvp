@@ -3,10 +3,9 @@
 .court button, .court a { cursor: pointer; }
 .court button:focus-visible, .court a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .court .view { touch-action: none; position: absolute; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-/* the next case comes from below, the previous one from above */
-.court .from-up { animation: court-up .42s cubic-bezier(.2,.8,.2,1); } .court .from-down { animation: court-down .42s cubic-bezier(.2,.8,.2,1); }
-@keyframes court-up { from { transform: translateY(70%); opacity: 0; } }
-@keyframes court-down { from { transform: translateY(-70%); opacity: 0; } }
+/* the cases lie on one strip, one above the other; it moves with the finger */
+.court .strip { position: absolute; inset: 0; will-change: transform; }
+.court .slot { position: absolute; left: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
 .court .stage { position: absolute; left: 50%; top: 0; width: 390px; transform-origin: 0 0; }
 .court .stage.bar-stage { height: 0; z-index: 6; }
 .court .scene { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
@@ -35,7 +34,7 @@
 .court .actions.end { gap: 6px; } .court .actions.end .btn { font-size: 14px; padding: 0 9px; }
 @media (min-width: 600px) { .court .panel { left: 0; right: 0; bottom: 12px; height: 176px; padding: 11px 20px 11px; border: 1px solid #ffffff1f; border-radius: 22px; } .court .line { margin-bottom: 5px; } }
 
-/* a mouse has no swipe: the way to the other cases stands beside the hall, and over the verdict too */
+/* a mouse has no swipe: the way to the other cases stands beside the hall */
 .court .leafs { display: none; }
 @media (min-width: 700px) and (hover: hover) and (pointer: fine) {
   .court .leafs { position: absolute; z-index: 5; left: calc(50% + max(210px, 195px * var(--k)) + 24px); top: 50%; translate: 0 -50%; display: grid; gap: 10px; }
@@ -88,6 +87,12 @@
 .court .reason { margin: 16px 0; padding: 13px 14px; border-radius: 14px; background: #ffffff0a; } .court .reason b { font-size: 14px; font-weight: 600; } .court .reason p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #dfe7f1; }
 .court .wanted { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
 @keyframes court-in { from { opacity: 0; } }
+/* the verdict takes the whole screen, with one way out of it: back to the hall. Its head stays while the rest scrolls */
+.court .ruling.full { padding: 0; background: linear-gradient(170deg, #2b2415, #10161c 38%, #0b1118); }
+.court .full .paper { display: flex; flex-direction: column; margin: 0 auto; min-height: 100%; height: max-content; padding: 0 20px calc(env(safe-area-inset-bottom) + 20px); border: 0; border-radius: 0; background: none; box-shadow: none; }
+.court .full .paper-head { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: calc(env(safe-area-inset-top) + 14px) 20px 11px; background: #26200f; }
+.court .full .actions { margin-top: auto; }
+@media (min-width: 600px) { .court .full .paper-head { background: none; } .court .full .actions { margin-top: 0; } }
 .court .ruling.over { z-index: 7; background: #04070be0; }
 /* the transcript reads like a chat: the first side on the left, the second on the right, each in its own color */
 .court .paper.plain { padding: 18px; background: #0c131c; border-color: #ffffff26; } .court .paper.plain h2 { margin: 0 0 3px; font-size: 20px; } .court .paper.plain .paper-question { margin: 0; }
